@@ -15,7 +15,7 @@ Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`)
 
 - [portfolio.css](portfolio.css): all styles. Colours are tokens on `:root`; `.night` on `<html>` swaps them for the dark theme. Each page's `<main>` class (`home`, `page-work`, `page-case`, …) picks its section banner; project and article pages pick theirs from the breadcrumb.
 - [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, and the activity chart.
-- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. [images/](images/) holds photos and app captures.
+- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. [images/](images/) holds photos and app captures.
 
 ## Writing
 
