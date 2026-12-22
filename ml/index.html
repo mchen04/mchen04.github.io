@@ -6,7 +6,7 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#f6efe2" name="theme-color"/>
 <title>ML &amp; Research · Michael Chen</title>
-<meta content="My ML experiments on Apple Silicon: speech-model delegation, distilled and compressed speech models, an expert-pruned LLM and decision-head experiments." name="description"/>
+<meta content="My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments." name="description"/>
 <meta content="Michael Chen" name="author"/>
 <meta content="index,follow" name="robots"/>
 <link href="https://michaelluochen.com/ml/" rel="canonical"/>
@@ -15,7 +15,7 @@
 <meta content="en_US" property="og:locale"/>
 <meta content="https://michaelluochen.com/ml/" property="og:url"/>
 <meta content="ML &amp; Research · Michael Chen" property="og:title"/>
-<meta content="My ML experiments on Apple Silicon: speech-model delegation, distilled and compressed speech models, an expert-pruned LLM and decision-head experiments." property="og:description"/>
+<meta content="My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments." property="og:description"/>
 <meta content="https://michaelluochen.com/images/social/ml.png?v=db6ec0b3c0" property="og:image"/>
 <meta content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled ML &amp; Research." property="og:image:alt"/>
 <meta content="1200" property="og:image:width"/>
@@ -23,7 +23,7 @@
 <meta content="image/png" property="og:image:type"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="ML &amp; Research · Michael Chen" name="twitter:title"/>
-<meta content="My ML experiments on Apple Silicon: speech-model delegation, distilled and compressed speech models, an expert-pruned LLM and decision-head experiments." name="twitter:description"/>
+<meta content="My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments." name="twitter:description"/>
 <meta content="https://michaelluochen.com/images/social/ml.png?v=db6ec0b3c0" name="twitter:image"/>
 <meta content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled ML &amp; Research." name="twitter:image:alt"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -33,7 +33,7 @@
 <link href="/portfolio.css" rel="stylesheet"/>
 <script src="/portfolio.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"CollectionPage","@id":"https://michaelluochen.com/ml/#page","url":"https://michaelluochen.com/ml/","name":"ML & Research","description":"My ML experiments on Apple Silicon: speech-model delegation, distilled and compressed speech models, an expert-pruned LLM and decision-head experiments.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en","mainEntity":{"@id":"https://michaelluochen.com/ml/#list"},"breadcrumb":{"@id":"https://michaelluochen.com/ml/#breadcrumb"}},{"@type":"ItemList","@id":"https://michaelluochen.com/ml/#list","itemListElement":[{"@type":"ListItem","name":"LFM2.5-Audio Delegate","url":"https://michaelluochen.com/ml/#lfm25-delegate","position":1},{"@type":"ListItem","position":2,"name":"Kestrel","url":"https://michaelluochen.com/projects/kestrel-tts/"},{"@type":"ListItem","position":3,"name":"mlx-audio decoder fix","url":"https://michaelluochen.com/ml/#mlx-audio"},{"@type":"ListItem","position":4,"name":"Vireo TTS 3B for Apple Silicon","url":"https://michaelluochen.com/ml/#vireo"},{"@type":"ListItem","position":5,"name":"Ornith-1.5-35B-A3B REAP-192 mxfp4 build","url":"https://michaelluochen.com/ml/#ornith"},{"@type":"ListItem","position":6,"name":"Decision-head experiment","url":"https://michaelluochen.com/ml/#decision-heads"},{"@type":"ListItem","position":7,"name":"PHiLIP","url":"https://michaelluochen.com/projects/philip/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"}],"@id":"https://michaelluochen.com/ml/#breadcrumb"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"CollectionPage","@id":"https://michaelluochen.com/ml/#page","url":"https://michaelluochen.com/ml/","name":"ML & Research","description":"My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en","mainEntity":{"@id":"https://michaelluochen.com/ml/#list"},"breadcrumb":{"@id":"https://michaelluochen.com/ml/#breadcrumb"}},{"@type":"ItemList","@id":"https://michaelluochen.com/ml/#list","itemListElement":[{"@type":"ListItem","name":"LFM2.5-Audio Delegate","url":"https://michaelluochen.com/ml/#lfm25-delegate","position":1},{"@type":"ListItem","position":2,"name":"Kestrel","url":"https://michaelluochen.com/projects/kestrel-tts/"},{"@type":"ListItem","position":3,"name":"mlx-audio decoder fix","url":"https://michaelluochen.com/ml/#mlx-audio"},{"@type":"ListItem","position":4,"name":"Nemotron 3.5 Transcribe, REAP-64, mixed 4-bit","url":"https://michaelluochen.com/ml/#nemotron"},{"@type":"ListItem","position":5,"name":"Vireo TTS 3B for Apple Silicon","url":"https://michaelluochen.com/ml/#vireo"},{"@type":"ListItem","position":6,"name":"Qwen4-35B-A3B for MLX","url":"https://michaelluochen.com/projects/qwen4-mlx/"},{"@type":"ListItem","position":7,"name":"LFM3 1.7B Heretic for MLX","url":"https://michaelluochen.com/ml/#lfm3"},{"@type":"ListItem","position":8,"name":"LFM3 1.7B Uncensored for MLX","url":"https://michaelluochen.com/ml/#lfm3-uncensored"},{"@type":"ListItem","position":9,"name":"Ornith-1.5-35B-A3B REAP-192 mxfp4 build","url":"https://michaelluochen.com/ml/#ornith"},{"@type":"ListItem","position":10,"name":"Ripple-65B Preview, 4-bit, streamed from disk","url":"https://michaelluochen.com/ml/#ripple"},{"@type":"ListItem","position":11,"name":"Decision-head experiment","url":"https://michaelluochen.com/ml/#decision-heads"},{"@type":"ListItem","position":12,"name":"PHiLIP","url":"https://michaelluochen.com/projects/philip/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"}],"@id":"https://michaelluochen.com/ml/#breadcrumb"}]}
 </script>
 <style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style></head>
 <body>
@@ -60,6 +60,7 @@
 <li><a href="#mlx-audio">mlx-audio fix</a></li>
 <li><a href="#nemotron">Nemotron Transcribe</a></li>
 <li><a href="#vireo">Vireo TTS</a></li>
+<li><a href="#qwen4">Qwen4-35B-A3B</a></li>
 <li><a href="#lfm3">LFM3 Heretic</a></li>
 <li><a href="#lfm3-uncensored">LFM3 Uncensored</a></li>
 <li><a href="#ornith">Ornith REAP-192</a></li>
@@ -179,13 +180,33 @@
 <p class="said">Ports and compressed builds of other people's models, and an experiment whose main result is negative.</p>
 </div>
 <ol class="log" role="list">
+<li><article aria-labelledby="h-qwen4" class="entry" id="qwen4">
+<dl class="entry-meta">
+<div><dt>status</dt><dd>9 public builds (7 verified, 2 experimental)</dd></div>
+<div><dt>machine</dt><dd>base M4 Mac mini, 24 GiB</dd></div>
+<div><dt>licence</dt><dd>Apache-2.0, inherited</dd></div>
+<div><dt>base</dt><dd>Qwen/Qwen4-35B-A3B</dd></div>
+</dl>
+<div class="entry-body">
+<h3 id="h-qwen4"><a href="/projects/qwen4-mlx/">Qwen4-35B-A3B for MLX (9-build family)</a></h3>
+<p>The base model is Qwen’s, not mine. I built a nine-checkpoint MLX release family for Apple Silicon (4,579 Hugging Face downloads), from lossless 105.84 GiB BF16 down to REAP-pruned 4-bit builds. For 24 GiB Macs, the REAP-192 4-bit build keeps 14.96 GiB of weights resident and moves the 11.92 GiB n-gram PLE table into an external mmap store (<code>ple-store.json</code>) outside wired GPU memory. The lossless BF16 build also runs on a 24 GiB Mac by streaming shards on demand over HTTP Range in 14.03 GiB peak MLX RAM.</p>
+<dl class="readout">
+<div><dt>REAP-192 4-bit decode</dt><dd>38.7<span class="u"> tok/s</span></dd></div>
+<div><dt>prompt, 1024-tok</dt><dd>344<span class="u"> tok/s</span></dd></div>
+<div><dt>resident / external PLE</dt><dd>14.96 / 11.92<span class="u"> GiB</span></dd></div>
+<div><dt>held-out QA · PPL</dt><dd>9/10 text · 4/4 vision · 3.690</dd></div>
+</dl>
+<p class="limits"><b>Limits.</b> On the synthetic shape fixture (red square + blue circle), every REAP-pruned build reports <code>blue oval</code> instead of <code>blue circle</code>, while unpruned builds report <code>blue circle</code>. The REAP-128 6-bit and 4-bit builds remain experimental; REAP-128 8-bit failed unseen factual QA, uniform 2-bit RTN collapsed (PPL ~1000, 0/10 text QA), and 1-bit was unsupported in <code>mlx-vlm</code>, so those three were not published.</p>
+<p class="src"><a href="/projects/qwen4-mlx/">Full 9-build table and benchmarks</a> · <a href="https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79" rel="noopener">HF collection <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">BF16 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
+</div>
+</article></li>
 <li><article aria-labelledby="h-lfm3" class="entry" id="lfm3">
 <dl class="entry-meta">
 <div><dt>status</dt><dd>public build</dd></div><div><dt>machine</dt><dd>base M4 Mac mini, 24 GB</dd></div><div><dt>licence</dt><dd>LFM Open License v1.0, inherited</dd></div><div><dt>base</dt><dd>LFM3-1.7B Heretic Abliterated by Vortecks, from Liquid AI’s LFM3-1.7B</dd></div>
 </dl>
 <div class="entry-body">
 <h3 id="h-lfm3"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Heretic-Abliterated-MLX-bf16" rel="noopener">LFM3 1.7B Heretic for MLX</a></h3>
-<p>The weights are not mine. mlx-lm had no LFM3 architecture, so I implemented its convolution-and-attention layers in MLX and ported the upstream Heretic-abliterated 1.7B model for local chat and tool use on Apple Silicon. The bfloat16 weights are unchanged: all 286 tensors match the source exactly. It is my most downloaded model, at about 1.4k downloads.</p>
+<p>The weights are not mine. mlx-lm had no LFM3 architecture, so I implemented its convolution-and-attention layers in MLX and ported the upstream Heretic-abliterated 1.7B model for local chat and tool use on Apple Silicon. The bfloat16 weights are unchanged: all 286 tensors match the source exactly.</p>
 <dl class="readout">
 <div><dt>generation</dt><dd>29<span class="u"> tok/s</span></dd></div><div><dt>peak memory, 128 to 16K prompt</dt><dd>3.7–4.6<span class="u"> GB</span></dd></div><div><dt>warm first token</dt><dd>0.11<span class="u"> s</span></dd></div>
 </dl>
