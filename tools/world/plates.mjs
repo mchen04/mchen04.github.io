@@ -1,4 +1,5 @@
-import { rng, n, poly, rect, circle, fill, line, LIGHTS, skyline, ridge, cloud, clockTowerShape } from './kit.mjs';
+import { rng, n, rect, circle, fill, LIGHTS, skyline, ridge, cloud, clockTowerShape } from './kit.mjs';
+import { nightPlate } from './night.mjs';
 import { cut, stroke, row } from './cupola.mjs';
 import { observatory as drawObservatory } from './observatory.mjs';
 
@@ -188,7 +189,7 @@ function works() {
 }
 
 function observatory() {
-  return frame('obs', [[0, '#121830'], [0.4, '#232849'], [0.7, '#3f3760'], [0.88, '#6a4d6c'], [1, '#8f6474']], drawObservatory());
+  return frame('obs', [[0, '#121830'], [0.4, '#232849'], [0.7, '#3f3760'], [0.88, '#6a4d6c'], [1, '#8f6474']], drawObservatory(bleed), bleed);
 }
 
 function mill() {
@@ -377,100 +378,227 @@ function library() {
   return frame('lib', [[0, '#f6efe3'], [0.5, '#f1e1cc'], [0.8, '#e9cbb3'], [1, '#e0b9a2']], out.join(''), bleed);
 }
 
+// The missing dial and its socket are the same casting on both plates.
+function dial() {
+  return '<defs><radialGradient id="opal"><stop stop-color="#fff8e6"/><stop offset=".76" stop-color="#ffe2a6"/><stop offset="1" stop-color="#ffb451"/></radialGradient></defs>'
+    + ring(0, 0, 61, ink, 6, brass) + ring(0, 0, 55, ink, 6, 'url(#opal)')
+    + circle(0, 0, 57, ` fill="none" stroke="${gilt}" stroke-width="2" stroke-dasharray="2 4"`)
+    + repeat(12, i => stroke(i % 3 ? 'M0-48v7' : 'M-3-48L0-37 3-48', ink, 3, ` transform="rotate(${30 * i})"`))
+    + ring(0, 0, 35, brass, 1.5) + cut('M-25-16L-16-15 6 1 2 6-19-9ZM-7 4L23-25 32-28 28-20-4 8Z', ink)
+    + ring(0, 0, 5, ink, 3, brass);
+}
+
+const steeple = 'M-64 120L-47 105Q-15 80 0 37Q15 80 47 105L64 120ZM-55 120V181H55V120M-48 120L-29 111 0 37 29 111 48 120';
+const lancets = 'M-40 177V150A18 18 0 0 1-4 150V177ZM4 177V150A18 18 0 0 1 40 150V177Z';
+function belfry() {
+  const bell = cut('M-14 0Q-9-3-9-11Q-9-23 0-23T9-11Q9-3 14 0Z', brass)
+    + stroke('M-13-2H13M-7-9Q-7-19-2-20', gilt, 2) + circle(0, 2, 3, fill(lamp));
+  return cut(steeple, shadow) + cut('M0 37L-29 111-62 120Q-18 78 0 37ZM-54 122H-37V181H-54Z', '#614b66')
+    + cut('M-62 120H62V131H-62ZM-72 186L-62 119-51 186ZM72 186L62 119 51 186ZM-18 120L0 87 18 120Z', ink)
+    + stroke('M0 17V38L-29 111-48 120M0 37L29 111 48 120M-64 120H64M-61 129H61M-18 120L0 88 18 120M-68 165L-62 124M62 124L56 165', brass, 3)
+    + stroke('M-64 120Q-15 76 0 37M-55 130V178M-19 75H19', gilt, 2.5)
+    + stroke('M-61 116L-58 96-53 112M61 116L58 96 53 112M-28 93L-4 50M28 93L4 50', brass, 2.6)
+    + circle(0, 32, 6, fill(brass)) + circle(0, 109, 5, fill(lamp))
+    + cut(lancets, ink, ` stroke="${brass}" stroke-width="2.5"`) + at(-22, 170, bell) + at(22, 170, bell);
+}
+
+function gate(unfinished = false) {
+  const crown = unfinished
+    ? stroke(steeple + lancets + 'M0 15V201M-87 118H87M-98 180H98M-78 180V275M78 180V275', '#8a6a5a', 3, ' class="pl-draw" stroke-dasharray="8 4"')
+      + cut('M-78 263V196H-43V211H-6V226H42V246H76V263Z', '#614b66')
+      + stroke('M-78 197H-43V211H-6V226H42V246H76M-55 196V211M-32 212V226', brass, 3)
+    : belfry() + cut('M-77 181H77V267H-77ZM-87 179H87V190H-87Z', slate)
+      + stroke('M-88 179H88M-87 189H87M-74 190V267M74 190V267', brass, 3)
+      + cut('M-69 196H-42L-69 221ZM69 196H42L69 221Z', brass) + stroke('M-52 187H52', gilt, 2);
+  return crown + cut('M-76 259H76V309H69V391H89V448H-89V391H-69V309H-76Z', slate)
+    + cut('M-76 263H-53V446H-88V391H-69V307H-76Z', '#614b66')
+    + cut('M-83 302H83L72 318H-72ZM-79 379H79V395H-79ZM-99 434H99V448H-99Z', ink)
+    + stroke('M-83 302H83M-77 311H77M-79 380H79M-78 392H78M-99 434H99M-68 318V379M68 318V379', brass, 3)
+    + at(-63, 316, cut(row(10, 13, 'h8v4h-8z'), brass))
+    + cut('M-89 391V350L-80 328-72 350V391ZM89 391V350L80 328 72 350V391Z', shadow)
+    + stroke('M-89 391V350L-80 328M72 391V350L80 328M-87 353H-74M87 353H74', brass, 2.5)
+    + at(-45, 369, panes(3, 38), ' scale(1 1.45)')
+    + stroke('M-56 377V323M-19 377V323M19 377V323M56 377V323M-89 397H89', brass, 2.4)
+    + cut('M-29 444V416A29 29 0 0 1 29 416V444Z', ink, ` stroke="${brass}" stroke-width="3"`)
+    + cut('M-20 444V417A20 20 0 0 1 20 417V444Z', lamp) + stroke('M0 397V444M-19 417H19', slate, 3)
+    + (unfinished ? ring(0, 241, 63, brass, 5, ink) + ring(0, 241, 54, '#614b66', 4)
+      + stroke('M-62 241H62M0 179V303', '#8d7a74', 2, ' stroke-dasharray="8 6"') : at(0, 241, dial()));
+}
+
+function crossing() {
+  // Every span reflects its own pier, including the mirrored left bank.
+  const underside = cut('M-23 78H23L31 91H17L24 101H7L18 115H-18L-10 100H-24L-16 91H-31Z', shadow, ' opacity=".57"')
+    + cut('M12 76C28-3 262-3 278 76L249 61Q148 22 39 62Z', slate, ' opacity=".42"')
+    + stroke('M-12 86H9M-7 99H17M-17 108H3M-4 123H11', lamp, 2.4);
+  const arch = underside + cut('M0 0H290V73H271C253-5 37-5 19 73H0Z', shadow)
+    + cut('M-17 70L-10 18H10L17 70ZM-22 69H22V80H-22Z', ink)
+    + stroke('M0 0H290M0 12H290M19 69C31-10 259-10 271 69M-22 69H22M-11 21H11', brass, 3)
+    + stroke('M-7 26L-11 63M26 52L18 44M45 35L37 25M73 24L69 15M217 24L221 15M245 35L253 25M264 52L272 44', brass, 2.5)
+    + stroke('M0-16H290M0-16V-52', ink, 4) + ring(0, -54, 9, ink, 4, lamp)
+    + stroke('M0-17H290M-8-65H8', brass, 2) + stroke(row(29, 10, 'v-16'), ink, 2.6);
+  const spans = repeat(8, i => `<use href="#stone" x="${290 * i}"/>`);
+  return at(1270, 389, `<defs><g id="stone">${arch}</g></defs>` + at(93, 0, spans) + at(-93, 0, spans, ' scale(-1 1)')
+    + cut('M-109 0H109V77H-109ZM-120 76H120V86H-120Z', ink)
+    + stroke('M-120 76H120M-112 63H112', brass, 3)) + at(1270, 0, gate())
+    + at(1270, 446, repeat(5, i => stroke(`M${-36 - 6 * i} ${i * 6}h${72 + 12 * i}`, gilt, 3)));
+}
+
+function cutter() {
+  return at(847, 532, '<style>@media(prefers-reduced-motion:no-preference){.pl-tide{animation:tide 4s ease-in-out infinite alternate}@keyframes tide{from{transform:translateY(2px)}to{transform:translateY(-3px)}}}</style>'
+    + cut('M-108 6H160L118 19H42L85 30H-40L-14 21H-82Z', shadow, ' opacity=".56"')
+    + '<g class="pl-tide">' + stroke('M-112-30L-14-258 170-54M-14-34V-280M-31-62L140-89', ink, 4)
+    + cut('M-14-276Q7-288 21-277T72-278Q51-260 24-263T-14-258Z', '#b74839')
+    + cut('M-22-237Q-80-170-107-75Q-60-95-22-88Z', '#bf6543', ` stroke="${ink}" stroke-width="3"`)
+    + cut('M-20-212Q-66-155-90-92L-75-96Q-58-149-20-189Z', lamp)
+    + cut('M-4-248Q103-181 131-89Q34-97-4-68Z', '#fff3cf', ` stroke="${ink}" stroke-width="4"`)
+    + cut('M-1-242Q66-168 62-90L126-92Q104-165-1-242Z', '#f6d6a6')
+    + stroke('M-2-210Q67-168 99-92M-3-163Q28-137 32-84M-2-118Q40-143 110-132M-103-76Q-80-141-24-221', brass, 2.5)
+    + visitor(-63, -31, .98) + stroke('M-73-68H-51M-59-58L-46-48-41-61', ink, 4)
+    + cut('M-127-43Q-62-23 89-31L170-55Q154-11 99 0H-94ZM1-31L13-64H78L94-31Z', ink)
+    + stroke('M-122-38Q31-2 162-47M-106-13H113M7-64H83M-108-2H127', brass, 3)
+    + at(16, -40, cut(row(4, 16, 'v-15h10v15z'), lamp)) + ring(143, -41, 6, ink, 2, lamp) + '</g>'
+    + stroke('M-170 4H17M58 5H177M-95 22H-29M106 12H213M-21 28H71', gilt, 3));
+}
+
+function lampPost() {
+  return cut('M-17 0V-11H-10L-5-111-15-123-23-166H-28Q-8-179 0-199Q8-179 28-166H23L15-123 5-111 10-11H17V0Z', ink)
+    + cut('M-18-162H18L12-127H-12Z', lamp) + cut('M-16-161H-4V-128H-11Z', '#fff8e6')
+    + stroke('M-26-166H26M-15-123H15M-9-112H9M-11-20H11M-3-103L-6-29', brass, 3)
+    + stroke('M-9-162L-6-126M9-162L6-126', shadow, 3) + circle(0, -194, 4, fill(brass));
+}
+
+function promenade() {
+  const chain = cut('M-11 0V-62L-15-69H15L11-62V0Z', ink) + stroke('M0-55Q55 1 110-55', ink, 5)
+    + stroke('M-15-70H15M-10-60H10M-7-49V-7', brass, 3);
+  return at(1470, 561, cut('M-94 39L0 0H1900V39Z', ink) + stroke('M0 0H1900M-34 16H1515M-71 31H1300', brass, 3)
+    + `<defs><g id="chain">${chain}</g></defs>` + repeat(15, i => `<use href="#chain" x="${215 + 110 * i}"/>`)
+    + at(152, 0, lampPost(), ' scale(1.26)') + visitor(26, 0, 2.32) + visitor(72, 0, 1.75, '#a8574a')
+    + stroke('M19-65L-6-61-21-80M34-67L57-46 72-52', ink, 7)
+    + cut('M15-72Q49-68 72-94L66-82 84-87Q60-62 16-65Z', '#b74839'));
+}
+
+function quayside() {
+  const dormers = cut(row(5, 41, 'v-17l11-11 11 11v17z'), ink) + stroke(row(5, 41, 'm-2-15 13-15 13 15'), brass, 2.5)
+    + cut(row(5, 41, 'm6-4v-11h10v11z'), lamp);
+  const house = cut('M0 0V-95L41-151H211L252-95V0Z', '#614b66')
+    + cut('M-6-95L38-156H214L258-95ZM-2-92H255V-81H-2ZM0-22H252V0H0Z', shadow)
+    + stroke('M-6-95H258L214-156H38M0-81H252M0-21H252M239-80V0', brass, 3)
+    + at(33, -99, dormers) + at(17, -31, panes(10, 23)) + at(12, -26, stroke(row(11, 23, 'v-51'), brass, 2));
+  return '<defs><g id="wharf">' + house + '</g></defs>'
+    + [[-832,1.2],[-251,.78],[214,1],[1726,.82],[2210,1.22],[2966,.98]]
+      .map(([x,k]) => at(x, 399, '<use href="#wharf"/>', ` scale(${k})`)).join('');
+}
+
 function tower(night = false) {
   const r = rng(505);
-  const L = night ? LIGHTS.dusk : LIGHTS.gold;
-  const out = [];
-  if (night) {
-    out.push(stars(r, 140, 360, '#f1e6cf', '#e2bf7c'));
-    out.push(sun('t', 1240, 330, 110, '#fbf3df', '#efe1c0', '#f4e7c8', 0.35));
-  } else out.push(sun('t', 1240, 330, 130, L.sun.core, L.sun.disc, L.sun.halo, 0.9));
-  out.push(`<g class="pl-drift">${cloud(r, { x: 300, y: 160, w: 480, h: 90, c: L.cloud, lx: 1 })}</g>`);
-  out.push(`<g class="pl-drift">${cloud(r, { x: 1700, y: 130, w: 420, h: 80, c: L.cloud, lx: -1 })}</g>`);
-  out.push(ridge(r, { x0: 0, x1: W, base: 432, top: 392, rough: 12, step: 24, color: night ? '#3d3456' : '#e8bb9a' }));
-  out.push(skyline(r, { x0: 0, x1: W, base: 434, hMin: 8, hMax: 40, wMin: 12, wMax: 26, s: L.layers.far, sunX: 1240 }));
-  out.push(water('tw', 432, [[0, L.water[0]], [1, L.water[2]]], 1240, L.glint, r));
-  const s = L.layers.mid;
-  const c = night ? '#2a2440' : '#86677a';
-  const cx = 1200;
-  const base = 520;
-  out.push(poly([[cx - 92, base + 12], [cx - 70, base - 4], [cx - 30, base - 9], [cx + 34, base - 8], [cx + 72, base - 3], [cx + 96, base + 12]], fill(night ? '#1d1a2e' : '#6e5568')));
-  out.push(clockTowerShape({ cx, base: base - 6, k: 0.68, body: c, face: night ? '#efe1c0' : L.sun.disc, gilt: L.gilt, rim: night ? '#9a8fc4' : '#ffe7b0', windows: night ? '#ffd27a' : L.sun.disc }));
-  out.push(skyline(r, { x0: -20, x1: 980, base: 520, hMin: 40, hMax: 170, wMin: 30, wMax: 70, s, sunX: 1240, detail: 3.2 }));
-  out.push(skyline(r, { x0: 1440, x1: W + 20, base: 520, hMin: 40, hMax: 170, wMin: 30, wMax: 70, s, sunX: 1240, detail: 3.2 }));
-  out.push(rect(0, 518, 980, 10, fill(s.shade)), rect(1440, 518, 980, 10, fill(s.shade)));
-  const n2 = L.layers.near;
-  out.push(skyline(r, { x0: -20, x1: 700, base: 600, hMin: 30, hMax: 70, wMin: 60, wMax: 110, s: n2, sunX: 1240, detail: 5, dark: true, roofs: ['gable', 'mansard'] }));
-  out.push(skyline(r, { x0: 1700, x1: W + 20, base: 600, hMin: 30, hMax: 70, wMin: 60, wMax: 110, s: n2, sunX: 1240, detail: 5, dark: true, roofs: ['gable', 'mansard'] }));
-  return night
-    ? frame('towern', [[0, '#151a33'], [0.45, '#2b2e52'], [0.7, '#5a4a6e'], [1, '#3a3352']], out.join(''))
-    : frame('tower', [[0, '#f6ecd8'], [0.4, '#f4dcb2'], [0.62, '#f0c48f'], [0.72, '#e8a57c'], [1, '#e8a57c']], out.join(''));
+  const out = [night ? stars(rng(88), 135, 315, '#f1e6cf', '#e2bf7c') : '',
+    districtSky(r, 't', 1028, 180, 98, [[96, 153, 508], [1750, 145, 500]]),
+    skyline(rng(507), { x0: 450, x1: 1790, base: 412, hMin: 40, hMax: 99, wMin: 26, wMax: 63,
+      s: LIGHTS.gold.layers.far, sunX: 1028, roofs: ['mansard', 'gable', 'dome', 'cone'] })];
+  for (const [x0, x1] of [[-bleed, 618], [1626, W + bleed]]) {
+    out.push(skyline(r, { x0, x1, base: 421, hMin: 66, hMax: 179, wMin: 50, wMax: 100,
+      s: LIGHTS.gold.layers.mid, sunX: 1028, roofs: ['gable', 'spire', 'mansard', 'dome'], detail: 5 }));
+  }
+  out.push(cut('M642 177q30-5 45 9q25-21 54-15q-28 1-54 27q-17-17-45-21M732 147q21-3 33 7q15-17 41-14q-22 4-41 22q-17-14-33-15M737 199q14-3 23 3q10-11 25-10q-13 5-24 17q-10-7-24-10', shadow),
+    water('t', 420, [[0, '#f1c590'], [.5, '#e3a27f'], [1, '#c98a7f']], 1028, '#fff3cf', r, bleed),
+    at(1270, 465, cut('M-121 0H121V26H91L113 38H56L81 72H39L62 107H-54L-37 87H-76L-46 60H-87L-66 37H-113L-93 19H-121Z', shadow, ' opacity=".54"')),
+    ripples(r, x => Math.abs(x - 1028) < 115),
+    at(1270, 478, stroke('M-48 0H37M-19 8H49M-34 16H25M-57 37H-15M-22 44H44M-52 69H33M-37 76H50M-31 92H9M-55 100H35', lamp, 4)),
+    quayside(), crossing(), cutter(), promenade());
+  const scene = frame('tower', [[0, '#f6ecd8'], [.42, '#f4dcb2'], [.7, '#f0c48f'], [1, '#e8a57c']], out.join(''), bleed);
+  return night ? nightPlate(scene, 0) : scene;
+}
+
+function elevations() {
+  const pen = '#8a6a5a';
+  const outline = 'M0 0V-147H252V0M-12-148H264L126-218ZM-26-131H277M0-13H252M-15 0H266';
+  const dome = 'M0-148V-205H252V-148M-8-205H260M9-205Q21-315 126-315Q231-315 243-205M55-205Q61-315 126-315Q191-315 197-205M101-314V-347L126-374 151-347V-314M91-347H161M126-395V16';
+  const front = stroke(outline, pen, 3) + at(14, -14, stroke(row(6, 39, 'v-82a14 14 0 0 1 28 0v82z'), pen, 2.5))
+    + stroke('M-26-3V-252M278-3V-252M-42-234H289M-34-226l16-16M270-226l16-16M0-168V32M252-168V32', pen, 1.6);
+  const wing = front + stroke(dome, pen, 3, ' class="pl-draw" stroke-dasharray="8 4"')
+    + stroke('M-22-205H294M126-363V-219M-34-315H281M261-327V-188M253-307l16-16M253-197l16-16', pen);
+  return '<defs><g id="draft">' + front + '</g><g id="dome">' + wing + '</g></defs><g opacity=".73">'
+    + [[-822,.86,1],[-524,.76,0],[-287,1.06,1],[75,1.04,0],[432,.9,1],[1785,.9,0],[2098,1.08,1],[2440,.68,0],[2700,.98,1],[3026,1,0]]
+      .map(([x, k, domed]) => at(x, 468, `<use href="#${domed ? 'dome' : 'draft'}"/>`, ` scale(${k})`)).join('')
+    + stroke('M735 277H989M817 190H1159M834 143H1168M881 107V477M873 151l16-16M873 285l16-16M815 475V331H989M834 475V357H964', pen, 1.8)
+    + '</g>';
+}
+
+function scaffold() {
+  const stage = stroke('M0 0H180M0-49H180M0 0L84-79 168 0', '#ac6944', 5)
+    + stroke('M0 0H180', ink, 9) + stroke('M-6-4H186', brass, 3);
+  return at(829, 475, repeat(3, i => at(84 * i, 0, stroke('M0 0V-301', ink, 7) + stroke('M-3 0V-301', brass, 2)))
+    + repeat(3, i => at(0, -82 * i, stage))
+    + stroke('M0-246H180M0-264H168', ink, 7) + stroke('M-7-249H187M-5-267H172', brass, 3)
+    + at(-92, 4, stroke('M0 0V-216M32 0V-216', ink, 6) + stroke(repeat(10, i => `M0 ${-17 - 19 * i}h32`), brass, 5), ' rotate(24)')
+    + visitor(116, -249, 1.32) + stroke('M103-298H129M120-286L132-277 144-303M137-305L153-300', ink, 5)
+    + cut('M0-234Q43-207 91-233L91-181Q47-169 15-188L7-179Z', '#a8574a')
+    + stroke('M0-234Q43-207 91-233M8-214Q40-191 90-215', lamp, 2.5));
+}
+
+function hoist() {
+  // Keep the pivot at the trolley axle, not at the centre of the load.
+  return '<style>@media(prefers-reduced-motion:no-preference){.pl-load{transform-box:view-box;transform-origin:0 0;animation:plsway 5.5s ease-in-out infinite alternate}@keyframes plsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}}</style>'
+    + at(1490, 142, stroke('M-28 0V322H28V0M-301-14L0-99 165-14M-134-16L0-99 82-16M-22 0L0-99 22 0', ink, 5)
+    + stroke(repeat(6, i => `M-26 ${i * 53}l52 53h-52l52-53`), ink, 6)
+    + stroke(repeat(6, i => `M-24 ${i * 53}l52 53`), brass, 2)
+    + stroke('M-30 0V322M25 0V322M-300-16L0-100 165-16M-134-16L0-99 82-16', brass, 3)
+    + cut('M-53 334V315H53V334ZM-42 315V304H42V315ZM98-2H172V50H98Z', slate)
+    + stroke('M-53 315H53M-41 304H41M97 42H173M106 0V49M126 0V49M146 0V49M166 0V49', brass, 3)
+    + stroke('M-310 0V-29H177V0ZM-323 0H181', ink, 8)
+    + at(-307, -1, stroke(row(11, 43, 'l21-27 22 27'), '#614b66', 5))
+    + stroke('M-314-33H181M-323 2H181M-27 0L0-99 26 0', brass, 3)
+    + cut('M-27-6V-42L0-101 27-42V-6ZM-72 48V19L-55-9H29V48ZM-82 43H41V54H-82Z', ink)
+    + cut('M-63 32V20L-50 0H-37V32ZM-30 0H-9V32H-30ZM-3 0H18V32H-3Z', lamp)
+    + stroke('M-82 44H41M-58-10H29M-63 17H19M-23-33L0-101 24-33', brass, 3)
+    + ring(0, -95, 7, ink, 4, lamp) + stroke('M0-104V-116', ink, 3)
+    + cut('M0-115Q22-122 34-114T70-111Q42-95 28-102T0-100Z', '#b74839')
+    + at(-211, 0, cut('M-27-10H27V12H-27Z', ink) + ring(-14, 0, 7, brass, 3, ink) + ring(14, 0, 7, brass, 3, ink)
+      + '<g class="pl-load">' + stroke('M-9 9V46H9V9M0 51Q11 61 0 67L-53 110M0 67L53 110', ink, 4)
+      + ring(0, 47, 10, brass, 3, ink) + at(0, 148, dial(), ' rotate(-9)') + '</g>'));
+}
+
+function wrongTurn() {
+  const arrow = cut('M-11-18H93L119 0 93 18H-11Z', ink) + stroke('M-7-14H92L111 0 92 14H-7', brass, 3)
+    + stroke('M15-6H66M75 8H92', '#614b66', 2) + circle(0, 0, 4, fill(gilt));
+  return at(1353, 581, cut('M-63 4Q-4-17 92 3Q74 14-63 4', shadow, ' opacity=".42"')
+    + at(0, 0, lampPost(), ' scale(1.08)') + at(0, -101, arrow, ' rotate(7) scale(-1 1)') + at(0, -60, arrow, ' rotate(-12)')
+    + cut('M-189 1Q-150-8-99 1Q-140 10-189 1', shadow, ' opacity=".6"')
+    + visitor(-152, 0, 2.24) + stroke('M-174-88H-132M-159-63L-141-42-125-58M-145-63L-102-52', ink, 8)
+    + cut('M-136-68L-117-61-99-73-84-67-97-35-112-40-133-31-146-37Z', '#fff3cf', ` stroke="${ink}" stroke-width="3"`)
+    + stroke('M-117-61L-133-31M-99-73L-112-40', brass, 3)
+    + cut('M-169-70Q-192-62-210-80Q-204-58-191-57L-204-50Q-178-49-148-68Z', '#b74839'));
+}
+
+function mist() {
+  return '<defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#f2ebe1" stop-opacity="0"/><stop offset=".7" stop-color="#f2ebe1" stop-opacity=".75"/><stop offset="1" stop-color="#f2ebe1" stop-opacity="0"/></linearGradient></defs>'
+    + rect(-bleed, 246, W + 2 * bleed, 265, fill('url(#fog)'))
+    + '<g class="pl-fog">' + cut('M-1060 395Q-513 277 316 394T1178 418Q587 477-1060 412ZM1662 369Q2184 347 2525 324T3420 341Q2872 335 2244 379T1662 369', '#f2ebe1', ' opacity=".28"') + '</g>';
+}
+
+function worksite() {
+  const timber = cut('M0 0V-45H139V0Z', shadow) + stroke('M0-45H139M-9-30H129M4-15H143M21-47V0M103-47V0', brass, 4);
+  const barricade = stroke('M-90 0L-80-80M90 0L80-80', ink, 10) + cut('M-109-67H109V-25H-109Z', ink)
+    + at(-103, -30, cut(row(5, 38, 'l19-32h19l-19 32z'), brass)) + stroke('M-109-67H109', gilt, 3)
+    + ring(-80, -85, 10, ink, 4, '#ff9a4e') + ring(80, -85, 10, ink, 4, '#ff9a4e');
+  return cut('M-960 465H3360V600H-960Z', '#a3828c')
+    + cut('M-960 487H972L905 522H588L450 545H-960ZM1585 488H3360V556H1905L1946 530H1485Z', '#937482')
+    + cut('M1034 466C1031 517 853 549 740 600H1170C1070 540 1130 517 1105 466Z', '#f6d6a6')
+    + stroke('M1028 495H1108M991 515H1107M920 541H1105M848 568H1122M798 586H1142M1067 495L1056 515M997 517L945 541M1065 541L1044 568M924 568L860 600', '#c2a09a', 3)
+    + cut('M670 482H1003L1050 472H1115L1155 484H1562L1454 500H1193L1152 491H671Z', shadow, ' opacity=".52"')
+    + mist() + at(1066, 28, gate(true)) + scaffold() + hoist()
+    + at(578, 482, timber) + at(603, 437, timber) + at(772, 503, timber) + at(1690, 500, timber)
+    + cut('M395 549H678L719 567H453ZM1496 555H1706L1797 575H1567Z', shadow, ' opacity=".46"')
+    + at(1610, 558, barricade) + at(577, 553, barricade) + wrongTurn();
 }
 
 function unwritten() {
-  const r = rng(606);
-  const out = ['<style>@media (prefers-reduced-motion:no-preference){.pl-load{transform-box:view-box;transform-origin:1200px 188px;animation:plsway 5.5s ease-in-out infinite alternate}@keyframes plsway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}}</style>'];
-  const g = '#b4893f';
-  out.push(ridge(r, { x0: 0, x1: W, base: 440, top: 380, rough: 14, step: 26, color: '#e6ddd0' }));
-  const ghost = [];
-  let x = 200;
-  while (x < 2200) {
-    const w = r.range(60, 130);
-    const h = r.range(80, 260);
-    const roof = r.pick(['gable', 'spire', 'dome', 'flat']);
-    const top = 470 - h;
-    let d = `M${n(x)} 470V${n(top)}`;
-    if (roof === 'gable') d += `L${n(x + w / 2)} ${n(top - w * 0.5)}L${n(x + w)} ${n(top)}`;
-    else if (roof === 'spire') d += `L${n(x + w / 2)} ${n(top - w * 1.6)}L${n(x + w)} ${n(top)}`;
-    else if (roof === 'dome') d += `A${n(w / 2)} ${n(w / 2)} 0 0 1 ${n(x + w)} ${n(top)}`;
-    else d += `H${n(x + w)}`;
-    d += 'V470';
-    ghost.push(d);
-    if (r.chance(0.6)) for (let yy = top + 20; yy < 470; yy += 30) ghost.push(`M${n(x)} ${n(yy)}H${n(x + w)}`);
-    x += w + r.range(10, 50);
-  }
-  out.push(`<path d="${ghost.join('')}" fill="none" stroke="${g}" stroke-width="2.4" stroke-dasharray="7 5" opacity=".8" class="pl-draw"/>`);
-  out.push(`<defs><linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2ebe1" stop-opacity="0"/><stop offset=".6" stop-color="#f2ebe1" stop-opacity=".5"/><stop offset="1" stop-color="#f2ebe1" stop-opacity=".85"/></linearGradient><radialGradient id="sign-lamp"><stop offset="0" stop-color="#ffd78f" stop-opacity=".7"/><stop offset="1" stop-color="#ffd78f" stop-opacity="0"/></radialGradient></defs><g class="pl-fog">${rect(-100, 350, W + 200, 250, ' fill="url(#fog)"')}</g>`);
-  out.push(rect(960, 470, 520, 16, fill('#d9cbbd')));
-  out.push(rect(1080, 370, 240, 100, fill('#a8939a')));
-  out.push(rect(1156, 416, 48, 54, fill('#8d7a74')));
-  out.push(rect(1162, 422, 36, 48, fill('#2a2440')));
-  out.push(line(1162, 422, 1198, 422, ' stroke="#6d5c5c" stroke-width="2"'));
-  out.push(line(1080, 410, 1320, 410, ' stroke="#8d7a74" stroke-width="2" opacity=".55"'));
-  const win = [];
-  for (const wx of [1100, 1136, 1172, 1220, 1256, 1292]) win.push(`M${wx} 386h14v18h-14z`);
-  out.push(`<path d="${win.join('')}" fill="#6d5c5c"/>`);
-  out.push(rect(1080, 345, 58, 25, fill('#a8939a')), rect(1242, 345, 78, 25, fill('#a8939a')));
-  for (const cx of [1084, 1124, 1164, 1204, 1244, 1284]) out.push(rect(cx, 318, 9, 52, fill('#8d7a74')));
-  out.push(rect(1078, 310, 252, 10, fill('#8d7a74')));
-  out.push(line(1080, 370, 1140, 320, ' stroke="#8d7a74" stroke-width="3"'));
-  out.push(rect(1030, 446, 34, 12, fill('#8d7a74')), rect(1040, 434, 26, 12, fill('#8d7a74')));
-  const scaf = [];
-  for (const sx of [1040, 1080, 1120, 1160]) scaf.push(`M${sx} 470V250`);
-  for (const sy of [250, 300, 350, 400, 450, 470]) scaf.push(`M1040 ${sy}H1160`);
-  for (let sy = 250; sy + 100 <= 470; sy += 100) scaf.push(`M1040 ${sy}L1160 ${sy + 100}`);
-  out.push(`<path d="${scaf.join('')}" fill="none" stroke="#8d7a74" stroke-width="2.5"/>`);
-  out.push(rect(1474, 170, 12, 300, fill('#8d7a74')));
-  out.push(rect(1456, 456, 48, 16, fill('#8d7a74')));
-  out.push(rect(1452, 470, 56, 6, fill('#6d5c5c')));
-  for (let sy = 190; sy < 470; sy += 40) out.push(line(1474, sy + 20, 1486, sy, ' stroke="#a8939a" stroke-width="1.4" opacity=".7"'));
-  out.push(line(1160, 176, 1480, 176, ' stroke="#8d7a74" stroke-width="3"'), line(1160, 188, 1480, 188, ' stroke="#8d7a74" stroke-width="2"'));
-  for (let jx = 1180; jx < 1480; jx += 40) out.push(line(jx, 176, jx + 20, 188, ' stroke="#a8939a" stroke-width="1.2" opacity=".7"'));
-  out.push(rect(1480, 176, 78, 8, fill('#8d7a74')), rect(1536, 176, 22, 20, fill('#a8939a')));
-  out.push(poly([[1474, 170], [1480, 148], [1486, 170]], fill('#8d7a74')));
-  out.push(line(1480, 152, 1180, 176, ' stroke="#a8939a" stroke-width="1.2" opacity=".7"'), line(1480, 152, 1550, 176, ' stroke="#a8939a" stroke-width="1.2" opacity=".7"'));
-  out.push(rect(1486, 188, 22, 20, fill('#a8939a')));
-  out.push(`<g class="pl-load">${line(1200, 188, 1200, 270, ' stroke="#6d5c5c" stroke-width="1.5"')}${circle(1200, 270, 2.5, fill('#6d5c5c'))}${rect(1186, 272, 28, 20, fill('#a8939a'))}${line(1186, 272, 1214, 272, ' stroke="#8d7a74" stroke-width="2"')}</g>`);
-  out.push(`<path d="M1135 470C1120 510 1000 548 830 600L1250 600C1180 558 1218 515 1225 470Z" fill="#d9cbbd"/>`);
-  out.push(`<path d="M1135 470C1120 510 1000 548 830 600M1225 470C1218 515 1180 558 1250 600" fill="none" stroke="#8d7a74" stroke-width="3" opacity=".8"/>`);
-  out.push(`<path d="M1105 500H1216M1041 530H1209M947 563H1216M879 585H1232" fill="none" stroke="#c2ad9c" stroke-width="2.5" opacity=".7"/>`);
-  out.push(rect(1360, 470, 10, 115, fill('#6d5c5c')));
-  out.push(`<path d="M1296 486h64v26h-64l-14-13z" fill="#8a6f60"/>`);
-  out.push(`<path d="M1370 524h64l14 13-14 13h-64z" fill="#8a6f60"/>`);
-  out.push(`<circle cx="1365" cy="466" r="30" fill="url(#sign-lamp)"/>`);
-  out.push(circle(1365, 466, 6, fill('#ffd78f')));
-  out.push('<ellipse cx="1365" cy="585" rx="32" ry="6" fill="#c2ad9c" opacity=".45"/>');
-  return frame('unw', [[0, '#efe8dd'], [0.6, '#ece2d6'], [1, '#f2ebe1']], out.join(''));
+  const r = rng(606), { core, disc, halo } = LIGHTS.gold.sun;
+  const out = [sun('site', 730, 167, 78, core, disc, halo, .45),
+    ridge(r, { x0: -bleed, x1: W + bleed, base: 479, top: 333, rough: 43, step: 40, color: '#e8bb9a' }),
+    skyline(r, { x0: -bleed, x1: W + bleed, base: 470, hMin: 43, hMax: 130, wMin: 54, wMax: 94, s: LIGHTS.gold.layers.far, sunX: 730 }),
+    elevations(), worksite()];
+  return frame('unw', [[0, '#f6ecd8'], [.55, '#f4dcb2'], [.74, '#f0c48f'], [1, '#e8a57c']], out.join(''), bleed);
 }
 
 function dusk() {

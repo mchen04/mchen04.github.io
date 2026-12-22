@@ -36,8 +36,14 @@ function moonlit(list, minLen = 6) {
   return segs.join('');
 }
 
-function range(r, id, { anchors, rough, depth, base, top, bottom, rim, rimOpacity, haze, snow }) {
-  const list = profile(r, anchors, rough, depth);
+function range(r, id, { anchors, wings, rough, depth, base, top, bottom, rim, rimOpacity, haze, snow }) {
+  // Finish the flanks below the snowline without advancing the summit's seed.
+  const [west, east] = wings;
+  const list = [
+    ...profile(rng(220), [...west, anchors[0]], rough, 3).slice(0, -1),
+    ...profile(r, anchors, rough, depth),
+    ...profile(rng(221), [anchors.at(-1), ...east], rough, 3).slice(1),
+  ];
   let cap = '';
   if (snow) {
     const ridgeAt = (x) => {
@@ -67,13 +73,19 @@ function range(r, id, { anchors, rough, depth, base, top, bottom, rim, rimOpacit
     + `<path d="${moonlit(list)}" fill="none" stroke="${rim}" stroke-width="1.4" stroke-linecap="round" opacity="${rimOpacity}"/>`;
 }
 
-function sky(r) {
+function sky(r, bleed) {
   const out = [];
   out.push(`<defs><filter id="obs-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="38"/></filter>`
     + `<radialGradient id="obs-moonglow"><stop offset="0" stop-color="#f3e6c8" stop-opacity=".34"/><stop offset=".35" stop-color="#d9c6c0" stop-opacity=".12"/><stop offset="1" stop-color="#d9c6c0" stop-opacity="0"/></radialGradient>`
     + `<linearGradient id="obs-afterglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47a6e" stop-opacity="0"/><stop offset="1" stop-color="#d58a6e" stop-opacity=".42"/></linearGradient></defs>`);
   out.push(`<g filter="url(#obs-blur)" opacity=".5"><ellipse cx="760" cy="150" rx="900" ry="60" transform="rotate(-14 760 150)" fill="#8d83b8" opacity=".35"/><ellipse cx="640" cy="170" rx="520" ry="34" transform="rotate(-14 640 170)" fill="#c9b8d6" opacity=".25"/></g>`);
-  out.push(rect(0, 250, W, 230, ' fill="url(#obs-afterglow)"'));
+  out.push(rect(-bleed, 250, W + 2 * bleed, 230, ' fill="url(#obs-afterglow)"'));
+  const flank = rng(222);
+  const stars = Array.from({ length: 128 }, (_, i) => {
+    const x = flank.int(3, bleed);
+    return `M${i % 2 ? -x : W + x} ${flank.int(7, 302)}h2v2h-2z`;
+  });
+  out.push(cut(stars.join(''), '#f4ead6', ' opacity=".65"'));
   const tiers = [[], [], []];
   for (let i = 0; i < 300; i += 1) {
     const band = r.chance(0.35);
@@ -200,22 +212,23 @@ function foothills(r) {
   return out.join('');
 }
 
-export function observatory() {
+export function observatory(bleed) {
   const r = rng(202);
-  const L = LIGHTS.dusk;
   const out = [];
-  out.push(sky(r),
+  out.push(sky(r, bleed),
     cut('M200 258Q312 234 402 246L511 248 418 257 261 256ZM1702 226Q1818 227 1946 212L2240 221 2012 226 2101 230 1910 234Z', '#a58db9', ' opacity=".23"'),
     stroke('M113 268H347M1868 242h242M1909 249h108M523 252h129', '#f1d1ba', 1.6, ' opacity=".3"'));
   out.push(range(r, 'obs-r1', {
     anchors: [[-20, 410], [170, 318], [300, 356], [420, 330], [560, 352], [660, 276], [820, 330], [940, 352], [1080, 318], [1300, 340], [1420, 312], [1540, 262], [1700, 330], [1820, 318], [1900, 292], [1990, 336], [2090, 314], [2160, 280], [2260, 338], [2340, 306], [2420, 350]],
+    wings: [[[-bleed, 379], [-740, 342], [-535, 380], [-302, 334]], [[2640, 389], [2850, 337], [3110, 374], [W + bleed, 354]]],
     rough: 0.2, depth: 5, snow: { y: 322, color: '#a493be', opacity: 0.6 }, base: 600, top: '#5c4c74', bottom: '#6f5878', haze: '#8a6a80', rim: '#cbb8dc', rimOpacity: 0.45,
   }));
   out.push(`<defs><linearGradient id="obs-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77e8c" stop-opacity="0"/><stop offset=".6" stop-color="#a77e8c" stop-opacity=".38"/><stop offset="1" stop-color="#a77e8c" stop-opacity="0"/></linearGradient></defs>`);
-  out.push(`<g class="pl-fog">${rect(-80, 360, W + 160, 90, ' fill="url(#obs-mist)"')}</g>`);
+  out.push(`<g class="pl-fog">${rect(-bleed - 80, 360, W + 2 * bleed + 160, 90, ' fill="url(#obs-mist)"')}</g>`);
   out.push(alpineLight());
   out.push(range(r, 'obs-r2', {
     anchors: [[-20, 450], [240, 392], [520, 430], [760, 380], [980, 440], [1440, 436], [1640, 384], [1900, 420], [2140, 376], [2420, 430]],
+    wings: [[[-bleed, 439], [-706, 408], [-483, 443], [-218, 395]], [[2610, 407], [2840, 443], [3210, 392], [W + bleed, 446]]],
     rough: 0.13, depth: 5, base: 600, top: '#3f3558', bottom: '#4a3d5f', haze: '#6a5170', rim: '#a996c2', rimOpacity: 0.5,
   }));
   const valley = [];
@@ -225,7 +238,12 @@ export function observatory() {
     valley.push(rect(x, y, r.range(1.6, 3), r.range(1.6, 2.4)));
   }
   out.push(`<g fill="#f3c47c" opacity=".75">${valley.join('')}</g>`);
-  out.push(rect(0, 470, W, 40, ' fill="url(#obs-mist)"'));
+  out.push(rect(-bleed, 470, W + 2 * bleed, 40, ' fill="url(#obs-mist)"'));
+  const edge = rng(223);
+  for (const [x0, x1] of [[-bleed, -14], [W + 12, W + bleed]]) {
+    out.push(skyline(edge, { x0, x1, base: H, hMin: 51, hMax: 124, wMin: 68, wMax: 105,
+      s: LIGHTS.dusk.layers.near, sunX: MOON.x, detail: 6, roofs: ['gable', 'mansard', 'stepped'], gap: [-6, 0] }));
+  }
   out.push(summit(r));
   out.push(building());
   out.push(foothills(r), pines());
