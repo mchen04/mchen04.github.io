@@ -1,4 +1,5 @@
 import { rng, n, rect, circle, fill, skyline, LIGHTS } from './kit.mjs';
+import { cupola, stroke, cut, row } from './cupola.mjs';
 
 const W = 2400;
 const H = 600;
@@ -111,11 +112,15 @@ function summit(r) {
   out.push('<g clip-path="url(#obs-hill-clip)">');
   out.push(`<defs><linearGradient id="obs-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b5b8e" stop-opacity=".28"/><stop offset="1" stop-color="#6b5b8e" stop-opacity="0"/></linearGradient><filter id="obs-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs>`);
   out.push(`<path d="M1334 ${PEAK.y + 22}L1356 352L1392 384L1470 420L1540 470L1650 528L1780 572L1900 600H1420Q1320 470 1334 ${PEAK.y + 22}Z" fill="url(#obs-face)" filter="url(#obs-soft)"/>`);
-  const road = 'M960 604Q1150 560 1250 528Q1300 512 1240 494Q1130 470 1120 452Q1112 432 1200 414Q1280 396 1268 380Q1256 364 1186 356Q1150 350 1170 340';
-  out.push(`<path d="${road}" fill="none" stroke="#5e4e74" stroke-width="3" stroke-linecap="round" opacity=".75"/>`);
-  out.push(`<path d="${road}" fill="none" stroke="#1d1830" stroke-width="1" stroke-linecap="round" opacity=".5" transform="translate(0 2)"/>`);
-  const lamps = [[1250, 522], [1126, 446], [1268, 374], [1176, 344]];
-  out.push(`<g fill="#ffcf7e" opacity=".25">${lamps.map(([x, y]) => circle(x, y - 5, 5)).join('')}</g><g fill="#ffd994">${lamps.map(([x, y]) => circle(x, y - 5, 1.6)).join('')}</g>`);
+  out.push(cut('M1090 330L969 540 1003 450 862 596 1010 373ZM1220 350L1394 539 1335 494 1445 600H1600L1333 350 1226 346Z', '#1d1930', ' opacity=".6"'),
+    cut('M1310 332L1335 366 1312 361 1438 488 1386 412 1545 507 1412 365ZM1030 362L981 463 1090 337Z', '#a594c6', ' opacity=".26"'));
+  out.push(stroke('M1010 428L965 501 994 480M977 447L943 497M1358 403L1419 487 1406 454M1429 434L1481 483M1019 471L1050 410M1322 368L1364 404', '#9f8ab6', 2, ' opacity=".42"'));
+  const road = 'M933 608C1002 571 1330 545 1240 506S1020 461 1180 426S1280 386 1200 340';
+  out.push(stroke(road, '#16131f', 12), stroke(road, '#675779', 8), stroke(road, '#bc98a4', 2, ' transform="translate(0 -3)"'));
+  const lamps = [[1255, 522], [1107, 452], [1271, 396], [1200, 348]];
+  for (const [x, y] of lamps) out.push(`<g transform="translate(${x} ${y})">`,
+    stroke('M0 0V-21', '#19162a', 3), circle(0, -18, 8, ' fill="#ffcf7e" opacity=".22"'),
+    cut('M-4-21H4L3-14H-3Z', '#ffe4a5'), cut('M-6-21L0-27 6-21Z', '#19162a'), '</g>');
   out.push(rect(0, 520, W, 84, ' fill="url(#obs-hill-fade)"'));
   out.push('</g>');
   out.push(`<path d="${moonlit(outline)}" fill="none" stroke="#a594c6" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`);
@@ -137,92 +142,53 @@ function summit(r) {
 }
 
 function building() {
-  const B = LIGHTS.dusk.brass;
-  const warm = '#ffcf7e';
-  const out = [];
-  const cx = PEAK.x;
-  const ground = PEAK.y + 2;
-  const drum = { x0: cx - 58, x1: cx + 58, top: 236 };
-  const dome = { cx, cy: drum.top - 4, r: 64 };
-  const phi = -0.16;
-  const hw = 13;
-  out.push(`<defs>`
-    + `<linearGradient id="obs-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#241e36"/><stop offset=".55" stop-color="#3a3052"/><stop offset=".85" stop-color="#57496f"/><stop offset="1" stop-color="#4a3d62"/></linearGradient>`
-    + `<radialGradient id="obs-dome" cx=".72" cy=".2" r="1"><stop offset="0" stop-color="#a596bd"/><stop offset=".35" stop-color="#6c5d8a"/><stop offset=".75" stop-color="#3a3052"/><stop offset="1" stop-color="#241e36"/></radialGradient>`
-    + `<linearGradient id="obs-slit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2238"/><stop offset=".6" stop-color="#6b4a3e"/><stop offset="1" stop-color="#e7a95f"/></linearGradient>`
-    + `<linearGradient id="obs-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c5d8a"/><stop offset=".45" stop-color="#3a3052"/><stop offset="1" stop-color="#1c1729"/></linearGradient>`
-    + `<radialGradient id="obs-spill" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${warm}" stop-opacity=".5"/><stop offset="1" stop-color="${warm}" stop-opacity="0"/></radialGradient>`
-    + `</defs>`);
-  out.push(circle(cx, 262, 130, ' fill="url(#obs-spill)" opacity=".55"'));
-  out.push(`<path d="M${cx - 152} ${ground - 10}H${cx + 152}L${cx + 146} ${ground + 18}H${cx - 146}Z" fill="#2a2340"/>`);
-  const courses = [];
-  for (let y = ground - 2; y < ground + 18; y += 7) courses.push(`M${cx - 150} ${y}H${cx + 150}`);
-  for (let i = 0; i < 26; i += 1) { const y = ground - 2 + (i % 3) * 7; courses.push(`M${cx - 146 + i * 11.6 + (i % 3) * 4} ${y}v7`); }
-  out.push(`<path d="${courses.join('')}" stroke="#1d1829" stroke-width="1" opacity=".55"/>`);
-  out.push(rect(cx - 152, ground - 10, 304, 1.8, fill('#b8a6d0', ' opacity=".6"')));
-  out.push(`<path d="M${cx + 152} ${ground - 10}L${cx + 146} ${ground + 18}" stroke="#9d8cbc" stroke-width="1.2" opacity=".6"/>`);
-  const posts = [];
-  for (let x = cx - 146; x <= cx + 146; x += 12) posts.push(rect(x, ground - 24, 1.6, 14));
-  out.push(`<g fill="#2c2540">${posts.join('')}${rect(cx - 148, ground - 25, 296, 2.4)}</g>`);
-  out.push(rect(cx - 132, 268, 68, ground - 10 - 268, fill('#2a2340')), rect(cx - 136, 262, 76, 7, fill('#352c4c')));
-  out.push(`<path d="M${cx - 124} 262A26 26 0 0 1 ${cx - 72} 262Z" fill="url(#obs-dome)"/>`);
-  out.push(`<path d="M${cx - 98} 236A6 26 0 0 1 ${cx - 92} 262" fill="none" stroke="#1d1829" stroke-width="1.6" opacity=".6"/>`);
-  out.push(`<path d="${`M${n(cx - 98 + 26 * Math.cos(-1.2))} ${n(262 + 26 * Math.sin(-1.2))}`}A26 26 0 0 1 ${n(cx - 98 + 26 * Math.cos(-0.15))} ${n(262 + 26 * Math.sin(-0.15))}" fill="none" stroke="#e6dcf2" stroke-width="1.2" opacity=".5"/>`);
-  out.push(`<g fill="${warm}">${rect(cx - 122, 280, 9, 14, ' rx="1"')}${rect(cx - 104, 280, 9, 14, ' rx="1"')}${rect(cx - 86, 280, 9, 14, ' rx="1"')}</g>`);
-  out.push(rect(cx + 64, 274, 70, ground - 10 - 274, fill('#3d3256')), rect(cx + 60, 268, 78, 7, fill('#4f4268')), rect(cx + 60, 268, 78, 1.4, fill('#b8a6d0', ' opacity=".7"')));
-  out.push(`<g fill="${warm}">${rect(cx + 76, 284, 10, 16, ' rx="1"')}${rect(cx + 112, 284, 10, 16, ' rx="1"')}</g>`);
-  out.push(rect(cx + 120, 248, 6, 22, fill('#3d3256')));
-  out.push(rect(drum.x0, drum.top, drum.x1 - drum.x0, ground - 10 - drum.top, ' fill="url(#obs-wall)"'));
-  out.push(rect(drum.x0 - 6, drum.top - 6, drum.x1 - drum.x0 + 12, 8, fill('#4a3d62')), rect(drum.x0 - 6, drum.top - 6, drum.x1 - drum.x0 + 12, 1.4, fill('#c9b7dd', ' opacity=".55"')));
-  out.push(rect(drum.x0 - 4, 284, drum.x1 - drum.x0 + 8, 4, fill('#2c2540')));
-  const arch = (x, y, w, h) => `<path d="M${n(x)} ${n(y + h)}V${n(y + w / 2)}A${n(w / 2)} ${n(w / 2)} 0 0 1 ${n(x + w)} ${n(y + w / 2)}V${n(y + h)}Z"/>`;
-  out.push(`<g fill="${warm}">${arch(cx - 44, 248, 11, 26)}${arch(cx + 33, 248, 11, 26)}${arch(cx - 9, 290, 18, ground - 10 - 290)}</g>`);
-  out.push(`<g fill="#ffe2a8" opacity=".55">${rect(cx - 9, ground - 12, 18, 3)}</g>`);
-  out.push(`<path d="M${cx + 52} ${drum.top}V${ground - 10}" stroke="#c9b7dd" stroke-width="1.2" opacity=".5"/>`);
-  const { cx: dx, cy: dy, r: dr } = dome;
-  const domePath = `M${dx - dr} ${dy}A${dr} ${dr} 0 0 1 ${dx + dr} ${dy}Z`;
-  const slitPts = (sign) => {
-    const list = [];
-    for (let i = 0; i <= 12; i += 1) {
-      const t = (i / 12) * (Math.PI / 2);
-      const x = dx + dr * Math.sin(phi) * Math.cos(t) + sign * hw * Math.cos(phi);
-      const y = dy - dr * Math.sin(t);
-      list.push([x, y]);
-    }
-    return list;
-  };
-  const leftEdge = slitPts(-1);
-  const rightEdge = slitPts(1).reverse();
-  const slitPath = `M${[...leftEdge, ...rightEdge].map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}Z`;
-  out.push(`<defs><clipPath id="obs-dome-clip"><path d="${domePath}"/></clipPath>`
-    + `<mask id="obs-tube-mask"><rect width="${W}" height="${H}" fill="#fff"/><path d="${domePath}" fill="#000"/><path d="${slitPath}" fill="#fff"/></mask></defs>`);
-  out.push(`<path d="${domePath}" fill="url(#obs-dome)"/>`);
-  const ribs = [];
-  for (const f of [-1.15, -0.75, -0.38, 0.38, 0.75, 1.15]) {
-    const rx = Math.abs(dr * Math.sin(f));
-    ribs.push(`M${n(dx + dr * Math.sin(f))} ${dy}A${n(rx)} ${dr} 0 0 ${f < 0 ? 1 : 0} ${dx} ${dy - dr}`);
+  const ink = '#19162a';
+  const wall = '#393155';
+  const rim = '#bcaad6';
+  const out = [`<g transform="translate(${PEAK.x} 310)">`];
+  out.push(cut('M-154 0H154L146 28H-146Z', '#2a2340'),
+    stroke('M-149 12H149M-147 21H147', ink, 3),
+    cut('M-30 30V11L-21 2H21L30 11V30', ink), cut('M-12 31V18a12 12 0 0 1 24 0v13', '#ffca77'),
+    stroke('M-19 28V18a19 19 0 0 1 38 0v10M-145 25h114M32 25h113', '#786383', 2));
+  for (const side of [-1, 1]) {
+    out.push(`<g transform="scale(${side} 1)">`,
+      cut('M69 0V-52H114V-66L138-102 160-66V0Z', wall),
+      cut('M64-51L78-72H124L115-51ZM109-62L138-119 165-62ZM116-53H132V0H116Z', ink),
+      stroke('M69-51H114M110-62H165M138-117L164-63M138-133V-116M159-61V0', rim, 2),
+      circle(138, -124, 3, fill('#f4c678')), circle(138, -44, 7, fill('#ffcf7e')),
+      `<g transform="translate(92 -7)">${cut(row(4, 17, 'v-18a4 4 0 0 1 8 0v18z'), '#ffd994')}</g>`,
+      stroke('M82-19H158M115-31H160', ink, 2), '</g>');
   }
-  out.push(`<path d="${ribs.join('')}" fill="none" stroke="#1d1829" stroke-width="1.1" opacity=".45" clip-path="url(#obs-dome-clip)"/>`);
-  out.push(`<path d="M${dx - dr * 0.97} ${dy - 14}A${dr} 18 0 0 0 ${dx + dr * 0.97} ${dy - 14}" fill="none" stroke="#1d1829" stroke-width="1" opacity=".35"/>`);
-  out.push(`<g clip-path="url(#obs-dome-clip)"><path d="${slitPath}" fill="url(#obs-slit)"/></g>`);
-  const shutter = slitPts(1).map(([x, y]) => [x + 5, y]);
-  out.push(`<path d="M${shutter.map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}" fill="none" stroke="#b8a6d0" stroke-width="2.2" opacity=".75" clip-path="url(#obs-dome-clip)"/>`);
-  out.push(`<path d="M${leftEdge.map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}" fill="none" stroke="#17131f" stroke-width="2" opacity=".6" clip-path="url(#obs-dome-clip)"/>`);
-  out.push(`<path d="${`M${dx + dr * Math.cos(-1.25)} ${dy + dr * Math.sin(-1.25)}`}A${dr} ${dr} 0 0 1 ${n(dx + dr * Math.cos(-0.2))} ${n(dy + dr * Math.sin(-0.2))}" fill="none" stroke="#e6dcf2" stroke-width="1.6" opacity=".55"/>`);
-  out.push(rect(dx - dr - 3, dy - 2, dr * 2 + 6, 5, fill('#4a3d62')));
-  const pivot = [dx + dr * Math.sin(phi) * 0.95 + 2, dy - 14];
-  const angle = -78;
-  const tube = `<g transform="translate(${n(pivot[0])} ${n(pivot[1])}) rotate(${angle})">`
-    + rect(0, -10, 86, 20, ' fill="url(#obs-tube)" rx="2"')
-    + rect(82, -12.5, 22, 25, fill('#2c2540', ' rx="2"'))
-    + rect(82, -12.5, 22, 2.8, fill('#8c7cab'))
-    + rect(36, -11.5, 8, 23, fill(B.base))
-    + rect(36, -11.5, 8, 3, fill(B.light))
-    + rect(50, 10.5, 28, 5, fill('#2c2540', ' rx="1.5"'))
-    + rect(6, -10, 76, 2, fill('#b8a6d0', ' opacity=".6"'))
-    + '</g>';
-  out.push(`<g mask="url(#obs-tube-mask)">${tube}</g>`);
-  out.push(`<path d="M${cx + 64} ${ground - 10}H${cx + 134}" stroke="#16131f" stroke-width="1" opacity=".5"/>`);
+  out.push(cupola(0, -83, 1.26, { wall, shadow: '#241e36', rim }),
+    `<g transform="translate(-170 0)">${stroke('M0-16H340M0-7H340' + row(35, 10, 'v-17'), ink, 2)}</g>`,
+    cut('M-178-3H178L166 10H-166Z', ink), stroke('M-176-3H176M-167 7H167', rim, 2),
+    stroke('M-168-3V-31M168-3V-31', ink, 4), circle(-168, -32, 5, fill('#ffd994')), circle(168, -32, 5, fill('#ffd994')), '</g>');
+  return out.join('');
+}
+
+function alpineLight() {
+  const caps = 'M594 317L660 276 758 315 700 310 726 337 659 296 624 347 634 315Z'
+    + 'M1416 320L1540 262 1689 328 1588 302 1612 330 1544 288 1513 337 1526 293 1445 340Z'
+    + 'M2096 314L2160 280 2250 340 2172 302 2200 351 2155 308 2111 352Z';
+  return `<g clip-path="url(#obs-r1-clip)">`
+    + cut(caps, '#d9c8df', ' opacity=".59"')
+    + cut('M657 284L489 389 627 350 589 389 641 338ZM1541 266L1320 388 1451 350 1432 387 1518 329ZM1900 292L1821 333 1798 360 1868 337Z', '#393155', ' opacity=".52"')
+    + `</g><g class="pl-fog">`
+    + cut('M135 394Q430 339 644 382L520 378Q579 398 840 406Q490 433 135 394ZM1405 379Q1570 351 1840 361L1735 369Q1882 394 2149 371Q1938 414 1583 396Z', '#cfacc3', ' opacity=".26"')
+    + stroke('M42 395q191-18 375-4M681 389l207 6M1540 415q180 12 323-1M1922 398l335-8', '#f8cfab', 2, ' opacity=".37"') + '</g>';
+}
+
+function pines() {
+  const r = rng(63);
+  const out = [];
+  for (const [x, y, k] of [[770, 580, 1.5], [936, 512, .9], [1031, 533, 1], [1355, 479, .72], [1456, 538, 1], [1580, 600, 1.6], [890, 617, 2.2], [1455, 627, 1.9]]) {
+    for (let i = -3; i <= 3; i++) {
+      const h = k * (1 - Math.abs(i) / 6) * r.range(.58, 1.15);
+      out.push(`<g transform="translate(${n(x + i * 21 * k)} ${n(y + Math.abs(i) * 10)}) scale(${n(h)})">`,
+        cut('M-2 0V-13L-24-8-10-33-19-30-7-51-14-48-4-69-9-66 0-99 9-65 5-66 14-48 7-50 20-26 10-29 26-9 2-13V0Z', y < 600 ? '#211b33' : '#151225'),
+        stroke('M0-92L7-68M6-51L13-49 7-61M14-29L19-27', '#78668f', 1, ' opacity=".6"'), '</g>');
+    }
+  }
   return out.join('');
 }
 
@@ -238,13 +204,16 @@ export function observatory() {
   const r = rng(202);
   const L = LIGHTS.dusk;
   const out = [];
-  out.push(sky(r));
+  out.push(sky(r),
+    cut('M200 258Q312 234 402 246L511 248 418 257 261 256ZM1702 226Q1818 227 1946 212L2240 221 2012 226 2101 230 1910 234Z', '#a58db9', ' opacity=".23"'),
+    stroke('M113 268H347M1868 242h242M1909 249h108M523 252h129', '#f1d1ba', 1.6, ' opacity=".3"'));
   out.push(range(r, 'obs-r1', {
     anchors: [[-20, 410], [170, 318], [300, 356], [420, 330], [560, 352], [660, 276], [820, 330], [940, 352], [1080, 318], [1300, 340], [1420, 312], [1540, 262], [1700, 330], [1820, 318], [1900, 292], [1990, 336], [2090, 314], [2160, 280], [2260, 338], [2340, 306], [2420, 350]],
     rough: 0.2, depth: 5, snow: { y: 322, color: '#a493be', opacity: 0.6 }, base: 600, top: '#5c4c74', bottom: '#6f5878', haze: '#8a6a80', rim: '#cbb8dc', rimOpacity: 0.45,
   }));
   out.push(`<defs><linearGradient id="obs-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77e8c" stop-opacity="0"/><stop offset=".6" stop-color="#a77e8c" stop-opacity=".38"/><stop offset="1" stop-color="#a77e8c" stop-opacity="0"/></linearGradient></defs>`);
   out.push(`<g class="pl-fog">${rect(-80, 360, W + 160, 90, ' fill="url(#obs-mist)"')}</g>`);
+  out.push(alpineLight());
   out.push(range(r, 'obs-r2', {
     anchors: [[-20, 450], [240, 392], [520, 430], [760, 380], [980, 440], [1440, 436], [1640, 384], [1900, 420], [2140, 376], [2420, 430]],
     rough: 0.13, depth: 5, base: 600, top: '#3f3558', bottom: '#4a3d5f', haze: '#6a5170', rim: '#a996c2', rimOpacity: 0.5,
@@ -259,6 +228,6 @@ export function observatory() {
   out.push(rect(0, 470, W, 40, ' fill="url(#obs-mist)"'));
   out.push(summit(r));
   out.push(building());
-  out.push(foothills(r));
+  out.push(foothills(r), pines());
   return out.join('');
 }

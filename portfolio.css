@@ -62,9 +62,11 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 .cloud{animation:drift 150s linear infinite}
 .c1{animation-delay:-50s}.c2{animation-duration:120s;animation-delay:-90s}.c3{animation-duration:190s;animation-delay:-20s}.c4{animation-duration:140s;animation-delay:-110s}.c5{animation-duration:170s;animation-delay:-140s}
 .glints{animation:shimmer 3.2s ease-in-out infinite alternate}
+.flight{position:absolute;inset:0}
+@media(min-width:701px) and (aspect-ratio > 1/1){.flight{mask-image:linear-gradient(90deg,transparent 49%,#000 58%)}}
 .airship{animation:sail 180s linear infinite}
 .airship svg{animation:bob 7s ease-in-out infinite alternate}
-.birds{animation:flock 70s linear infinite}
+.birds{animation:flock 70s -26s linear infinite}
 .bird{animation:flap .9s ease-in-out infinite alternate}
 .bird:nth-child(2n){animation-delay:-.4s}.bird:nth-child(3n){animation-delay:-.7s}
 .smoke{filter:blur(1.2px)}
@@ -132,8 +134,28 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 .world.is-swapping{opacity:.15}
 .world.blueprint{background-color:#0f2440;background-image:linear-gradient(rgba(150,190,230,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(150,190,230,.09) 1px,transparent 1px);background-size:48px 48px}
 .world.blueprint::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(150,190,230,.16) 1px,transparent 1px) 0 0/240px 240px,linear-gradient(90deg,rgba(150,190,230,.16) 1px,transparent 1px) 0 0/240px 240px}
-.blueprint .flat :not(text):not(tspan):not(g),.blueprint .pillar :not(text):not(g),.blueprint .orrery :not(text):not(g),.blueprint .rail :not(text):not(g),.blueprint .actor svg :not(g){fill:none!important;stroke:#9cc3ea!important;stroke-width:1px!important;vector-effect:non-scaling-stroke;stroke-dasharray:none!important}
-.blueprint .far,.blueprint .near{opacity:.75}
+.blueprint .flat :not(text):not(tspan):not(g),.blueprint .pillar :not(text):not(g),.blueprint .orrery :not(text):not(g),.blueprint .rail :not(text):not(g),.blueprint .actor svg :not(g){fill:none!important;stroke:#9cc3ea!important;stroke-width:var(--rule,.9px)!important;vector-effect:non-scaling-stroke;stroke-dasharray:none!important}
+.blueprint .far{opacity:.58}
+.blueprint .near{opacity:.8}
+.blueprint .flat .solid,.blueprint .flat .shift [fill="#53405b"],.blueprint .pillar rect:first-of-type,.blueprint .rail rect,.blueprint .orrery circle[r="112"]{fill:#0f2440!important}
+.blueprint .wash,.blueprint .smoke{display:none}
+.blueprint .shift text,.blueprint .front text{paint-order:stroke;stroke:#0f2440;stroke-width:6px;stroke-linejoin:round}
+.blueprint .orrery text,.blueprint .rail text{display:none}
+@container (aspect-ratio < 1.72){.pillar{display:none}.blueprint .wide{display:none}}
+@media(max-height:810px){.blueprint .foundry-label{display:none}}
+@media(min-width:701px) and (aspect-ratio > 1/1){
+  @container (aspect-ratio < 1.45){
+    .layer:not(.front){top:auto;height:min(104cqh,74cqw);--u:min(.104cqh,.074cqw);--shift:54}
+    .layer .c1,.layer .c4{top:calc(min(104cqh,74cqw) - 100cqh)}
+  }
+  @media(max-width:1090px),(max-height:745px){
+    .home .hero .hero-copy::before,.home .hero.is-blueprint .hero-copy::before{inset:-70px -78px -44px -120px;background:radial-gradient(ellipse 70% 94% at 42% 50%,var(--veil,#faefda) 42%,transparent 88%);mask-image:linear-gradient(to top,transparent,#000 14%)}
+    .night .hero{--veil:#1b2040}
+    .hero.is-blueprint{--veil:#0f2440}
+    .hero .social-links{position:relative}
+    .hero .social-links::before{content:'';position:absolute;z-index:-1;inset:-13px -24px;background:radial-gradient(closest-side,var(--veil,#faefda) 53%,transparent);pointer-events:none}
+  }
+}
 .blueprint [fill='#ffdc92'],.blueprint [fill='#ffd283'],.blueprint [fill='#fbe2ac'],.blueprint .lamp-glow{display:none}
 .blueprint .glow,.blueprint .rays,.blueprint .bloom,.blueprint .grain,.blueprint .glints{display:none}
 .blueprint .code-notes,.blueprint .code-note{opacity:1}
@@ -404,6 +426,7 @@ footer a:hover{color:#ffd28f}
 
 .page-work,.page-case:has(.crumbs a[href="/work/"]){--plate:url('/world/works.svg')}
 .page-ml,.page-case:has(.crumbs a[href="/ml/"]){--plate:url('/world/observatory.svg')}
+@media(min-width:1441px){:is(.page-ml,.page-case:has(.crumbs a[href="/ml/"])) .page-head::before{background-position:center 10%}}
 .page-projects,.page-case:has(.crumbs a[href="/projects/"]){--plate:url('/world/market.svg')}
 .page-writing,main:has(.crumbs a[href="/writing/"]){--plate:url('/world/library.svg')}
 .page-about{--plate:url('/world/tower.svg')}
@@ -642,8 +665,19 @@ time{white-space:nowrap}
   .world .layer{top:auto;bottom:calc(var(--scene) * -.02);height:calc(var(--scene) * 1.04);--shift:-250;--u:calc(var(--scene) * .00104)}
   .world .layer.front{left:0;right:0;bottom:0;height:var(--scene)}
   .pillar{display:none}
+  .world.blueprint{--rule:.68px}
+  .blueprint .wide,.blueprint .cloud{display:none}
+  .blueprint .code-note{font-size:20px}
+  .blueprint .clock-label{transform:translateX(11px)}
+  .blueprint .shift text{stroke-width:8px}
+  .blueprint .far .shift>:not(circle){opacity:.4}
+  .blueprint .near{opacity:.58}
   .rail{height:calc(var(--scene) * .075)}
   .orrery{left:auto;right:10px;bottom:calc(var(--scene) * .07);height:calc(var(--scene) * .24);width:calc(var(--scene) * .24)}
+}
+@media(max-aspect-ratio:2/5){
+  .world .layer{--shift:-320}
+  .blueprint .clock-label{display:none}
 }
 @media(max-width:600px){
   .shell{width:calc(100% - 40px)}

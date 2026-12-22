@@ -214,7 +214,8 @@ export function ridge(r, { x0, x1, base, top, rough, step, color }) {
   return poly(list, fill(color));
 }
 
-let cloudSeq = 0;
+// Reserve cu1–cu5 for the home sky so plate clip IDs stay independent of its artwork.
+let cloudSeq = 5;
 export function cloud(r, { x, y, w, h, c, lx = 0 }) {
   cloudSeq += 1;
   const id = `cu${cloudSeq}`;
