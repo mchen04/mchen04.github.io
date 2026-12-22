@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6efe2">
+<title>Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX · Michael Chen</title>
+<meta name="description" content="How I built nine MLX checkpoints of Qwen4-35B-A3B for a 24 GB M4 Mac mini using REAP-192 pruning, external mmap PLE storage, and HTTP Range BF16 streaming.">
+<meta name="author" content="Michael Chen">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/">
+
+<meta property="og:type" content="article">
+<meta property="article:author" content="https://michaelluochen.com/about/">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:section" content="Tech &amp; Building">
+<meta property="og:site_name" content="Michael Chen">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/">
+<meta property="og:title" content="Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX">
+<meta property="og:description" content="How I built nine MLX checkpoints of Qwen4-35B-A3B for a 24 GB M4 Mac mini using REAP-192 pruning, external mmap PLE storage, and HTTP Range BF16 streaming.">
+<meta property="og:image" content="https://michaelluochen.com/images/social/qwen4-35b-mlx-24gb-mac.jpg?v=92963112dc">
+<meta property="og:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX">
+<meta name="twitter:description" content="How I built nine MLX checkpoints of Qwen4-35B-A3B for a 24 GB M4 Mac mini using REAP-192 pruning, external mmap PLE storage, and HTTP Range BF16 streaming.">
+<meta name="twitter:image" content="https://michaelluochen.com/images/social/qwen4-35b-mlx-24gb-mac.jpg?v=92963112dc">
+<meta name="twitter:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX.">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Michael Chen · Writing" href="/feed.xml">
+
+<link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/portfolio.css">
+<script src="/portfolio.js"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#page","url":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/","name":"Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX","description":"How I built nine MLX checkpoints of Qwen4-35B-A3B for a 24 GB M4 Mac mini using REAP-192 pruning, external mmap PLE storage, and HTTP Range BF16 streaming.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en","mainEntity":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#breadcrumb"}},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#article","headline":"Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX","description":"How I built nine MLX checkpoints of Qwen4-35B-A3B for a 24 GB M4 Mac mini using REAP-192 pruning, external mmap PLE storage, and HTTP Range BF16 streaming.","url":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/","mainEntityOfPage":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"publisher":{"@id":"https://michaelluochen.com/#person"},"isPartOf":{"@id":"https://michaelluochen.com/#website"},"inLanguage":"en","articleSection":"Tech & Building","image":"https://michaelluochen.com/images/social/qwen4-35b-mlx-24gb-mac.jpg"},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX","item":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/"}]}]}
+</script>
+<style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="masthead" aria-label="Site header"><div class="shell">
+<a class="mark" href="/">Michael Chen</a>
+<button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="bars" d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="x" d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Menu</span></button>
+<nav id="site-nav" aria-label="Site"><ul role="list"><li><a href="/">Home</a></li>
+<li><a href="/work/">Work</a></li>
+<li><a href="/ml/">ML &amp; Research</a></li>
+<li><a href="/projects/">Projects &amp; Fun</a></li>
+<li><a href="/writing/" aria-current="page">Writing</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/resume/">Resume</a></li></ul></nav></div></header>
+
+<main id="top" tabindex="-1">
+  <div class="page-head">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing/">Writing</a></li><li><span aria-current="page">Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX</span></li></ol></nav>
+      <p class="tag"><b>Tech &amp; Building</b></p>
+      <h1 id="article-title">Running Qwen4-35B-A3B on a 24 GB Mac mini with MLX</h1>
+    </div>
+  </div>
+  <div class="shell">
+    <article class="article" aria-labelledby="article-title">
+      <p class="meta"><span>By <a href="/about/">Michael Chen</a></span><span>Published <time datetime="2026-12-21">2026-12-21</time></span></p>
+      <p>You can run Qwen4-35B-A3B locally on a base 24 GiB M4 Mac mini with MLX at 38.7 tok/s decode and 344 tok/s prompt by combining REAP-192 expert pruning, 4-bit quantization, and moving the 11.92 GiB n-gram PLE table into an external mmap store outside wired GPU memory. Between December 4 and December 7, I published a nine-checkpoint MLX collection on Hugging Face—ranging from lossless 105.84 GiB BF16 down to experimental REAP-128 4-bit—that passed 4,579 downloads in two weeks.</p>
+
+      <p>The base model is Qwen’s, not mine. Whenever a strong sparse MoE drops, my first question is whether I can actually make it run on the machine sitting on my desk—a base 24 GiB M4 Mac mini—without turning it into a swap-thrashing slideshow or quietly destroying its accuracy.</p>
+
+      <h2>Why a naive 4-bit quantization doesn’t fit</h2>
+      <p>On paper, a 35B parameter model at 4-bit looks like it should squeeze into 24 GiB of unified memory. In practice, Qwen4-35B-A3B carries a large n-gram per-layer embedding (PLE) table—11.92 GiB on its own—on top of the routed MoE weights and vision tower. Even an unpruned 4-bit build lands at 19.19 GiB of resident weights before you account for the KV cache, macOS overhead, and Metal’s wired memory ceiling.</p>
+      <p>So every quantized build in my collection splits that 11.92 GiB n-gram PLE table out of wired GPU memory into an external memory-mapped store (<code>ple-store.json</code>). Because PLE lookups only touch the rows needed for the current tokens, keeping the table in mmap instead of pinning it in Metal memory frees up roughly half the machine’s RAM without changing the math of the lookup.</p>
+
+      <h2>REAP-192 4-bit: the daily-driver build</h2>
+      <p>Moving the PLE table got unpruned 4-bit down to 19.19 GiB resident, which still runs in bounded mode on a 24 GiB Mac. To keep the entire model resident in memory and decode fast, I pruned experts using REAP down to 192 experts (building on my earlier <a href="/projects/ornith-reap/">Ornith REAP-192</a> work) and quantized to 4-bit.</p>
+      <p>That <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit build</a> lands at 14.96 GiB of resident weights (17.32 GiB peak RAM during inference), decodes at 38.7 tok/s, and processes a 1,024-token prompt at 344 tok/s on my base M4 Mac mini. On my held-out checks, it scored 9/10 on text QA, 4/4 on vision QA, and 3.690 held-out perplexity. If you have a 24 GiB Mac and actually want to use Qwen4-35B-A3B locally, this is the checkpoint I recommend.</p>
+
+      <h2>Running lossless 105.84 GiB BF16 on 24 GiB RAM</h2>
+      <p>Quantized builds are great for speed, but I also wanted a reference checkpoint I could trust to be bit-exact against upstream. The <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">lossless BF16 build</a> preserves all 1,466 logical tensors without dropping a bit, which totals 105.84 GiB on disk.</p>
+      <p>You obviously cannot load 105.84 GiB into 24 GiB of RAM at once. Instead, the bounded runner streams shards on demand over HTTP Range requests and discards them as layers finish, holding peak MLX RAM to 14.03 GiB. It is not fast—you wouldn’t chat with it interactively—but it lets a 24 GiB machine verify exact reference outputs and run layer-by-layer checks without renting a multi-GPU box.</p>
+
+      <h2>All nine published MLX builds</h2>
+      <p>Every checkpoint below targets <code>mlx-vlm</code> and inherits Qwen’s Apache-2.0 license. The full table and links also live on the <a href="/projects/qwen4-mlx/">Qwen4-35B-A3B for MLX project page</a> and <a href="/ml/#qwen4">ML &amp; Research</a>.</p>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Edition</th><th scope="col">Status</th><th scope="col">24 GiB mode</th><th scope="col">Resident</th><th scope="col">Peak RAM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">Lossless BF16</a></td><td>verified</td><td>bounded</td><td>105.84 GiB</td><td>14.03 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-8bit-MLX" rel="noopener">Unpruned 8-bit</a></td><td>verified</td><td>bounded</td><td>35.48 GiB</td><td>9.36 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-6bit-MLX" rel="noopener">Unpruned 6-bit</a></td><td>verified</td><td>bounded</td><td>27.34 GiB</td><td>8.96 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-4bit-MLX" rel="noopener">Unpruned 4-bit</a></td><td>verified</td><td>bounded</td><td>19.19 GiB</td><td>9.70 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-8bit-MLX" rel="noopener">REAP-192 8-bit</a></td><td>verified</td><td>bounded</td><td>27.51 GiB</td><td>9.35 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-6bit-MLX" rel="noopener">REAP-192 6-bit</a></td><td>verified</td><td>bounded</td><td>21.24 GiB</td><td>8.96 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit</a></td><td>verified</td><td>resident</td><td>14.96 GiB</td><td>17.32 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP128-6bit-MLX" rel="noopener">REAP-128 6-bit</a></td><td>experimental</td><td>resident</td><td>15.14 GiB</td><td>17.14 GiB</td></tr>
+          <tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP128-4bit-MLX" rel="noopener">REAP-128 4-bit</a></td><td>experimental</td><td>resident</td><td>10.74 GiB</td><td>13.13 GiB</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What broke and what I didn’t publish</h2>
+      <p>The failures tell you where the cliff is, so I want to be explicit about what didn’t make the cut—same way I kept the retained failures in my <a href="/writing/local-speech-model-delegation/">LFM2.5-Audio delegation post</a>.</p>
+      <p>First, there is a real vision regression from REAP pruning. On a synthetic shape fixture (a 128×128 image with a red square and a blue circle), every single REAP-pruned build reports <code>blue oval</code> instead of <code>blue circle</code>, whereas all four unpruned builds report <code>blue circle</code>. It still passed 4/4 on the main vision QA set, so it isn’t blind, but pruning experts clearly costs some fine geometric precision.</p>
+      <p>Second, pushing pruning down to REAP-128 stayed experimental. REAP-128 6-bit (15.14 GiB resident) and REAP-128 4-bit (10.74 GiB resident) are up for people who want to test tighter memory budgets, including 16 GiB machines, but I didn’t mark them verified. Three other candidates never got published at all:</p>
+      <ul>
+        <li><b>REAP-128 8-bit</b> failed unseen factual QA, so shipping a larger build that performed worse didn’t make sense.</li>
+        <li><b>Uniform 2-bit RTN</b> completely collapsed—perplexity blew up to around 1000 and it scored 0/10 on text QA.</li>
+        <li><b>1-bit quantization</b> hit a runtime wall: <code>SwitchLinear</code> isn’t supported at 1-bit in <code>mlx-vlm</code>.</li>
+      </ul>
+
+      <h2>Where this leaves local models on 24 GiB</h2>
+      <p>Watching 4,579 downloads roll in over two weeks mostly confirmed that a lot of people are sitting on 16–32 GiB Apple Silicon Macs and want honest numbers instead of a mystery quant with no evals. Moving the PLE table to external mmap and pruning to REAP-192 got a 35B MoE running at almost 39 tok/s on a base Mac mini, and HTTP Range streaming let that same box verify the 105.84 GiB BF16 reference. If you try one of the checkpoints and hit a regression I missed, let me know.</p>
+
+      <section class="sources" aria-label="Sources">
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79" rel="noopener">Qwen4-35B-A3B MLX 9-build collection on Hugging Face</a></li>
+          <li><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit MLX model card and benchmarks</a></li>
+          <li><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">Lossless BF16 MLX model card (HTTP Range streaming)</a></li>
+          <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Upstream base model: Qwen/Qwen4-35B-A3B</a></li>
+          <li><a href="/projects/qwen4-mlx/">Qwen4-35B-A3B for MLX project page</a></li>
+          <li><a href="/ml/#qwen4">Qwen4-35B-A3B entry on ML &amp; Research</a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+
+</body>
+</html>
