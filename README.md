@@ -45,6 +45,7 @@ one wind (left to right) and one light source per scene. Hero animations pause o
 - `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`.
 - `python3 tools/site/refresh_activity.py` refreshes the Projects activity chart from public GitHub events (needs `gh`).
 - `python3 tools/site/prune_css.py` removes styles no page uses; `--check` fails if any remain.
+- `python3 tools/site/ping_indexnow.py` submits updated `sitemap.xml` URLs to IndexNow (`--dry-run`, `--since YYYY-MM-DD`, `--check`).
 
 ## Checks
 
