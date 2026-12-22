@@ -1,7 +1,8 @@
 import {
-  rng, n, hash, poly, rect, circle, fill, line, arc, LIGHTS, building, skyline, ridge, cloud,
+  rng, n, poly, rect, circle, fill, line, arc, LIGHTS, building, skyline, ridge,
   baluster,
 } from './kit.mjs';
+import { cupola, cut, stroke, row } from './cupola.mjs';
 
 export const SCENE = { w: 3200, h: 1000, horizon: 640, shore: 760 };
 export const SUN = { x: 1880, y: 500, r: 150 };
@@ -51,9 +52,14 @@ function far(r) {
 <linearGradient id="bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.water[0]}"/><stop offset=".55" stop-color="${L.water[1]}"/><stop offset="1" stop-color="${L.water[2]}"/></linearGradient>
 <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[3]}" stop-opacity="0"/><stop offset="1" stop-color="${L.sky[3]}" stop-opacity=".55"/></linearGradient>
 </defs>`);
+  out.push(`<g class="wash" opacity=".72">`,
+    stroke('M2105 462q139-19 258-10M2177 473h283M2210 149q106-11 255-9M1196 68l134 1', L.cloud.rim, 2.4),
+    cut('M2112 451Q2178 446 2224 428Q2259 409 2304 422Q2342 408 2369 434L2500 441Z', L.cloud.body),
+    cut('M1952 576q151-14 221-4l-145 6z', L.cloud.rim), '</g>');
   out.push(circle(SUN.x, SUN.y, SUN.r, ' fill="url(#sun-disc)"'));
   out.push(`<g class="craters">${[[-52, -40, 26], [38, -62, 14], [60, 18, 30], [-30, 52, 18], [8, 10, 10], [-78, 20, 9]].map(([dx, dy, rr]) => circle(SUN.x + dx, SUN.y + dy, rr)).join('')}</g>`);
-  out.push(floatingIsle(r, 1585, 318, 60, s));
+  out.push(`<g transform="translate(55 63)">`, floatingIsle(r, 1585, 318, 60, s),
+    stroke('M1570 316q35 5 87 0M1595 326l14 23 16-13M1610 336v28M1616 338v17', s.body, 1.8), '</g>');
   out.push(ridge(r, { x0: 0, x1: 3200, base: SCENE.horizon + 2, top: 585, rough: 16, step: 22, color: '#e8bb9a' }));
   out.push(ridge(r, { x0: 0, x1: 1500, base: SCENE.horizon + 2, top: 612, rough: 10, step: 18, color: s.shade }));
   out.push(ridge(r, { x0: 2300, x1: 3200, base: SCENE.horizon + 2, top: 606, rough: 12, step: 18, color: s.shade }));
@@ -66,7 +72,7 @@ function far(r) {
   out.push(skyline(r, { x0: 2060, x1: 2560, base: 642, hMin: 8, hMax: 36, wMin: 10, wMax: 24, s, sunX: SUN.x }));
   out.push(skyline(r, { x0: 3000, x1: 3200, base: 642, hMin: 8, hMax: 36, wMin: 10, wMax: 24, s, sunX: SUN.x }));
   out.push(rect(0, SCENE.horizon, 3200, 360, ' fill="url(#bay)"'));
-  out.push(rect(0, 560, 3200, 82, ' fill="url(#haze)"'));
+  out.push(rect(0, 560, 3200, 82, ' class="wash" fill="url(#haze)"'));
   const streaks = [];
   for (let y = SCENE.horizon + 6; y < 820; y += r.range(5, 9)) {
     const k = (y - SCENE.horizon) / 180;
@@ -74,7 +80,7 @@ function far(r) {
     const off = r.range(-30, 30) * k;
     streaks.push(rect(SUN.x - w / 2 + off, y, w, r.range(1.2, 2.4), ` opacity="${n(r.range(0.25, 0.7))}"`));
   }
-  out.push(`<g fill="${L.glint}">${streaks.join('')}</g>`);
+  out.push(`<g class="wash" fill="${L.glint}">${streaks.join('')}</g>`);
   return svg('flat far', '0 0 3200 1000', `<g class="shift">${out.join('')}</g>`);
 }
 
@@ -100,7 +106,7 @@ function clockTower(s) {
   const g = L.gilt;
   out.push(`<g fill="none" stroke="${g}" stroke-width="1.4">${line(cx - 42, base - 200, cx + 42, base - 200)}${line(cx - 37, base - 300, cx + 37, base - 300)}${line(cx - 50, base - 52, cx + 50, base - 52)}</g>`);
   out.push(`<g fill="#4a3c4f" opacity=".55">${rect(cx - 50, base - 52, 34, 52)}${rect(cx - 42, base - 200, 26, 148)}${rect(cx - 37, base - 300, 22, 100)}${rect(cx - 34, base - 382, 20, 82)}${rect(cx - 44, base - 446, 26, 64)}${rect(cx - 32, base - 512, 18, 60)}${poly([[cx - 30, base - 518], [cx, base - 640], [cx - 8, base - 518]])}</g>`);
-  out.push(`<g fill="${s.shade}" opacity=".35">${[0, 1, 2, 3, 4, 5].map((i) => rect(cx - 30 + i * 12, base - 446 + 6, 1.4, 52)).join('')}</g>`);
+  out.push(`<g class="wash" fill="${s.shade}" opacity=".35">${[0, 1, 2, 3, 4, 5].map((i) => rect(cx - 30 + i * 12, base - 446 + 6, 1.4, 52)).join('')}</g>`);
   out.push(`<g fill="#4a3c4f">`
     + `<path d="M${cx - 21} ${base - 456}V${base - 488}A9 9 0 0 1 ${cx - 3} ${base - 488}V${base - 456}Z"/>`
     + `<path d="M${cx + 3} ${base - 456}V${base - 488}A9 9 0 0 1 ${cx + 21} ${base - 488}V${base - 456}Z"/></g>`);
@@ -110,12 +116,35 @@ function clockTower(s) {
   out.push(`<g fill="${L.layers.mid.win}" opacity=".85">${rect(cx - 36, base - 36, 8, 14)}${rect(cx + 28, base - 36, 8, 14)}</g>`);
   out.push(`<g fill="none" stroke="${L.gilt}" stroke-width="1.2"><path d="M${cx - 24} ${base - 453}V${base - 488}A12 12 0 0 1 ${cx} ${base - 488}A12 12 0 0 1 ${cx + 24} ${base - 488}V${base - 453}"/></g>`);
   out.push(`<g fill="${L.gilt}">${Array.from({ length: 9 }, (_, i) => circle(cx - 32 + i * 8, base - 376, 1.6)).join('')}${Array.from({ length: 7 }, (_, i) => circle(cx - 24 + i * 8, base - 296, 1.4)).join('')}</g>`);
+  out.push(`<g transform="translate(${cx} ${base})">`,
+    cut('M-45-511L-30-533-16-590-12-552 0-532 13-568 31-531 45-511ZM-46-450L-39-496-31-450ZM46-450L39-496 31-450Z', TOWER.color),
+    cut('M0-637L4-550 27-523H12L0-531-12-523H-29L-9-550Z', '#4a3c4f'),
+    stroke('M0-637L-10-546-34-519M0-637L10-546 34-519M-41-516H41M-34-525H33M-13-583H13M-8-607H8', L.gilt, 1.5),
+    cut('M-13-516L0-548 13-516Z', '#4a3c4f'), circle(0, -526, 4, fill(s.win)),
+    stroke('M-48-446H48M-49-381H49M-42-376H42M-37-502V-460M37-502V-460', '#4a3c4f', 5),
+    stroke('M-48-447H48M-49-382H49M-41-509V-462M41-509V-462', L.gilt, 1.8));
+  for (const side of [-1, 1]) {
+    out.push(`<g transform="scale(${side} 1)">`,
+      cut('M16-369L23-352V-313L16-307ZM16-289H32V-210H16ZM16-190H36V-64H16Z', '#4a3c4f'),
+      stroke('M29-314V-350L17-369 8-357M32-211V-270L23-286 15-270V-211M36-64V-158L24-184 12-158V-64', L.gilt, 1.3),
+      stroke('M25-75V-150M23-224V-260', '#614b66', 5),
+      cut('M35-201V-242L42-261 48-242V-201ZM40-52V-102L47-125 56-102V-52Z', TOWER.color),
+      stroke('M43-206V-237M49-60V-99', rim), '</g>');
+  }
+  for (const [y, w] of [[-302, 44], [-203, 50], [-55, 54]]) {
+    out.push(`<g transform="translate(${-w} ${y})">`,
+      cut(`M-2 0h${2 * w + 4}l-6 7h${-2 * w + 8}z`, '#4a3c4f'),
+      stroke(`M0-13h${w * 2}` + row(1 + Math.floor(w / 4), 8, 'v-13'), TOWER.color, 2), stroke(`M-2 0h${w * 2 + 4}`, L.gilt, 2), '</g>');
+  }
+  out.push('</g>');
   const cy = base - 413;
   const ticks = [];
   for (let i = 0; i < 12; i += 1) {
     const a = (i / 12) * Math.PI * 2;
     ticks.push(line(cx + 19 * Math.cos(a), cy + 19 * Math.sin(a), cx + 23 * Math.cos(a), cy + 23 * Math.sin(a)));
   }
+  out.push(circle(cx, cy, 36, ` fill="#4a3c4f" stroke="${L.gilt}" stroke-width="1.6"`));
+  out.push(circle(cx, cy, 31, ` fill="none" stroke="${rim}" stroke-dasharray="1 3" stroke-width="2"`));
   out.push(circle(cx, cy, 27, ` fill="${L.sun.disc}" stroke="${L.gilt}" stroke-width="3"`));
   out.push(`<g stroke="${s.shade}" stroke-width="1.6">${ticks.join('')}</g>`);
   out.push(`<g stroke="${L.ink}" stroke-linecap="round"><path id="clock-h" d="M${cx} ${cy}V${cy - 13}" stroke-width="3.2"/><path id="clock-m" d="M${cx} ${cy}V${cy - 20}" stroke-width="2"/></g>`);
@@ -149,19 +178,15 @@ function libraryReflection() {
 
 function foundry(r, s) {
   const out = [];
-  const x0 = 1540;
-  const base = SCENE.shore;
-  out.push(rect(1586, 650, 76, base - 650, fill(s.shade)), `<ellipse cx="1624" cy="650" rx="38" ry="7" fill="${s.shade}"/>`);
-  out.push(`<g stroke="${s.body}" stroke-width="2">${[0, 1, 2, 3, 4].map((i) => line(1588 + i * 18, 646, 1588 + i * 18, base)).join('')}${line(1582, 676, 1666, 676)}${line(1582, 708, 1666, 708)}</g>`);
-  for (const [cx, top, w] of [[1566, 560, 16], [1612, 586, 14], [1660, 600, 12]]) {
-    out.push(rect(cx - w / 2, top, w, base - top, fill(s.body)));
-    out.push(rect(cx - w / 2 - 3, top, w + 6, 6, fill(s.body)));
-    out.push(rect(cx + w / 2 - 1.5, top + 6, 1.5, base - top - 60, fill(s.rim, ' opacity=".8"')));
-  }
-  let d = `M${x0} ${base}V${base - 46}`;
-  for (let x = x0; x < 1700; x += 32) d += `L${x + 24} ${base - 74}V${base - 46}L${x + 32} ${base - 46}`;
-  out.push(`<path d="${d}V${base}Z" fill="${s.body}"/>`);
-  out.push(`<g fill="${s.win}">${[0, 1, 2, 3, 4, 5, 6, 7].filter((i) => i % 3 !== 1).map((i) => rect(x0 + 8 + i * 19, base - 34, 6, 9)).join('')}</g>`);
+  for (const [x, y] of [[1566, 560], [1612, 586], [1660, 600]]) out.push(`<g transform="translate(${x} ${y})">`,
+    cut('M-7 0L-12 135H12L7 0Z', LANDMARK.body, ' class="solid"'),
+    stroke('M-10 0H10M-8 10H8M-9 29H9M-9 55H9', LANDMARK.shade, 4),
+    stroke('M5 3L9 112M-10 0H10', s.rim), '</g>');
+  out.push(cut('M1537 751L1537 696 1587 653H1663L1705 702V759H1537Z', LANDMARK.body, ' class="solid"'),
+    cut('M1526 701L1584 648H1667L1712 701ZM1538 707H1705V711H1538Z', LANDMARK.shade, ' class="solid"'),
+    stroke('M1527 700L1584 647H1668L1712 701M1538 703H1705M1541 750H1703', s.rim, 2),
+    `<g transform="translate(1550 746)">${cut(row(7, 21, 'v-20a7 7 0 0 1 14 0v20z'), LANDMARK.win)}${stroke(row(7, 21, 'm7 0v-27m-8 13h16'), LANDMARK.shade, 2)}</g>`,
+    `<g transform="translate(1584 692)">${cut(row(4, 21, 'l14-28v28z'), LANDMARK.win)}</g>`);
   return out.join('');
 }
 
@@ -183,11 +208,11 @@ function library(s) {
   const base = SCENE.shore;
   out.push(rect(2098, base - 104, 144, 44, fill(s.shade)));
   out.push(rect(2094, base - 108, 152, 5, fill(s.body)));
-  out.push(rect(2070, base - 62, 200, 62, fill(s.body)));
+  out.push(rect(2070, base - 62, 200, 62, fill(s.body, ' class="solid"')));
   out.push(rect(2064, base - 66, 212, 5, fill(s.body)));
   out.push(poly([[2060, base - 62], [cx, base - 96], [2280, base - 62]], fill(s.body)));
-  out.push(rect(2112, base - 150, 116, 44, fill(s.body)));
-  out.push(`<path d="M${cx - 64} ${base - 150}A64 70 0 0 1 ${cx + 64} ${base - 150}Z" fill="${s.body}"/>`);
+  out.push(rect(2112, base - 150, 116, 44, fill(s.body, ' class="solid"')));
+  out.push(`<path d="M${cx - 64} ${base - 150}A64 70 0 0 1 ${cx + 64} ${base - 150}Z" fill="${s.body}" class="solid"/>`);
   out.push(rect(cx - 9, base - 244, 18, 26, fill(s.body)));
   out.push(`<path d="M${cx - 12} ${base - 244}A12 12 0 0 1 ${cx + 12} ${base - 244}Z" fill="${s.body}"/>`);
   out.push(rect(cx - 1.5, base - 278, 3, 24, fill(s.body)));
@@ -197,50 +222,50 @@ function library(s) {
   out.push(`<g fill="${s.win}">${[0, 1, 2, 3].map((i) => `<path d="M${2126 + i * 26} ${base - 112}V${base - 136}A6 6 0 0 1 ${2138 + i * 26} ${base - 136}V${base - 112}Z"/>`).join('')}</g>`);
   out.push(`<g fill="none" stroke="${L.gilt}" stroke-width="1.2" opacity=".85">${line(2094, base - 108, 2246, base - 108)}${line(2064, base - 66, 2276, base - 66)}</g>`);
   out.push(line(2060, base - 62, cx, base - 96, ` stroke="${s.rim}" stroke-width="1.2" opacity=".8"`));
+  out.push(stroke('M2060 697L2170 664 2280 697M2106 610H2234M2157 516H2183M2158 537H2182', L.gilt, 2.5),
+    `<g transform="translate(2084 754)">${stroke(row(8, 24, 'v-46m-5 0h12'), s.rim, 1.5)}</g>`,
+    circle(2170, 684, 7, ` fill="${s.win}" stroke="${s.shade}" stroke-width="3"`),
+    cut('M2163 534V517H2177V534Z', s.win), stroke('M2170 535V518', s.shade, 3));
   return out.join('');
 }
 
 function skyObservatory(r, s) {
-  const x = 1892;
-  const y = 236;
-  const w = 146;
-  const cx = x + w * 0.5;
-  const under = [[x + w, y + 4]];
-  for (let i = 1; i < 8; i += 1) {
-    const t = 1 - i / 8;
-    const drop = Math.sin(t * Math.PI) ** 0.8 * w * r.range(0.42, 0.62);
-    under.push([x + w * t + (hash(i, w) - 0.5) * 8, y + drop]);
+  const { body, shade, rim } = s;
+  const ink = '#4a3c4f';
+  const out = [];
+  // The observatory projects over the bay from a buttress behind the library.
+  out.push(cut('M2042 340Q2072 489 2038 693L2022 760H2186L2164 569Q2100 466 2101 292Z', body, ' class="solid"'),
+    cut('M2084 329Q2089 547 2180 640V759H2105L2084 493Z', shade),
+    cut('M2054 360Q2088 510 2054 680L2041 722H2084V447Z', ink),
+    stroke('M2050 393Q2068 513 2033 711M2060 397Q2075 515 2043 712M2101 397Q2112 512 2159 580', rim, 2),
+    cut('M2043 490H2119L2112 497H2051ZM2038 606H2140V616H2046Z', shade));
+  for (let i = 0; i < 7; i++) {
+    const y = 395 + i * 33;
+    out.push(`<g transform="translate(${2065 + (i < 4 ? i : 6 - i)} ${y})">`,
+      cut('M0 0v-13q4-12 8 0V0Z', r.chance(.6) ? s.win : shade), '</g>');
   }
-  under.push([x, y + 4]);
-  const top = [[x - 4, y + 4], [x + 6, y - 2], [x + w * 0.5, y - 5], [x + w - 6, y - 2], [x + w + 4, y + 4]];
-  const out = [poly([...top, ...under], fill(s.shade))];
-  const tip = under.reduce((a, b) => (b[1] > a[1] ? b : a));
-  out.push(poly([[x + w * 0.2, y + 10], [x + w * 0.62, y + 10], [tip[0] + 4, tip[1] - 2], [tip[0] - 10, tip[1] - 22]], fill(TOWER.color, ' opacity=".35"')));
-  out.push(`<g fill="none" stroke="${s.body}" stroke-width="1.4" opacity=".8"><path d="M${x + 10} ${y + 16}Q${cx} ${y + 26} ${x + w - 12} ${y + 14}M${x + 24} ${y + 34}Q${cx + 8} ${y + 46} ${x + w - 30} ${y + 30}"/></g>`);
-  out.push(poly(top.concat([[x + w + 4, y + 9], [x - 4, y + 9]]), fill(s.body)));
-  out.push(`<path d="M${x - 4} ${y + 4}L${x + 6} ${y - 2}L${x + w * 0.5} ${y - 5}L${x + w - 6} ${y - 2}L${x + w + 4} ${y + 4}" fill="none" stroke="${s.rim}" stroke-width="1.4" opacity=".9"/>`);
-  out.push(`<path d="M${x + w + 4} ${y + 4}${under.map(([px, py]) => `L${n(px)} ${n(py)}`).slice(0, 4).join('')}" fill="none" stroke="${s.rim}" stroke-width="1.2" opacity=".55"/>`);
-  out.push(rect(x + 18, y - 22, 22, 22, fill(s.body)), poly([[x + 15, y - 22], [x + 29, y - 38], [x + 43, y - 22]], fill(s.body)));
-  out.push(rect(x + 26, y - 14, 6, 9, fill(s.win)));
-  const dy = y - 44;
-  out.push(rect(cx - 30, dy, 60, y - dy, fill(s.body)));
-  out.push(rect(cx - 33, dy - 4, 66, 5, fill(s.shade)));
-  out.push(`<g fill="${s.win}"><path d="M${cx - 20} ${y - 6}V${y - 24}a5 5 0 0 1 10 0V${y - 6}Z"/><path d="M${cx + 10} ${y - 6}V${y - 24}a5 5 0 0 1 10 0V${y - 6}Z"/></g>`);
-  const R = 32;
-  const dome = `M${cx - R} ${dy - 4}A${R} ${R} 0 0 1 ${cx + R} ${dy - 4}Z`;
-  out.push(`<path d="${dome}" fill="${s.body}"/>`);
-  out.push(`<path d="M${cx - 9} ${dy - 4}L${cx - 6} ${dy - 4 - R + 1}H${cx + 6}L${cx + 9} ${dy - 4}Z" fill="${s.win}"/>`);
-  out.push(`<g transform="rotate(-24 ${cx} ${dy - 12})">${rect(cx - 7, dy - 66, 14, 56, fill('#3b2f45', ' rx="1.5"'))}${rect(cx - 9, dy - 70, 18, 12, fill('#3b2f45', ' rx="1.5"'))}${rect(cx + 3.6, dy - 64, 1.6, 50, fill(s.rim, ' opacity=".7"'))}${rect(cx - 8, dy - 40, 16, 5, fill(L.brass.base))}</g>`);
-  out.push(`<path d="${arc(cx, dy - 4, R, -1.2, -0.12)}" fill="none" stroke="${s.rim}" stroke-width="1.6"/>`);
-  out.push(`<path d="${arc(cx, dy - 4, R, -Math.PI + 0.12, -1.95)}" fill="none" stroke="${s.rim}" stroke-width="1" opacity=".5"/>`);
-  out.push(rect(cx + 28, dy, 1.4, y - dy, fill(s.rim, ' opacity=".7"')));
+  out.push(cut('M1818 271H2125V296Q2096 315 2106 407H2049C2015 273 1860 276 1824 410Z', body, ' class="solid"'),
+    cut('M1824 280H2124L2109 302H2028L1998 291H1832Z', shade),
+    stroke('M1820 407C1850 261 2024 256 2051 403M1828 407C1856 274 2013 272 2045 403M2031 323Q2067 336 2073 393Q2072 339 2094 313', ink, 5),
+    stroke('M1832 388C1864 272 2000 273 2045 403M1831 278H2118M2031 325Q2067 340 2073 395Q2074 339 2096 313', L.gilt, 2),
+    cut('M1964 270V285L1981 302 2003 310H2112L2131 285V271Z', body),
+    stroke('M1964 286H2130M1983 302H2112M2001 309H2103', rim),
+    `<g transform="translate(1978 287)">${cut(row(12, 12, 'v7l3 5h3l3-5v-7z'), shade)}</g>`);
+  out.push(cut('M2037 399H2109L2103 410H2045Z', ink), stroke('M2037 400H2108M2046 409H2103', rim),
+    circle(2067, 325, 11, ` fill="${ink}" stroke="${L.gilt}" stroke-width="2"`),
+    stroke('M2067 316V334M2058 325H2076M2047 490H2118M2038 607H2120', rim));
+  out.push(cupola(2044, 216, .88, { wall: body, shadow: ink, rim }),
+    `<g transform="translate(1828 272)">`, stroke(row(31, 10, 'v-17') + 'M0-17H300M0-11H300', ink, 2),
+    stroke('M0-18H300', L.gilt, 1.6), stroke('M0 1H306', shade, 6), stroke('M0 0H306', rim, 2), '</g>');
+  for (const x of [1862, 1958, 2126]) out.push(`<g transform="translate(${x} 269)">`,
+    cut('M-3 0V-21L-7-32 0-43 7-32 3-21V0Z', ink), cut('M-4-32H4L2-23H-2Z', s.win), '</g>');
   return out.join('');
 }
 
 function mid(r) {
   const s = L.layers.mid;
   const out = [];
-  out.push(towerReflection());
+  out.push('<g class="wash">', towerReflection());
   out.push(libraryReflection());
   out.push(`<defs><linearGradient id="mirror" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.shade}" stop-opacity=".75"/><stop offset="1" stop-color="${s.shade}" stop-opacity="0"/></linearGradient></defs>`);
   out.push(rect(0, SCENE.shore + 12, 1710, 90, ' fill="url(#mirror)"'));
@@ -253,21 +278,32 @@ function mid(r) {
     }
   }
   out.push(`<path d="${ripples.join('')}" fill="${L.water[0]}" opacity=".55"/>`);
+  out.push('</g>');
   const quay = (a, b) => rect(a, SCENE.shore - 2, b - a, 16, fill(s.shade)) + rect(a, SCENE.shore - 2, b - a, 1.6, fill(s.rim, ' opacity=".8"'));
   out.push(quay(-10, 1712), quay(2050, 3210));
   out.push(skyline(r, { x0: -10, x1: 880, base: SCENE.shore, hMin: 50, hMax: 200, wMin: 24, wMax: 60, s, sunX: SUN.x, detail: 3.2 }));
   out.push(skyline(r, { x0: 880, x1: 1540, base: SCENE.shore, hMin: 34, hMax: 104, wMin: 26, wMax: 58, s, sunX: SUN.x, detail: 3.2, roofs: ['gable', 'gable', 'mansard', 'flat', 'cone', 'dome'] }));
   out.push(`<defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[3]}" stop-opacity="0"/><stop offset="1" stop-color="${L.sky[3]}" stop-opacity=".55"/></linearGradient></defs>`);
-  out.push(rect(0, 650, 1540, 112, ' fill="url(#mist)"'));
-  out.push(foundry(r, s));
+  out.push(rect(0, 650, 1540, 112, ' class="wash" fill="url(#mist)"'));
   out.push(causeway(s));
+  out.push(foundry(r, s));
+  const eastQuay = skyline(r, { x0: 2272, x1: 2300, base: SCENE.shore, hMin: 50, hMax: 80, wMin: 26, wMax: 30, s, sunX: SUN.x, detail: 3.2 });
+  out.push(skyObservatory(r, LANDMARK));
   out.push(clockTower(s));
   out.push(library(LANDMARK));
-  out.push(skyline(r, { x0: 2272, x1: 2300, base: SCENE.shore, hMin: 50, hMax: 80, wMin: 26, wMax: 30, s, sunX: SUN.x, detail: 3.2 }));
-  out.push(skyObservatory(r, LANDMARK));
+  out.push(eastQuay);
   out.push(skyline(r, { x0: 2640, x1: 3210, base: SCENE.shore, hMin: 50, hMax: 210, wMin: 24, wMax: 60, s, sunX: SUN.x, detail: 3.2 }));
-  out.push(rect(2290, 650, 910, 112, ' fill="url(#mist)"'));
-  out.push(`<g class="code-notes"><text class="code-note" x="1752" y="170" text-anchor="end">clockTower(s)</text><text class="code-note" x="1965" y="356" text-anchor="middle">skyObservatory(r, s)</text><text class="code-note" x="2170" y="462" text-anchor="middle">library(s)</text><text class="code-note" x="1532" y="694" text-anchor="end">foundry(r, s)</text><text class="code-note" x="1440" y="792" text-anchor="middle">skyline(r, { x0: 880, x1: 1540 })</text><text class="code-note" x="1930" y="616" text-anchor="start">SUN.r = 150</text><g class="code-note dim"><path d="M1866 52V742M1860 52h12M1860 742h12"/></g><text class="code-note" x="1880" y="400" text-anchor="middle" transform="rotate(-90 1880 400)">h = 690</text></g>`);
+  out.push(rect(2290, 650, 910, 112, ' class="wash" fill="url(#mist)"'));
+  out.push(`<g class="code-notes" text-anchor="middle">
+    <text class="code-note clock-label" x="1660" y="143">clockTower(s)</text>
+    <text class="code-note" x="1984" y="89">skyObservatory(r, s)</text>
+    <text class="code-note wide" x="2197" y="439">library(s)</text>
+    <text class="code-note foundry-label wide" x="1638" y="514">foundry(r, s)</text>
+    <text class="code-note wide" x="1220" y="797">skyline(r, { x0: 880, x1: 1540 })</text>
+    <text class="code-note" x="1934" y="542">SUN.r = 150</text>
+    <g class="code-note dim wide"><path d="M1730 52V742M1724 52h12M1724 742h12"/>
+    <text class="code-note" x="1722" y="400" transform="rotate(-90 1722 400)">h = 690</text></g>
+  </g>`);
   return svg('flat mid', '0 0 3200 1000', `<g class="shift">${out.join('')}</g>`);
 }
 
@@ -297,24 +333,46 @@ function lanterns(r, x0, x1, y, sag, count, posts = [true, true]) {
 }
 
 function boat(x, y, s, scale = 1) {
-  const k = scale;
-  return `<g fill="${s.body}"><path d="M${x} ${y}h${70 * k}l${-10 * k} ${12 * k}h${-50 * k}z"/>`
-    + `${rect(x + 33 * k, y - 78 * k, 2.6 * k, 78 * k)}<path d="M${x + 36 * k} ${y - 74 * k}l${30 * k} ${64 * k}h${-30 * k}z" fill="${s.shade}"/><path d="M${x + 33 * k} ${y - 66 * k}l${-24 * k} ${58 * k}h${24 * k}z" fill="${s.shade}"/></g>`
-    + line(x + 36 * k, y - 74 * k, x + 66 * k, y - 10 * k, ` stroke="${s.rim}" stroke-width="1.2" opacity=".8"`);
+  return `<g transform="translate(${x} ${y}) scale(${scale})">`
+    + cut('M-3-3Q31 2 75-6L63 7H9ZM32-86H35V0H32Z', s.body)
+    + cut('M37-79Q80-42 68-12L37-7ZM29-67Q6-42 4-11L29-8Z', s.shade)
+    + stroke('M37-79Q80-42 68-12M4-11Q8-45 29-67M1-3Q34 2 73-5M8 11H71M28 16H57', s.rim, 1.8)
+    + cut('M35-85q9 6 20 3l-20 7z', '#a8574a') + '</g>';
+}
+
+function wake() {
+  const r = rng(510);
+  const out = [];
+  for (const [x, breadth, c] of [[1640, 90, '#614b66'], [1800, 54, '#523f58'], [1930, 106, L.glint], [2090, 53, '#53405b'], [2160, 90, '#614b66']]) {
+    const waves = [];
+    for (let y = 765; y < 932; y += r.range(4, 10)) {
+      const w = r.range(.35, 1.2) * breadth;
+      const off = r.range(-.48, .48) * breadth;
+      waves.push(`M${n(x + off - w)} ${n(y)}l${n(w)} -2 ${n(w)} 2 -${n(w * .8)} 1z`);
+    }
+    out.push(cut(waves.join(''), c, ' opacity=".48"'));
+  }
+  return `<g class="wash">${out.join('')}</g>`;
 }
 
 function near(r) {
   const s = L.layers.near;
   const out = [];
   out.push(`<defs><linearGradient id="harbor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.water[1]}"/><stop offset="1" stop-color="${L.water[2]}"/></linearGradient></defs>`);
-  out.push(rect(1580, 860, 560, 140, ' fill="url(#harbor)"'));
-  out.push(`<g fill="${L.glint}" opacity=".5">${[0, 1, 2, 3, 4, 5].map((i) => rect(1700 + r.range(-40, 120), 872 + i * 10, r.range(40, 120), 1.6)).join('')}</g>`);
+  out.push(rect(1580, 860, 560, 140, ' class="wash" fill="url(#harbor)"'));
+  out.push(`<g class="wash" fill="${L.glint}" opacity=".5">${[0, 1, 2, 3, 4, 5].map((i) => rect(1700 + r.range(-40, 120), 872 + i * 10, r.range(40, 120), 1.6)).join('')}</g>`);
   out.push(skyline(r, { x0: -20, x1: 1540, base: 1000, hMin: 110, hMax: 190, wMin: 60, wMax: 120, s, sunX: SUN.x, detail: 6, dark: true, roofs: ['gable', 'gable', 'mansard', 'flat', 'gable'], gap: [-8, 0] }));
-  out.push(rect(1580, 884, 120, 16, fill(s.body)));
-  out.push(rect(2020, 884, 140, 16, fill(s.body)));
-  out.push(`<g class="bob">${boat(1720, 884, s, 0.9)}</g>`);
-  out.push(`<g class="bob b2">${boat(1880, 890, s, 0.7)}</g>`);
+  out.push(wake());
+  for (const x of [1538, 2040]) out.push(`<g transform="translate(${x} 872)">`,
+    cut('M0 0H133V9H0Z' + row(5, 30, 'v-11h6v57h-6Z'), s.body), stroke('M0 0H133', s.rim, 2), '</g>');
+  out.push(`<g class="bob">${boat(1740, 858, s, 0.83)}</g>`);
+  out.push(`<g class="bob b2">${boat(1950, 839, s, 0.57)}</g>`);
   out.push(skyline(r, { x0: 2120, x1: 3220, base: 1000, hMin: 110, hMax: 200, wMin: 60, wMax: 120, s, sunX: SUN.x, detail: 6, dark: true, roofs: ['gable', 'gable', 'mansard', 'flat', 'gable', 'spire'], gap: [-8, 0], cap: (mx) => (mx < 2330 ? 70 : 200) }));
+  out.push(cut('M1313 924V870L1388 813H1478L1530 868V924ZM2156 941V872L2230 818H2290V941Z', s.shade),
+    stroke('M1309 870L1388 813H1478L1532 869M2151 872L2230 818H2290M1388 814L1430 868H1530', s.rim),
+    `<g transform="translate(1339 902)">${cut(row(5, 30, 'v-19a6 6 0 0 1 12 0v19z'), s.win)}${stroke(row(5, 30, 'm6 0v-25m-6 12h12'), s.shade, 2)}</g>`,
+    cut('M1441 852V834L1452 821 1463 834V852ZM1482 858V802H1498V858Z', s.body),
+    cut('M1448 850V836H1456V850Z', s.win));
   out.push(lanterns(r, 1040, 1190, 836, 16, 8, [true, false]) + lanterns(r, 1190, 1380, 836, 20, 10));
   out.push(lanterns(r, 2220, 2400, 840, 18, 9));
   return svg('flat near', '0 0 3200 1000', `<g class="shift">${out.join('')}</g>`);
@@ -330,6 +388,7 @@ function rail() {
   }
   out.push(rect(0, 86, 3200, 14, fill(s.body)), rect(0, 86, 3200, 1.6, fill('#d9a35e', ' opacity=".7"')));
   out.push(`<text class="code-note" x="1600" y="12" text-anchor="middle">rail()</text>`);
+  out.push(stroke('M0 8H3200M0 92H3200', L.gilt, 1, ' opacity=".5"'));
   return svg('rail', '0 0 3200 100', out.join(''));
 }
 
@@ -349,13 +408,17 @@ function pillar() {
   out.push(`<path d="M252 150C204 150 172 156 156 168C146 176 144 188 150 194" fill="none" stroke="${s.body}" stroke-width="9" stroke-linecap="round"/>`);
   out.push(`<path d="M252 150C204 150 172 156 156 168" fill="none" stroke="#e9b066" stroke-width="1.2" opacity=".7"/>`);
   out.push(circle(150, 196, 4, ` fill="none" stroke="${s.body}" stroke-width="2.4"`));
-  out.push(`<g class="lamp"><path d="M150 200V262" stroke="#3a3242" stroke-width="2"/>`
-    + circle(150, 320, 90, ' fill="url(#lamp)" class="lamp-glow"')
-    + `<path d="M132 262H168L174 276H126Z" fill="${s.body}"/>`
-    + `<path d="M128 276H172L166 352H134Z" fill="#ffd98f"/>`
-    + `<path d="M150 276V352M139 276L142 352M161 276L158 352" stroke="${s.body}" stroke-width="2"/>`
-    + `<path d="M124 352H176L168 366H132Z" fill="${s.body}"/>${rect(146, 366, 8, 14, fill(s.body))}`
-    + `<path d="M150 296C144 306 145 316 150 322C155 316 156 306 150 296Z" fill="#fff6dc"/></g>`);
+  out.push(stroke('M256 232Q237 166 178 162C217 160 235 173 228 193C218 211 199 190 213 184M195 157Q213 111 255 145', s.body, 5),
+    stroke('M254 230Q235 168 189 164M201 150Q216 125 239 141', g),
+    cut('M285 229V134H386V231Q374 182 335 162Q298 188 285 229ZM285 781V872H386V780Q370 811 335 829Q295 803 285 781Z', s.body),
+    stroke('M277 246Q285 177 335 158Q388 179 394 246M277 757Q298 807 335 829Q374 809 394 757', g, 2));
+  out.push(`<g class="lamp">`, stroke('M150 200V254', s.body, 3),
+    circle(150, 320, 90, ' fill="url(#lamp)" class="lamp-glow"'),
+    cut('M144 243H156Q157 261 182 270V276H118V270Q143 262 144 243ZM119 275L130 359 150 386 170 359 181 275Z', s.body),
+    cut('M124 277H176L165 350H135Z', '#ffd98f'), cut('M136 278H164L157 349H143Z', '#ffeec1'),
+    stroke('M137 276L142 352M163 276L158 352M126 300Q129 288 138 295Q150 273 162 295Q172 287 174 300M129 329L142 344Q151 322 158 344L171 329', s.body, 2.5),
+    stroke('M142 256Q150 250 158 256M121 271H179M130 353H170M135 361H165M144 371H156', g, 2),
+    circle(150, 384, 4, fill(g)), cut('M150 300Q135 333 150 333Q161 332 150 300Z', '#fffaf0'), '</g>');
   out.push(`<text class="code-note" x="335" y="118" text-anchor="middle">pillar()</text>`);
   return `<svg class="pillar" viewBox="0 0 420 1000" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">${out.join('')}</svg>`;
 }
@@ -381,6 +444,13 @@ function orrery() {
   }
   out.push(`<g stroke="${b.base}" stroke-width="1.4">${ticks.join('')}</g>`);
   out.push(`<g fill="none" stroke="${b.base}" stroke-width="2"><ellipse cx="${cx}" cy="${cy}" rx="112" ry="30" transform="rotate(-16 ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="78" ry="20" transform="rotate(-16 ${cx} ${cy})" stroke-dasharray="3 4"/><ellipse cx="${cx}" cy="${cy}" rx="46" ry="12" transform="rotate(-16 ${cx} ${cy})"/></g>`);
+  out.push(cut('M81 299L93 286H207L219 299ZM109 279L132 265H168L191 279Z', s.body),
+    stroke('M85 292H215M101 280H199M135 266H165M140 257H160', b.light, 3),
+    stroke('M38 158A112 112 0 0 0 262 158', b.dark, 9),
+    stroke('M38 158A112 112 0 0 0 262 158', b.light, 2),
+    stroke('M150 46V30M38 158H24M262 158H276M36 158Q35 239 112 273M264 158Q265 239 188 273', b.base, 4),
+    `<ellipse cx="150" cy="158" rx="49" ry="113" transform="rotate(27 150 158)" fill="none" stroke="${b.dark}" stroke-width="4"/>`,
+    stroke('M150 35L146 43H154Z', b.light, 3));
   out.push(circle(cx, cy, 24, ' fill="url(#orb)"'));
   out.push(circle(cx, cy, 34, ` fill="none" stroke="${b.glow}" stroke-width="2" opacity=".5"`));
   const orbit = (rx, ry) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0`;
@@ -397,12 +467,17 @@ function actor(cls, x, y, w, h, body, viewBox = `0 0 ${w} ${h}`) {
   return `<div class="actor ${cls}" style="--x:${n(x)};--y:${n(y)};--w:${n(w)};--h:${n(h)}"><svg viewBox="${viewBox}" aria-hidden="true" focusable="false">${body}</svg></div>`;
 }
 
-function clouds(r) {
+function clouds() {
   const c = L.cloud;
-  const list = [
-    [1330, 104, 340, 66], [2230, 118, 480, 96], [2580, 344, 340, 62], [520, 120, 440, 84], [3010, 214, 300, 60],
+  const banks = [
+    [1270, 22, 398, 75], [2220, 55, 500, 96], [2310, 354, 360, 67], [540, 24, 448, 85], [2800, 252, 300, 60],
   ];
-  return list.map(([x, y, w, h], i) => actor(`cloud c${i + 1}`, x, y - h, w, h * 1.3, cloud(r, { x: 0, y: h * 1.1, w, h, c, lx: Math.sign(SUN.x - (x + w / 2)) }))).join('');
+  const bank = 'M0 76Q54 75 87 61Q116 43 144 49C171 43 167 22 200 28C227-4 296 2 306 39Q334 34 350 59Q392 54 404 72L478 75Q330 84 236 77Q177 72 126 80Z';
+  return banks.map(([x, y, w, h], i) => actor(`cloud c${i + 1}`, x, y, w, h,
+    `<g opacity=".82"${i % 2 ? ' transform="translate(480 0) scale(-1 1)"' : ''}>`
+    + cut(bank, c.body, ` stroke="${c.rim}" stroke-width="3"`)
+    + cut('M47 77Q144 71 163 56Q204 34 242 65L217 67Q258 81 286 57Q322 45 339 66L395 73Q283 85 190 78Z', c.shade, ' opacity=".55"')
+    + stroke('M15 86H148M190 84H319M239 91H407M308 46Q334 39 346 61', c.rim, 2.5) + '</g>', '0 0 480 100')).join('');
 }
 
 function birds() {
@@ -416,7 +491,8 @@ function airship() {
   const body = `<ellipse cx="60" cy="20" rx="52" ry="17" fill="${s.body}"/><path d="M10 20Q60 6 110 20" fill="none" stroke="${s.rim}" stroke-width="1.4"/>`
     + `<path d="M104 14l14-10v32l-14-10z" fill="${s.shade}"/>${rect(44, 38, 30, 9, fill(s.shade, ' rx="2"'))}`
     + `<path d="M50 36l-4 3M70 36l4 3" stroke="${s.body}" stroke-width="1.4"/>${rect(48, 40, 4, 4, fill(s.win))}${rect(58, 40, 4, 4, fill(s.win))}${rect(68, 40, 4, 4, fill(s.win))}`;
-  return actor('airship', 2500, 300, 120, 50, body);
+  return actor('airship', 2500, 300, 120, 50, body
+    + stroke('M10 20Q54 44 108 21M18 11Q37 20 48 38M98 12Q87 21 72 38', s.rim));
 }
 
 function smoke() {
@@ -456,12 +532,12 @@ export function heroMarkup(seed = 7) {
   const farSvg = far(r);
   const midSvg = mid(r);
   const nearSvg = near(r);
-  const cloudSet = clouds(rng(seed + 11));
+  const cloudSet = clouds();
   return [
     `<div class="world" aria-hidden="true">`,
     `<div class="layer sky" data-depth="1"><div class="rays"></div><div class="glow"></div></div>`,
     `<div class="layer far" data-depth=".8">${farSvg}${cloudSet}${glints()}</div>`,
-    `<div class="layer mid" data-depth=".55"><div class="bloom"></div>${airship()}${birds()}${midSvg}${smoke()}${walkers()}${ferry()}</div>`,
+    `<div class="layer mid" data-depth=".55"><div class="bloom"></div><div class="flight">${airship()}${birds()}</div>${midSvg}${smoke()}${walkers()}${ferry()}</div>`,
     `<div class="layer near" data-depth=".3">${nearSvg}</div>`,
     `<div class="layer front" data-depth="0">${rail()}${pillar()}${orrery()}</div>`,
     `<div class="grain"></div>`,
