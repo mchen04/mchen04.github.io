@@ -108,12 +108,16 @@ const check = (name, ok, facts) => {
 
 const profile = mkdtempSync(join(tmpdir(), 'theme-check-'));
 let browser;
+let browserClosed;
 let cdp;
 try {
   if (!chrome) throw new Error('Chrome for Testing not found; set CHROME');
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  browser = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-background-networking', 'about:blank'], { stdio: 'ignore' });
+  browser = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-background-networking', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  browser.stderr.resume();
+  // Chrome's helpers go on writing to the profile after it exits. They share its stderr, so 'close' waits for them; 'exit' does not.
+  browserClosed = new Promise((resolve) => browser.once('close', resolve));
   const portFile = join(profile, 'DevToolsActivePort');
   let port;
   for (let attempt = 0; attempt < 100 && !port; attempt += 1) {
@@ -277,10 +281,9 @@ try {
   if (cdp) cdp.socket.close();
   if (browser) {
     browser.kill();
-    await new Promise((resolve) => {
-      browser.once('exit', resolve);
-      setTimeout(resolve, 3000);
-    });
+    const stuck = setTimeout(() => browser.kill('SIGKILL'), 15000);
+    await browserClosed;
+    clearTimeout(stuck);
   }
   server.close();
   rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
