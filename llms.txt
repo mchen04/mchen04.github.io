@@ -60,19 +60,17 @@ Email michaelluochen1@gmail.com, or find him on GitHub at https://github.com/mch
 
 - [Zerg and ZTC](https://michaelluochen.com/projects/zerg-ztc/): TypeScript coding-agent runtime with parallel tools, worktree-isolated background agents, context compaction, stream recovery, and remote approvals (https://zergai.com).
 - [Ollo](https://michaelluochen.com/projects/ollo/): Free offline Swift 6 iPhone text-to-speech reader with on-device Core ML voices and zero uploads (https://listenollo.com).
-- [My audiobook setup](https://michaelluochen.com/projects/audiobook-stack/): Evolution from Epub Listener (https://github.com/mchen04/epub-listener) and Kestrel to Hark PWA (https://github.com/mchen04/hark-audiobook) and native iOS Ollo.
-- [Splitsies](https://michaelluochen.com/projects/splitwisest/): Group expense-splitting PWA with AI receipt chat, live SSE streaming, and instant cache patching (https://splitwisest-kappa.vercel.app · https://github.com/mchen04/splitwisest).
-- [Poker Banker](https://michaelluochen.com/projects/poker-banker/): Home-game buy-in and payout ledger with dim-table UI and photo-assisted chip counts (https://poker-banker.vercel.app · https://github.com/mchen04/poker-banker).
-- [Build a Bucket](https://michaelluochen.com/projects/build-a-bucket/): Daily NBA trivia and multiplayer leagues web app (https://build-a-bucket.vercel.app · https://github.com/mchen04/build-a-bucket).
-- [First-Or-Eighth](https://michaelluochen.com/projects/first-or-eighth/): Teamfight Tactics lobby tracker with public feedback board and read-only `foe` CLI (https://github.com/mchen04/first-or-eighth).
-- [MichaelRouter](https://michaelluochen.com/projects/michael-router/): Personal LLM router on Cloudflare Workers with automatic fallback routing, `/v1/responses`, and `/v1/decisions` (https://github.com/mchen04/michael-router).
-- [Twinleaf Town](https://michaelluochen.com/projects/twinleaf-town/): Browser RPG that turns live coding-agent sessions into pixel-art townsfolk (https://github.com/mchen04/twinleaf-town).
-- [Public AI Skills](https://michaelluochen.com/projects/my-public-ai-skills/): Reusable agent skills and workflow prompts published on GitHub (https://github.com/mchen04/my-public-ai-skills).
-- [Feedback](https://michaelluochen.com/projects/feedback/): Public feedback and bug-triage board for friend-group apps (https://mchen-feedback.vercel.app).
-- [Pancake](https://michaelluochen.com/projects/pancake/): Fantasy basketball league hub with rookie drafts and pick-value forecasting (https://github.com/jormyy/pancake).
-- [Coverage Map](https://michaelluochen.com/projects/coverage-map/): Interactive map for visualizing coverage data (https://coverage-map-sage.vercel.app · https://github.com/mchen04/coverage-map).
-- [tcd](https://michaelluochen.com/projects/tcd/) and [cs](https://michaelluochen.com/projects/claude-switch/): Terminal utilities for fast directory switching and Claude profile switching.
-- [Creator Harness](https://michaelluochen.com/projects/creator-harness/): Harness for repeatable agent workflows (https://github.com/mchen04/creator-harness).
+- [My audiobook setup](https://michaelluochen.com/projects/audiobook-stack/): How Epub Listener (https://github.com/mchen04/epub-listener), Kestrel, the Hark web player (https://github.com/mchen04/hark-audiobook) and the Ollo iPhone app fit together.
+- [Splitsies](https://michaelluochen.com/projects/splitwisest/): Shared expenses between friends: who paid, who owes whom, and an AI receipt reader you confirm. It never moves money (https://splitwisest-kappa.vercel.app · https://github.com/mchen04/splitwisest).
+- [Poker Banker](https://michaelluochen.com/projects/poker-banker/): Buy-in and cash-out records for the person running the bank at a home poker game, with offline use and photo-assisted chip counts (https://poker-banker.vercel.app · https://github.com/mchen04/poker-banker).
+- [Build a Bucket](https://michaelluochen.com/projects/build-a-bucket/): A rebuild for phones of the NBA team-building game Build a Bucket, with leagues for two to eight friends (https://build-a-bucket.vercel.app · https://github.com/mchen04/build-a-bucket).
+- [First-Or-Eighth](https://michaelluochen.com/projects/first-or-eighth/): One searchable page of the games and tools Michael and his friends have made, with a read-only `foe` CLI (https://first-or-eighth.vercel.app · https://github.com/mchen04/first-or-eighth).
+- [MichaelRouter](https://michaelluochen.com/projects/michael-router/): One address for several AI providers, on Cloudflare Workers, that tries another provider when one fails (https://github.com/mchen04/michael-router).
+- [Twinleaf Town](https://michaelluochen.com/projects/twinleaf-town/): An unfinished browser rebuild of the first town in Pokémon Diamond and Pearl, where each resident stands for a coding session. The dialogue is written in, with no AI (https://github.com/mchen04/twinleaf-town).
+- [Feedback](https://michaelluochen.com/projects/feedback/): A public board where friends report bugs and ask for features (https://mchen-feedback.vercel.app).
+- [Pancake](https://michaelluochen.com/projects/pancake/): Jeremy’s dynasty fantasy basketball app, which Michael helps maintain, including rookie drafts and pick-value forecasts (https://github.com/jormyy/pancake).
+- [Coverage Map](https://michaelluochen.com/projects/coverage-map/): Research tool that shows which organs were on screen while someone read a CT scan. Not a medical device (https://coverage-map-sage.vercel.app · https://github.com/mchen04/coverage-map).
+- [tcd](https://michaelluochen.com/projects/tcd/) and [cs](https://michaelluochen.com/projects/claude-switch/): Terminal tools that find a running tmux session by part of its name, and switch between Claude Code accounts on a Mac.
 
 ## Writing
 
@@ -100,7 +98,7 @@ Email michaelluochen1@gmail.com, or find him on GitHub at https://github.com/mch
 - [Home](https://michaelluochen.com/): Introduction, routes into the work, recent writing, and contact
 - [Work](https://michaelluochen.com/work/): Engineering work at Zerg AI, MOBIVOLT, and AI at UCR
 - [ML & Research](https://michaelluochen.com/ml/): Twelve Apple Silicon MLX models, benchmarks, and research prototypes
-- [Projects & Fun](https://michaelluochen.com/projects/): Full catalog of 30 apps, tools, and games
+- [Projects & Fun](https://michaelluochen.com/projects/): All 28 apps, games and tools outside work, grouped by what they do
 - [Writing](https://michaelluochen.com/writing/): All 18 essays and posts across Tech & Building, Books & Web Fiction, and Fantasy Sports
 - [About](https://michaelluochen.com/about/): Background, education, and links
 - [Resume](https://michaelluochen.com/resume/): One-page resume in HTML and PDF

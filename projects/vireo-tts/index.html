@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vireo TTS 3B for Apple Silicon · Michael Chen</title><meta name="description" content="Michael Chen&#x27;s unofficial MLX builds of Breeze TTS 2 for Apple Silicon, with measured speed, quality limits, and non-commercial weights."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
+<title>Vireo TTS 3B for Apple Silicon · Michael Chen</title><meta name="description" content="My unofficial build of BreezeBlue’s Breeze TTS 2 for Apple Silicon. The small version keeps up with real time on an M2 laptop."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
 <link rel="canonical" href="https://michaelluochen.com/projects/vireo-tts/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:url" content="https://michaelluochen.com/projects/vireo-tts/">
 <meta property="og:title" content="Vireo TTS 3B for Apple Silicon">
-<meta property="og:description" content="Michael Chen&#x27;s unofficial MLX builds of Breeze TTS 2 for Apple Silicon, with measured speed, quality limits, and non-commercial weights.">
+<meta property="og:description" content="My unofficial build of BreezeBlue’s Breeze TTS 2 for Apple Silicon. The small version keeps up with real time on an M2 laptop.">
 <meta property="og:image" content="https://michaelluochen.com/images/social/vireo-tts.png?v=255bd5c67e">
 <meta property="og:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled Vireo TTS 3B for Apple Silicon.">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vireo TTS 3B for Apple Silicon">
-<meta name="twitter:description" content="Michael Chen&#x27;s unofficial MLX builds of Breeze TTS 2 for Apple Silicon, with measured speed, quality limits, and non-commercial weights.">
+<meta name="twitter:description" content="My unofficial build of BreezeBlue’s Breeze TTS 2 for Apple Silicon. The small version keeps up with real time on an M2 laptop.">
 <meta name="twitter:image" content="https://michaelluochen.com/images/social/vireo-tts.png?v=255bd5c67e">
 <meta name="twitter:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled Vireo TTS 3B for Apple Silicon.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://michaelluochen.com/projects/vireo-tts/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"},{"@type":"ListItem","position":3,"name":"Vireo TTS 3B for Apple Silicon","item":"https://michaelluochen.com/projects/vireo-tts/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/vireo-tts/#work","name":"Vireo TTS 3B for Apple Silicon","description":"Michael Chen's unofficial MLX builds of Breeze TTS 2 for Apple Silicon, with measured speed, quality limits, and non-commercial weights.","url":"https://michaelluochen.com/projects/vireo-tts/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-mixed4bit","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/vireo-tts/#work","name":"Vireo TTS 3B for Apple Silicon","description":"My unofficial build of BreezeBlue’s Breeze TTS 2 for Apple Silicon. The small version keeps up with real time on an M2 laptop.","url":"https://michaelluochen.com/projects/vireo-tts/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-mixed4bit","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
 </script>
 <style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style></head>
 <body><a class="skip" href="#top">Skip to content</a><header class="masthead" aria-label="Site header"><div class="shell">
@@ -37,23 +37,22 @@
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
 <li><a href="/resume/">Resume</a></li></ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">Vireo TTS 3B for Apple Silicon</span></li></ol></nav><h1>Vireo TTS 3B for Apple Silicon</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
+<div class="entry-body">
+
+<p>Breeze TTS 2 is a 3B speech model by BreezeBlue. I wanted it to run on my laptop, so I made this unofficial build. BreezeBlue hasn’t reviewed or endorsed it.</p>
+<p>There are two versions. The bf16 one keeps the original precision, and I use it as the reference. It can’t keep up with real time. The other is pruned and mostly stored in 4 bits, and it can.</p>
+<dl class="readout">
+<div><dt>mixed 4-bit, real time</dt><dd>1.15×</dd></div>
+<div><dt>bf16 reference, real time</dt><dd>0.41×</dd></div>
+<div><dt>peak GPU memory, 4-bit / bf16</dt><dd>3.0 / 7.0<span class="u"> GB</span></dd></div>
+<div><dt>warm first audio</dt><dd>285–322<span class="u"> ms</span></dd></div>
+</dl>
+<p class="limits"><b>Limits.</b> The speeds are the best of three runs on one M2. I picked the 4-bit version from more than sixty tries, using one set of test phrases. It gets 0.93% of words wrong there, and 3.68% on text it hadn’t seen. At its worst it sounds less like the speaker than the bf16 version does, 0.856 against 0.903. The clip I calibrated it with is private, so nobody else can rebuild it exactly.</p>
+<p class="src">Weights: BreezeBlue Research and Non-Commercial License, gated, no commercial use. Runtime code: Apache-2.0. <a href="https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-mixed4bit" rel="noopener">mixed 4-bit card</a> · <a href="https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-bf16" rel="noopener">bf16 card</a> · <a href="https://huggingface.co/BreezeBlue/Breeze-TTS-2" rel="noopener">upstream Breeze TTS 2</a></p>
+</div>
 <dl class="entry-meta">
 <div><dt>status</dt><dd>two public builds</dd></div>
 <div><dt>machine</dt><dd>M2 MacBook Pro, 16 GB</dd></div>
 <div><dt>licence</dt><dd>research and non-commercial only (weights), not open source</dd></div>
 <div><dt>base</dt><dd>Breeze TTS 2 by BreezeBlue</dd></div>
-</dl>
-<div class="entry-body">
-
-<p>Vireo is my unofficial MLX build of Breeze TTS 2, a 3B speech model by BreezeBlue. BreezeBlue has not reviewed or endorsed it. It comes in two builds. The bfloat16 build converts the released checkpoint to MLX at unchanged precision, as the quality reference. The mixed 4-bit build adds activation-calibrated pruning and per-stage low-bit quantization, and it is the one I optimised and measured end to end.</p>
-<dl class="readout">
-<div><dt>mixed 4-bit, real time</dt><dd>1.15×</dd></div>
-<div><dt>bf16 reference, real time</dt><dd>0.41×</dd></div>
-<div><dt>peak GPU memory</dt><dd>3.0 / 7.0<span class="u"> GB</span></dd></div>
-<div><dt>warm first audio</dt><dd>285–322<span class="u"> ms</span></dd></div>
-</dl>
-<p class="limits"><b>Limits.</b> Speed is the best of three runs on one M2 and does not transfer to other machines. I picked the 4-bit build from more than sixty candidates against one probe set: its development word error rate is 0.0093, but 0.0368 on held-out text. Its worst speaker similarity, 0.856, is below the bf16 build's 0.903. The two builds are close on quality and far apart on cost; the compressed one is not uniformly better. The calibration clip is private, so nobody else can rebuild the 4-bit weights bit for bit.</p>
-<p class="src">Weights: BreezeBlue Research and Non-Commercial License, gated, no commercial use. Runtime code: Apache-2.0.
-              <a href="https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-mixed4bit" rel="noopener">mixed 4-bit card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-bf16" rel="noopener">bf16 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/BreezeBlue/Breeze-TTS-2" rel="noopener">upstream Breeze TTS 2 <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
+</dl></div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>

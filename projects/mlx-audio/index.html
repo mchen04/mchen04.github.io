@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>mlx-audio decoder fix · Michael Chen</title><meta name="description" content="Michael Chen&#x27;s merged mlx-audio fixes address decoder volume and pitch alignment, checked against PyTorch reference audio over 55 utterances."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
+<title>mlx-audio decoder fix · Michael Chen</title><meta name="description" content="Kokoro came out too quiet in MLX. I compared it with the PyTorch original layer by layer, found five differences, and got the fixes merged."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
 <link rel="canonical" href="https://michaelluochen.com/projects/mlx-audio/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:url" content="https://michaelluochen.com/projects/mlx-audio/">
 <meta property="og:title" content="mlx-audio decoder fix">
-<meta property="og:description" content="Michael Chen&#x27;s merged mlx-audio fixes address decoder volume and pitch alignment, checked against PyTorch reference audio over 55 utterances.">
+<meta property="og:description" content="Kokoro came out too quiet in MLX. I compared it with the PyTorch original layer by layer, found five differences, and got the fixes merged.">
 <meta property="og:image" content="https://michaelluochen.com/images/social/mlx-audio.png?v=c79d4b725f">
 <meta property="og:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled mlx-audio decoder fix.">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="mlx-audio decoder fix">
-<meta name="twitter:description" content="Michael Chen&#x27;s merged mlx-audio fixes address decoder volume and pitch alignment, checked against PyTorch reference audio over 55 utterances.">
+<meta name="twitter:description" content="Kokoro came out too quiet in MLX. I compared it with the PyTorch original layer by layer, found five differences, and got the fixes merged.">
 <meta name="twitter:image" content="https://michaelluochen.com/images/social/mlx-audio.png?v=c79d4b725f">
 <meta name="twitter:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled mlx-audio decoder fix.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://michaelluochen.com/projects/mlx-audio/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"},{"@type":"ListItem","position":3,"name":"mlx-audio decoder fix","item":"https://michaelluochen.com/projects/mlx-audio/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/mlx-audio/#work","name":"mlx-audio decoder fix","description":"Michael Chen's merged mlx-audio fixes address decoder volume and pitch alignment, checked against PyTorch reference audio over 55 utterances.","url":"https://michaelluochen.com/projects/mlx-audio/","contributor":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://github.com/Blaizzy/mlx-audio/pull/859","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/mlx-audio/#work","name":"mlx-audio decoder fix","description":"Kokoro came out too quiet in MLX. I compared it with the PyTorch original layer by layer, found five differences, and got the fixes merged.","url":"https://michaelluochen.com/projects/mlx-audio/","contributor":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://github.com/Blaizzy/mlx-audio/pull/859","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
 </script>
 </head>
 <body><a class="skip" href="#top">Skip to content</a><header class="masthead" aria-label="Site header"><div class="shell">
@@ -37,26 +37,19 @@
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
 <li><a href="/resume/">Resume</a></li></ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">mlx-audio decoder fix</span></li></ol></nav><h1>mlx-audio decoder fix</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
+<div class="entry-body">
+
+<p>While I was building <a href="/projects/kestrel-tts/">Kestrel</a>, I noticed that the Kokoro voice came out too quiet in mlx-audio. I gave the MLX decoder and the PyTorch original the same input, compared them layer by layer, and found five differences. KittenTTS uses the same decoder, so it had them too.</p>
+<p>Two of them changed the sound. Everything was 2.5 dB too quiet, because the two libraries scale the last step differently: MLX divides by <span class="num">Σw</span> and PyTorch by <span class="num">Σw²</span>. And the part that predicts pitch was one frame out of step with itself. Lining it up took that error from <span class="num">0.134</span> to <span class="num">0.0000</span>.</p>
+<dl class="readout">
+<div><dt>distance from the original (MCD)</dt><dd>7.29 → 4.09<span class="u"> dB</span></dd></div>
+<div><dt>pitch error (F0 RMSE)</dt><dd>11.5 → 5.1<span class="u"> Hz</span></dd></div>
+</dl>
+<p class="why">Measured over 55 recordings. The original never sounds exactly the same twice, so I set the pass marks by how much it differs from itself.</p>
+</div>
 <dl class="entry-meta">
 <div><dt>status</dt><dd>merged 5 August 2026</dd></div>
 <div><dt>where</dt><dd>Blaizzy/mlx-audio</dd></div>
 <div><dt>check</dt><dd>55 utterances, fp32 reference</dd></div>
 </dl>
-<div class="entry-body">
-
-<p>I found five differences between the MLX iSTFTNet decoders (Kokoro, KittenTTS) and their PyTorch reference. I compared intermediate tensors layer by layer using identical phoneme and style inputs. The fixes merged upstream.</p>
-<p>Two differences affected the audio. Every Kokoro render was
-              <span class="num">2.5 dB</span> quiet, because MLX's <span class="num">istft</span>
-              divides the overlap-add by <span class="num">Σw</span> and
-              <span class="num">torch.istft</span> divides by <span class="num">Σw²</span>. And the
-              upsample path in the pitch and energy predictor was misaligned by one frame against its
-              own shortcut: F0 relative RMSE <span class="num">0.134 → 0.0000</span>.</p>
-<dl class="readout">
-<div><dt>MCD</dt><dd>7.29 → 4.09<span class="u"> dB</span></dd></div>
-<div><dt>F0 RMSE</dt><dd>11.5 → 5.1<span class="u"> Hz</span></dd></div>
-</dl>
-<p class="why">Checked against frozen fp32 reference audio over 55 utterances, with the
-              thresholds calibrated to the reference model's own render-to-render noise floor, since
-              the decoder is stochastic. I hit this while building Kestrel.</p>
-</div>
-<p class="cta-row"><a class="cta" href="https://github.com/Blaizzy/mlx-audio/pull/859" rel="noopener">Project source</a></p></div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
+<p class="cta-row"><a class="cta" href="https://github.com/Blaizzy/mlx-audio/pull/859" rel="noopener">See the merged fix</a></p></div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>

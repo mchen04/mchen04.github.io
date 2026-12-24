@@ -23,7 +23,6 @@ label = f'{today:%B} {today.day}, {today.year}'
 path = 'projects/index.html'
 html = open(path).read()
 html = re.sub(r'(<tbody id="wire-rows">\n).*?(</tbody>)', lambda m: m.group(1) + rows + m.group(2), html, flags=re.S)
-html = re.sub(r'This dated sample is from [A-Z][a-z]+ \d+, \d{4}\.', f'This dated sample is from {label}.', html)
 html = re.sub(r'Cached sample from [^<]*', f'Cached sample from {label} · {len(events)} events · {first} to {last} UTC', html)
 open(path, 'w').write(html)
 print(len(events), 'events,', len(hours), 'hours,', first, 'to', last)

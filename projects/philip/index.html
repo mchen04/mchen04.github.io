@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6efe2">
 <title>PHiLIP: image-generation prototype · Michael Chen</title>
-<meta name="description" content="PHiLIP is a team-built image-generation prototype on AMD ROCm and PixArt-alpha. I describe our award, historical timings and current limits.">
+<meta name="description" content="PHiLIP is my team’s image generator that works from the picture you pick. It won the AMD University Program Award.">
 <meta name="author" content="Michael Chen">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://michaelluochen.com/projects/philip/">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://michaelluochen.com/projects/philip/">
 <meta property="og:title" content="PHiLIP: image-generation prototype · Michael Chen">
-<meta property="og:description" content="PHiLIP is a team-built image-generation prototype on AMD ROCm and PixArt-alpha. I describe our award, historical timings and current limits.">
+<meta property="og:description" content="PHiLIP is my team’s image generator that works from the picture you pick. It won the AMD University Program Award.">
 <meta property="og:image" content="https://michaelluochen.com/images/social/philip.png?v=d8e5e3af9f">
 <meta property="og:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled PHiLIP: image-generation prototype.">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PHiLIP: image-generation prototype · Michael Chen">
-<meta name="twitter:description" content="PHiLIP is a team-built image-generation prototype on AMD ROCm and PixArt-alpha. I describe our award, historical timings and current limits.">
+<meta name="twitter:description" content="PHiLIP is my team’s image generator that works from the picture you pick. It won the AMD University Program Award.">
 <meta name="twitter:image" content="https://michaelluochen.com/images/social/philip.png?v=d8e5e3af9f">
 <meta name="twitter:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled PHiLIP: image-generation prototype.">
 
@@ -41,7 +41,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/projects/philip/#page","url":"https://michaelluochen.com/projects/philip/","name":"PHiLIP","description":"PHiLIP is a team-built image-generation prototype on AMD ROCm and PixArt-alpha. I describe our award, historical timings and current limits.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en","breadcrumb":{"@id":"https://michaelluochen.com/projects/philip/#breadcrumb"},"citation":["https://github.com/mchen04/PHiLIP#readme","https://github.com/mchen04/PHiLIP/blob/35722ec046f4fa27a9815367d48af4adb6ee0ce3/style_prompt.json"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"},{"@type":"ListItem","position":3,"name":"PHiLIP","item":"https://michaelluochen.com/projects/philip/"}],"@id":"https://michaelluochen.com/projects/philip/#breadcrumb"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://michaelluochen.com/projects/philip/#work","name":"PHiLIP","description":"PHiLIP is a team-built image-generation prototype on AMD ROCm and PixArt-alpha. I describe our award, historical timings and current limits.","url":"https://michaelluochen.com/projects/philip/","contributor":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"applicationCategory":"MultimediaApplication","operatingSystem":"Linux (AMD ROCm)","sameAs":"https://www.hackster.io/engineers-ucr/philip-personalized-human-in-loop-image-production-b90133"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://michaelluochen.com/projects/philip/#work","name":"PHiLIP","description":"PHiLIP is my team’s image generator that works from the picture you pick. It won the AMD University Program Award.","url":"https://michaelluochen.com/projects/philip/","contributor":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"applicationCategory":"MultimediaApplication","operatingSystem":"Linux (AMD ROCm)","sameAs":"https://www.hackster.io/engineers-ucr/philip-personalized-human-in-loop-image-production-b90133"}
 </script>
 <style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style></head>
 <body>
@@ -58,51 +58,22 @@
 <li><a href="/about/">About</a></li>
 <li><a href="/resume/">Resume</a></li></ul></nav></div></header>
 
-<main id="top" tabindex="-1" class="page-case case-philip">
-
-  <div class="page-head">
-    <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">PHiLIP</span></li></ol></nav>
-      <p class="tag"><b>Project</b></p>
-      <h1>PHiLIP</h1>
-      <p class="tag">human-in-the-loop image generation on AMD ROCm</p>
-      <p class="tag"><a href="https://www.hackster.io/engineers-ucr/philip-personalized-human-in-loop-image-production-b90133" rel="noopener">team writeup on Hackster</a></p>
-      <p class="context">Part of <a href="/ml/">ML &amp; Research</a>.</p>
-    </div>
-  </div>
-
-  <section class="shelf project" aria-label="PHiLIP case">
-    <div class="shell">
-      <article class="case solo">
-        <div>
-          <p class="case-what">Our PHiLIP prototype combines human feedback with image generation using
-            AMD ROCm and PixArt-alpha. It won the <strong>AMD University Program Award</strong>
-            in the AMD Pervasive AI Developer Contest.</p>
-          <p class="case-what">The team's 2024 writeup reports about <strong>five seconds for nine
-            guidance images</strong> and about <strong>five seconds for enhancement</strong>.
-            The public source contains <strong>71 style presets</strong>.</p>
-          <p class="case-what">These are historical prototype timings. The current README documents
-            route and configuration mismatches, plus machine-specific dependency paths.
-            It does not verify model loading or end-to-end operation.</p>
-        </div>
-        <div class="aside">
-          <dl class="readout">
-            <div><dt>guidance images</dt><dd>~5<span class="u">s per 9</span></dd></div>
-            <div><dt>enhancement</dt><dd>~5<span class="u">s</span></dd></div>
-            <div><dt>style presets</dt><dd>71</dd></div>
-          </dl>
-          <p class="src">The <a href="https://www.hackster.io/engineers-ucr/philip-personalized-human-in-loop-image-production-b90133" rel="noopener">team writeup</a>
-            describes the prototype and its historical timing.
-            <a href="https://www.hackster.io/contests/amd2023#category-1092" rel="noopener">Official contest results</a>
-            confirm the award. The <a href="https://github.com/mchen04/PHiLIP#readme" rel="noopener">repository README</a>
-            documents the code and its current limits.
-            <a href="https://github.com/mchen04/PHiLIP/blob/35722ec046f4fa27a9815367d48af4adb6ee0ce3/style_prompt.json" rel="noopener">Style preset source</a>.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-</main>
+<main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">PHiLIP</span></li></ol></nav><h1>PHiLIP</h1></div></div><section class="shelf"><div class="shell"><article class="case solo">
+<div>
+<p class="case-what">It’s hard to describe the picture in your head. PHiLIP shows you nine at a time instead. You pick the closest one, and it works from there.</p>
+<p class="case-what">I built it with a team at UC Riverside for the AMD Pervasive AI Developer Contest, using PixArt-alpha on AMD’s ROCm. It won the <strong>AMD University Program Award</strong>.</p>
+<p class="limits"><b>Limits.</b> It was a prototype. The five-second times are the ones we reported in 2024. The code on GitHub has parts that no longer fit together, and it hasn’t been checked from start to finish.</p>
+<p class="cta-row"><a class="cta" href="https://www.hackster.io/engineers-ucr/philip-personalized-human-in-loop-image-production-b90133" rel="noopener">Read the team’s writeup</a><a class="cta-quiet" href="https://github.com/mchen04/PHiLIP#readme" rel="noopener">Source</a></p>
+</div>
+<div class="aside">
+<dl class="readout">
+<div><dt>making nine pictures</dt><dd>~5<span class="u">s</span></dd></div>
+<div><dt>enhancing one</dt><dd>~5<span class="u">s</span></dd></div>
+<div><dt>style presets</dt><dd>71</dd></div>
+</dl>
+<p class="src"><a href="https://www.hackster.io/contests/amd2023#category-1092" rel="noopener">Official contest results</a> · <a href="https://github.com/mchen04/PHiLIP/blob/35722ec046f4fa27a9815367d48af4adb6ee0ce3/style_prompt.json" rel="noopener">The style presets</a></p>
+</div>
+</article><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main>
 
 <footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 

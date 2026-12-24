@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Epub Listener · Michael Chen</title><meta name="description" content="A Python CLI that turns EPUB books into chaptered MP3 audiobooks, with resumable narration and timestamped read-along transcripts."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
+<title>Epub Listener · Michael Chen</title><meta name="description" content="Epub Listener turns an EPUB into an audiobook with chapters and a timed transcript, using the voice you choose."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
 <link rel="canonical" href="https://michaelluochen.com/projects/epub-listener/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:url" content="https://michaelluochen.com/projects/epub-listener/">
 <meta property="og:title" content="Epub Listener">
-<meta property="og:description" content="A Python CLI that turns EPUB books into chaptered MP3 audiobooks, with resumable narration and timestamped read-along transcripts.">
+<meta property="og:description" content="Epub Listener turns an EPUB into an audiobook with chapters and a timed transcript, using the voice you choose.">
 <meta property="og:image" content="https://michaelluochen.com/images/social/epub-listener.jpg?v=96aae86c27">
 <meta property="og:image:alt" content="An illustrated market scene with striped stalls and kites from Michael Chen’s portfolio, titled Epub Listener.">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Epub Listener">
-<meta name="twitter:description" content="A Python CLI that turns EPUB books into chaptered MP3 audiobooks, with resumable narration and timestamped read-along transcripts.">
+<meta name="twitter:description" content="Epub Listener turns an EPUB into an audiobook with chapters and a timed transcript, using the voice you choose.">
 <meta name="twitter:image" content="https://michaelluochen.com/images/social/epub-listener.jpg?v=96aae86c27">
 <meta name="twitter:image:alt" content="An illustrated market scene with striped stalls and kites from Michael Chen’s portfolio, titled Epub Listener.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://michaelluochen.com/projects/epub-listener/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Projects & Fun","item":"https://michaelluochen.com/projects/"},{"@type":"ListItem","position":3,"name":"Epub Listener","item":"https://michaelluochen.com/projects/epub-listener/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://michaelluochen.com/projects/epub-listener/#work","name":"Epub Listener","description":"A Python CLI that turns EPUB books into chaptered MP3 audiobooks, with resumable narration and timestamped read-along transcripts.","url":"https://michaelluochen.com/projects/epub-listener/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"applicationCategory":"UtilitiesApplication","operatingSystem":"macOS","sameAs":"https://github.com/mchen04/epub-listener"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://michaelluochen.com/projects/epub-listener/#work","name":"Epub Listener","description":"Epub Listener turns an EPUB into an audiobook with chapters and a timed transcript, using the voice you choose.","url":"https://michaelluochen.com/projects/epub-listener/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"applicationCategory":"UtilitiesApplication","operatingSystem":"macOS","sameAs":"https://github.com/mchen04/epub-listener"}
 </script>
 </head>
 <body><a class="skip" href="#top">Skip to content</a><header class="masthead" aria-label="Site header"><div class="shell">
@@ -37,12 +37,8 @@
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
 <li><a href="/resume/">Resume</a></li></ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects &amp; Fun</a></li><li><span aria-current="page">Epub Listener</span></li></ol></nav><h1>Epub Listener</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
-
-<span class="d">Python CLI. EPUB in, chaptered MP3 out, via Edge-TTS, local Kokoro,
-              Kestrel on Apple Silicon with a separate engine install, compatible Hugging Face
-              text-to-speech pipeline models, or a local command that writes audio.
-              Resume checks chapter text and narration settings before reusing audio.
-              Embeds a timestamped read-along transcript. A <a href="https://github.com/mchen04/epub-listener/commit/41d042c9bac05e72d8dfd425f4ff572c1fdf1969" rel="noopener">historical Kokoro/Edge-TTS check</a>
-              reports median word-onset error below 30ms on isolated calibration words.
-              Other backends can provide estimated sentence cues.</span>
+<p>I wrote Epub Listener so I could listen to the web novels I read. It’s a command-line tool that turns an EPUB into one MP3 with chapter markers. It also puts a timed transcript inside, so a player like <a href="/projects/hark/">Hark</a> can highlight the words as they’re read.</p>
+<p>You pick the voice: Microsoft’s Edge voices, Kokoro on your own computer, <a href="/projects/kestrel-tts/">Kestrel</a> on a Mac if you install it, another Hugging Face speech model, or any command that writes audio. If a long book stops partway, it reuses the finished chapters as long as the text and voice settings haven’t changed.</p>
+<p>In <a href="https://github.com/mchen04/epub-listener/commit/41d042c9bac05e72d8dfd425f4ff572c1fdf1969" rel="noopener">an older check</a> with Kokoro and the Edge voices, the typical word was timed to within 30 ms. That was on single words, not whole books. Other voices may only get estimated sentence timing.</p>
+<p class="built">Python</p>
 <p class="cta-row"><a class="cta" href="https://github.com/mchen04/epub-listener" rel="noopener">Project source</a></p></div><p class="more"><a href="/projects/">Back to Projects &amp; Fun</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>

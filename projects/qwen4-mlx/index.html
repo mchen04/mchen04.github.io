@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Qwen4-35B-A3B for MLX · Michael Chen</title><meta name="description" content="Nine MLX checkpoints of Qwen4-35B-A3B for Apple Silicon: REAP-192 4-bit resident at 38.7 tok/s and lossless BF16 streamed over HTTP Range."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen"><meta name="robots" content="index,follow">
+<title>Qwen4-35B-A3B for MLX · Michael Chen</title><meta name="description" content="Qwen4-35B-A3B is too big for a 24 GB Mac. I made nine MLX builds of it, and the one I use writes 38.7 tokens a second."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen"><meta name="robots" content="index,follow">
 <link rel="canonical" href="https://michaelluochen.com/projects/qwen4-mlx/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:url" content="https://michaelluochen.com/projects/qwen4-mlx/">
 <meta property="og:title" content="Qwen4-35B-A3B for MLX · Michael Chen">
-<meta property="og:description" content="Nine MLX checkpoints of Qwen4-35B-A3B for Apple Silicon: REAP-192 4-bit resident at 38.7 tok/s and lossless BF16 streamed over HTTP Range.">
+<meta property="og:description" content="Qwen4-35B-A3B is too big for a 24 GB Mac. I made nine MLX builds of it, and the one I use writes 38.7 tokens a second.">
 <meta property="og:image" content="https://michaelluochen.com/images/social/qwen4-mlx.jpg?v=fcee92d006">
 <meta property="og:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled Qwen4-35B-A3B for MLX.">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Qwen4-35B-A3B for MLX · Michael Chen">
-<meta name="twitter:description" content="Nine MLX checkpoints of Qwen4-35B-A3B for Apple Silicon: REAP-192 4-bit resident at 38.7 tok/s and lossless BF16 streamed over HTTP Range.">
+<meta name="twitter:description" content="Qwen4-35B-A3B is too big for a 24 GB Mac. I made nine MLX builds of it, and the one I use writes 38.7 tokens a second.">
 <meta name="twitter:image" content="https://michaelluochen.com/images/social/qwen4-mlx.jpg?v=fcee92d006">
 <meta name="twitter:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled Qwen4-35B-A3B for MLX.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://michaelluochen.com/projects/qwen4-mlx/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"},{"@type":"ListItem","position":3,"name":"Qwen4-35B-A3B for MLX","item":"https://michaelluochen.com/projects/qwen4-mlx/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/qwen4-mlx/#work","name":"Qwen4-35B-A3B for MLX","description":"Nine MLX checkpoints of Qwen4-35B-A3B for Apple Silicon: REAP-192 4-bit resident at 38.7 tok/s and lossless BF16 streamed over HTTP Range.","url":"https://michaelluochen.com/projects/qwen4-mlx/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/qwen4-mlx/#work","name":"Qwen4-35B-A3B for MLX","description":"Qwen4-35B-A3B is too big for a 24 GB Mac. I made nine MLX builds of it, and the one I use writes 38.7 tokens a second.","url":"https://michaelluochen.com/projects/qwen4-mlx/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
 </script>
 <style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style></head>
 <body><a class="skip" href="#top">Skip to content</a><header class="masthead" aria-label="Site header"><div class="shell">
@@ -37,39 +37,39 @@
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
 <li><a href="/resume/">Resume</a></li></ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">Qwen4-35B-A3B for MLX</span></li></ol></nav><h1>Qwen4-35B-A3B for MLX</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
+<div class="entry-body">
+<p>Qwen4-35B-A3B is Qwen’s model, not mine. I wanted to run it at home, but at full size it’s 105.84 GiB and my Mac mini has 24. So I made nine versions for MLX, Apple’s machine-learning framework. They’ve been downloaded 4,579 times.</p>
+<p>The one I use every day is REAP-192 4-bit. I pruned the experts the model uses least, stored the rest in 4 bits, and left an 11.92 GiB lookup table on disk instead of in memory. It got 9 of 10 text questions and 4 of 4 picture questions right.</p>
+<p>The lossless BF16 build runs on the same Mac too, by fetching pieces over the network as it needs them. It’s for checking the smaller builds against, not for chatting.</p>
+<dl class="readout">
+<div><dt>REAP-192 4-bit, writing</dt><dd>38.7<span class="u"> tok/s</span></dd></div>
+<div><dt>reading a 1,024-token prompt</dt><dd>344<span class="u"> tok/s</span></dd></div>
+</dl>
+<p class="limits"><b>Limits.</b> Every pruned build looks at a blue circle and calls it a <code>blue oval</code>; the unpruned ones get it right. I didn’t publish three others: REAP-128 8-bit failed questions it hadn’t seen, 2-bit fell apart, and 1-bit doesn’t run in <code>mlx-vlm</code>.</p>
+<article class="article">
+<h2>All nine builds</h2>
+<p>A resident build sits in memory whole. A bounded one loads a piece at a time, so it fits but runs slowly. The two REAP-128 builds are experimental, and I’ve checked the other seven.</p>
+<table>
+<thead><tr><th scope="col">Build</th><th scope="col">On my Mac</th><th scope="col">Weights, GiB</th><th scope="col">Peak memory, GiB</th></tr></thead>
+<tbody>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">Lossless BF16</a></td><td>bounded</td><td>105.84</td><td>14.03</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-8bit-MLX" rel="noopener">Unpruned 8-bit</a></td><td>bounded</td><td>35.48</td><td>9.36</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-6bit-MLX" rel="noopener">Unpruned 6-bit</a></td><td>bounded</td><td>27.34</td><td>8.96</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-4bit-MLX" rel="noopener">Unpruned 4-bit</a></td><td>bounded</td><td>19.19</td><td>9.70</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-8bit-MLX" rel="noopener">REAP-192 8-bit</a></td><td>bounded</td><td>27.51</td><td>9.35</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-6bit-MLX" rel="noopener">REAP-192 6-bit</a></td><td>bounded</td><td>21.24</td><td>8.96</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit</a></td><td>resident</td><td>14.96</td><td>17.32</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP128-6bit-MLX" rel="noopener">REAP-128 6-bit</a></td><td>resident</td><td>15.14</td><td>17.14</td></tr>
+<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP128-4bit-MLX" rel="noopener">REAP-128 4-bit</a></td><td>resident</td><td>10.74</td><td>13.13</td></tr>
+</tbody>
+</table>
+</article>
+<p class="src"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen’s original model</a> · <a href="https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79" rel="noopener">All nine on Hugging Face</a></p>
+</div>
 <dl class="entry-meta">
-<div><dt>status</dt><dd>9 public builds (7 verified, 2 experimental)</dd></div>
+<div><dt>status</dt><dd>9 public builds</dd></div>
 <div><dt>machine</dt><dd>base M4 Mac mini, 24 GiB</dd></div>
 <div><dt>licence</dt><dd>Apache-2.0, inherited</dd></div>
 <div><dt>base</dt><dd>Qwen/Qwen4-35B-A3B</dd></div>
 </dl>
-<div class="entry-body">
-<p>The base model is Qwen’s, not mine. I built a nine-checkpoint MLX release family for Apple Silicon (<code>mlx-vlm</code>), totaling 4,579 Hugging Face downloads. Every quantized build moves the 11.92 GiB n-gram PLE table into an external mmap store (<code>ple-store.json</code>) outside wired GPU memory so larger checkpoints fit on a base 24 GiB M4 Mac mini.</p>
-<p>For daily local use on 24 GiB, REAP-192 4-bit keeps 14.96 GiB of weights resident and decodes at 38.7 tok/s (344 tok/s prompt at 1,024 tokens) with 9/10 held-out text QA, 4/4 vision QA, and 3.690 held-out perplexity. The lossless 105.84 GiB BF16 build preserves all 1,466 logical tensors bit-exact and runs on a 24 GiB Mac by streaming shards on demand over HTTP Range in 14.03 GiB peak MLX RAM.</p>
-<dl class="readout">
-<div><dt>REAP-192 4-bit decode</dt><dd>38.7<span class="u"> tok/s</span></dd></div>
-<div><dt>prompt, 1024-tok</dt><dd>344<span class="u"> tok/s</span></dd></div>
-<div><dt>resident / external PLE</dt><dd>14.96 / 11.92<span class="u"> GiB</span></dd></div>
-<div><dt>lossless BF16 peak RAM</dt><dd>14.03<span class="u"> GiB</span></dd></div>
-</dl>
-<article class="article">
-<h2>Nine published builds</h2>
-<table>
-<thead><tr><th scope="col">Edition</th><th scope="col">Status</th><th scope="col">24 GiB mode</th><th scope="col">Resident</th><th scope="col">Peak RAM</th></tr></thead>
-<tbody>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">Lossless BF16</a></td><td>verified</td><td>bounded</td><td>105.84 GiB</td><td>14.03 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-8bit-MLX" rel="noopener">Unpruned 8-bit</a></td><td>verified</td><td>bounded</td><td>35.48 GiB</td><td>9.36 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-6bit-MLX" rel="noopener">Unpruned 6-bit</a></td><td>verified</td><td>bounded</td><td>27.34 GiB</td><td>8.96 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-4bit-MLX" rel="noopener">Unpruned 4-bit</a></td><td>verified</td><td>bounded</td><td>19.19 GiB</td><td>9.70 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-8bit-MLX" rel="noopener">REAP-192 8-bit</a></td><td>verified</td><td>bounded</td><td>27.51 GiB</td><td>9.35 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-6bit-MLX" rel="noopener">REAP-192 6-bit</a></td><td>verified</td><td>bounded</td><td>21.24 GiB</td><td>8.96 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit</a></td><td>verified</td><td>resident</td><td>14.96 GiB</td><td>17.32 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP128-6bit-MLX" rel="noopener">REAP-128 6-bit</a></td><td>experimental</td><td>resident</td><td>15.14 GiB</td><td>17.14 GiB</td></tr>
-<tr><td><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP128-4bit-MLX" rel="noopener">REAP-128 4-bit</a></td><td>experimental</td><td>resident</td><td>10.74 GiB</td><td>13.13 GiB</td></tr>
-</tbody>
-</table>
-</article>
-<p class="limits"><b>Limits.</b> On the synthetic shape fixture (128×128 red square and blue circle), every REAP-pruned build reports <code>blue oval</code> instead of <code>blue circle</code>, whereas unpruned builds report <code>blue circle</code>. The REAP-128 6-bit and 4-bit checkpoints remain experimental. Three candidates were not published: REAP-128 8-bit failed unseen factual QA, uniform 2-bit RTN collapsed (PPL ~1000, 0/10 text QA), and 1-bit <code>SwitchLinear</code> was not supported in <code>mlx-vlm</code>.</p>
-<p class="src"><a href="https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79" rel="noopener">Hugging Face collection <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">Lossless BF16 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
+<p class="cta-row"><a class="cta" href="/writing/qwen4-35b-mlx-24gb-mac/">How I got it to fit</a></p></div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
