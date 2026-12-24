@@ -6,8 +6,6 @@ import re
 import subprocess
 import tempfile
 
-from PIL import Image
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'images', 'social')
 SITE = 'https://michaelluochen.com'
@@ -27,9 +25,11 @@ LABELS = {'work': 'Work', 'ml': 'ML & Research', 'projects': 'Projects & Fun', '
 
 
 def shell():
+    if os.environ.get('CHROME'):
+        return os.environ['CHROME']
     paths = glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell'))
     if not paths:
-        raise SystemExit('no headless shell found')
+        raise SystemExit('no headless shell found; set CHROME to a Chrome binary')
     return sorted(paths)[-1]
 
 
@@ -80,7 +80,8 @@ def card_html(title, label, district):
     plate, _, scene, panel, scale, x0, y0 = DISTRICTS[district]
     font = 'file://' + os.path.join(ROOT, 'fonts', 'cormorant.woff2')
     art = 'file://' + os.path.join(ROOT, 'world', plate)
-    size = 2400 * scale
+    # The crops are in the middle 2400 units of a 4320-unit banner.
+    size, x0 = 4320 * scale, x0 + 960 * scale
     fs = 200
     kicker = html.escape(f'Michael Chen · {label}')
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -98,6 +99,7 @@ h1{{font:600 {fs}px/1 Cormorant,Georgia,serif;margin:22px 0 0;letter-spacing:-.0
 
 
 def render_card(title, label, district):
+    from PIL import Image
     markup = card_html(title, label, district)
     with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False, encoding='utf-8') as handle:
         handle.write(markup)
@@ -113,7 +115,7 @@ def render_card(title, label, district):
     if len(data) <= MAX_BYTES:
         os.unlink(png)
         return data, 'png', fs, wide, copy
-    for quality in (92, 86, 80, 74):
+    for quality in (92, 86, 80, 74, 68):
         with tempfile.NamedTemporaryFile(suffix='.jpg', delete=False) as handle:
             jpg = handle.name
         Image.open(png).convert('RGB').save(jpg, 'JPEG', quality=quality, optimize=True)
@@ -180,6 +182,9 @@ def render_page(path):
     filename = f'{slug}.{ext}'
     with open(os.path.join(OUT, filename), 'wb') as handle:
         handle.write(data)
+    other = os.path.join(OUT, f'{slug}.{"jpg" if ext == "png" else "png"}')
+    if os.path.exists(other):
+        os.unlink(other)
     digest = hashlib.sha256(data).hexdigest()[:10]
     image = f'{SITE}/images/social/{filename}?v={digest}'
     scene = DISTRICTS[district][2]

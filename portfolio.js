@@ -273,7 +273,7 @@ ready(function(){
       if(extra.length){
         var secondary=document.createElement('span');
         secondary.className='also';
-        secondary.textContent=' · also '+extra.join(', ');
+        secondary.textContent='also '+extra.join(', ');
         item.querySelector('.tag').appendChild(secondary);
       }
     });

@@ -531,6 +531,17 @@ figcaption{font:14px/1.6 var(--ui);color:var(--quiet);margin:14px 0}
 .topic-filter small{font:inherit;opacity:.7;margin-left:6px}
 .topic-status{font:14px var(--ui);color:var(--quiet);min-height:24px}
 .pin{color:var(--accent)}
+.also{display:block}
+.page-writing .page-head .src{max-width:74ch;margin-top:14px}
+.page-writing .shelf{padding-top:34px}
+.page-writing .shelf-head{margin-bottom:0}
+.page-writing .shelf-head h2{font-size:34px;margin-bottom:14px}
+.page-writing .topic-filter{margin:0 0 12px}
+.page-writing .picks{margin-top:8px;border-top:1px solid var(--line)}
+.page-writing .picks li{padding:18px 0}
+.page-writing .picks h3{font-size:24px;max-width:none}
+.page-writing .picks .tag{margin-top:5px}
+.page-writing .picks p:not(.tag){font-size:16.5px;line-height:1.55;margin-top:6px}
 .colophon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
 .colophon h3,.colophon h2{margin-bottom:22px;font-size:27px}
 .colophon p+p{margin-top:16px}
