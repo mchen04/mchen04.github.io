@@ -11,7 +11,10 @@ if (!existsSync(axePath)) {
   writeFileSync(axePath, await response.text());
 }
 const axe = readFileSync(axePath, 'utf8');
-const ab = (...args) => JSON.parse(execFileSync('agent-browser', ['--json', ...args], { encoding: 'utf8', maxBuffer: 64 << 20 }));
+const run = (args, input) => JSON.parse(execFileSync('agent-browser', ['--json', ...args], { encoding: 'utf8', input, maxBuffer: 64 << 20 }));
+const ab = (...args) => run(args);
+// Scripts go through standard input: axe-core is over 500 KB, and Linux refuses a single argument over 128 KB.
+const evaluate = (script) => run(['eval', '--stdin'], script);
 const pages = ['/', '/work/', '/ml/', '/projects/', '/writing/', '/writing/three-types-agent-work/', '/about/', '/resume/', '/projects/kestrel-tts/', '/404.html'];
 const list = paths.length ? paths : pages.flatMap((page) => [`${page}?time=day`, `${page}?time=night`]);
 
@@ -21,8 +24,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   for (const path of list) {
     ab('open', base + path);
     ab('wait', '600');
-    ab('eval', `${axe};1`);
-    const raw = ab('eval', `axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}).then(r=>JSON.stringify(r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,t:v.nodes.slice(0,3).map(x=>x.target.join(' '))}))))`).data.result;
+    evaluate(`${axe};1`);
+    const raw = evaluate(`axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}).then(r=>JSON.stringify(r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,t:v.nodes.slice(0,3).map(x=>x.target.join(' '))}))))`).data.result;
     const violations = JSON.parse(raw);
     total += violations.length;
     for (const v of violations) console.log(`${w}px ${path} ${v.impact} ${v.id} ×${v.n} ${v.t.join(' | ')}`);
