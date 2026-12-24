@@ -15,7 +15,7 @@ Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`)
 
 - [portfolio.css](portfolio.css): all styles. Colours are tokens on `:root`; `.night` on `<html>` swaps them for the dark theme. Each page's `<main>` class (`home`, `page-work`, `page-case`, …) picks its section banner; project and article pages pick theirs from the breadcrumb.
 - [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, and the activity chart.
-- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. [images/](images/) holds photos and app captures.
+- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Newsreader has no arrows or Greek letters, so those always come from a device font. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. [images/](images/) holds photos and app captures.
 
 ## Writing
 
@@ -44,6 +44,7 @@ one wind (left to right) and one light source per scene. Hero animations pause o
 - `python3 tools/site/social.py` redraws every page's share picture from its banner and the current title.
 - `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`.
 - `python3 tools/site/refresh_activity.py` refreshes the Projects activity chart from public GitHub events (needs `gh`).
+- `uv run tools/site/fonts.py` cuts both Newsreader files again from the pinned original; add a new character to its `CHARACTERS` first. `--check` fails if any page uses a character those files lack.
 - `python3 tools/site/prune_css.py` removes styles no page uses; `--check` fails if any remain.
 - `python3 tools/site/ping_indexnow.py` submits updated `sitemap.xml` URLs to IndexNow (`--dry-run`, `--since YYYY-MM-DD`, `--check`).
 
