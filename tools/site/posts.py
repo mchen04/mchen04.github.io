@@ -308,11 +308,18 @@ def new(path):
     date = head.get('date') or datetime.date.today().isoformat()
     slug = head.get('slug') or re.sub(r'[^a-z0-9]+', '-', re.sub(r'[\'’]', '', title.lower())).strip('-')
     also = [name.strip() for name in head.get('also', '').split(',') if name.strip()]
+    try:
+        valid_date = datetime.date.fromisoformat(date).isoformat() == date
+    except ValueError:
+        valid_date = False
+    # Projects, posts and sections share one directory of pictures, named by slug alone.
+    taken = slug in social.SECTIONS or os.path.isfile(os.path.join(ROOT, 'projects', slug, 'index.html'))
     problems = [text for bad, text in (
         (not 0 < len(title) <= 65, f'title needs 1 to 65 characters, has {len(title)}'),
         (not 50 <= len(description) <= 170, f'description needs 50 to 170 characters, has {len(description)}'),
         (not set([topic] + also) <= set(topics['topics']), f'topic must be one of: {", ".join(topics["topics"])}'),
-        (not re.fullmatch(r'\d{4}-\d\d-\d\d', date), 'date must look like 2027-01-31'),
+        (not valid_date, 'use a real date in YYYY-MM-DD format'),
+        (taken, f'{slug} already has a share picture; choose another slug in the draft'),
         (not re.fullmatch(r'[a-z0-9-]+', slug), 'slug takes only a-z, 0-9 and hyphens'),
         (not match[2].strip(), 'the draft has no text'),
         (os.path.exists(os.path.join(ROOT, 'writing', slug)), f'writing/{slug}/ exists; edit that page and run sync'),
