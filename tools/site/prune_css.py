@@ -13,7 +13,7 @@ for attr in re.findall(r'class=\\?"([^"\\]*)', html + code + helpers):
     known.update(re.findall(r'[A-Za-z][\w-]*', re.sub(r'\$\{[^}]*\}', '', attr)))
 for literal in re.findall(r"'([^'\n]*)'|`([^`]*)`", code):
     known.update(re.findall(r'[A-Za-z][\w-]*', ''.join(literal)))
-known.update({'js', 'night', 'nav-open', 'parallax', 'blueprint', 'is-blueprint', 'is-swapping', 'has-dropcap', 'dropcap', 'sep', 'pin', 'also', 'read-on', 'prev', 'next', 'time-toggle', 'to-day', 'to-night'})
+known.update({'js', 'night', 'nav-open', 'parallax', 'blueprint', 'is-blueprint', 'has-dropcap', 'dropcap', 'sep', 'pin', 'also', 'read-on', 'prev', 'next', 'time-toggle'})
 known.update(f'c{i}' for i in range(1, 10))
 
 

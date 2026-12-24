@@ -1,4 +1,5 @@
-import { rng, n, rect, circle, fill, gear, LIGHTS, skyline, ridge, cloud, clockTowerShape } from './kit.mjs';
+import { rng, n, rect, circle, fill, gear, LIGHTS, skyline, ridge, cloud, clockTowerShape, baluster } from './kit.mjs';
+import { skyObservatory } from './hero.mjs';
 import { nightPlate } from './night.mjs';
 import { cut, stroke, row } from './cupola.mjs';
 import { observatory as drawObservatory, OBSERVATORY_CUES } from './observatory.mjs';
@@ -875,6 +876,94 @@ function unwritten() {
   return frame('unw', [[0, '#f6ecd8'], [.55, '#f4dcb2'], [.74, '#f0c48f'], [1, '#e8a57c']], out.join(''), bleed, SITE_CUES);
 }
 
+// The finale is the opening terrace again at the end of the day, with the same
+// tower, arch and telescope behind it. One clock runs the round: the traveller
+// trims a lamp, walks on, and the city answers the last one until the telescope
+// finds the evening star.
+const EVENING = 36;
+const TERRACE = 586, COPING = 526, GLASS = 446;
+const LAMPS = Array.from({ length: 15 }, (_, i) => 80 + 160 * i);
+// [second the flame catches, lamp, side he stands on (-1 is its left)]
+const ROUND = [[.8, 5, 1], [4, 6, -1], [8, 7, -1], [12, 8, -1], [16, 9, -1], [23.1, 8, 1], [27.1, 7, 1], [31.1, 6, 1]];
+const REACH = 34;
+const stops = ROUND.map(([t, lamp, side]) => ({ t, x: LAMPS[lamp] + side * REACH, from: t - .7, to: t === 16 ? 21 : t + .9 }));
+const home = stops[0];
+const strolls = stops.map((stop, i) => [stop.to, stops[i + 1]?.from ?? 34.4]);
+// Each end of his round passes the light on along the terrace.
+const planted = (i) => (i < 5 || i > 9) && i % 2 === 0;
+const PASSED = LAMPS.flatMap((x, i) => (planted(i) ? [] : i < 5 ? [[x, 1.2 + .4 * (4 - i)]] : i > 9 ? [[x, 16.4 + .4 * (i - 10)]] : ROUND.filter(([, lamp]) => lamp === i).map(([t]) => [x, t])));
+
+const DUSK_CUES = move('evening', EVENING, [[0, [home.x, TERRACE]], ...stops.flatMap(({ x, from, to }, i) => (i ? [[[from, to], [x, TERRACE]]] : [[to, [x, TERRACE]]])), [[34.4, EVENING], [home.x, TERRACE]]], 'linear')
+  + cue('face', EVENING, [[[0, 1.45], 'transform:scaleX(-1)'], [[1.7, 17.8], 'transform:scaleX(1)'], [[18.05, EVENING], 'transform:scaleX(-1)']])
+  + show('stand', EVENING, [[0, 1], ...strolls.flatMap(([from, to]) => [[from, 0], [to, 1]]), [EVENING, 1]], 'step-end')
+  + show('walk', EVENING, [[0, 0], ...strolls.flatMap(([from, to]) => [[from, 1], [to, 0]]), [EVENING, 0]], 'step-end')
+  + turn('step', .84, [[[0, .84], 19], [.42, -19]])
+  + turn('pole', EVENING, [[0, 2], ...stops.flatMap(({ t }) => [...(t > 1 ? [[t - .75, -26]] : []), [[t - .1, t + .35], 10], [t + .85, -26]]), [35.1, -26], [EVENING, 2]])
+  + cue('scarf', .9, [[[0, .9], 'transform:skewY(-9deg) scaleX(.92)'], [.45, 'transform:skewY(10deg) scaleX(1.06)']])
+  + turn('doff', EVENING, [[[0, 18.7, 20.6, EVENING], 0], [[19.2, 20], -122]])
+  + move('cap', EVENING, [[[0, 19.1, 20.2, EVENING], [0, 0]], [[19.4, 19.9], [7, -9, 16]]])
+  + show('pass', EVENING, [[0, 0], [.25, 1], [2, .9], [[13, EVENING], 0]])
+  + cue('spark', EVENING, [[0, 'opacity:0'], ...ROUND.flatMap(([t, lamp]) => [[0, 'opacity:0;', .2], [.22, 'opacity:1;', '1.15) rotate(20deg'], [1.2, 'opacity:0;', '.4) rotate(45deg']].map(([after, seen, size]) => [t + after, `${seen}transform:translate(${LAMPS[lamp]}px,${GLASS}px) scale(${size})`])), [EVENING, 'opacity:0']])
+  + turn('chime', EVENING, [[[0, 16.5], 0], [16.9, 24], [17.5, -22], [18.1, 18], [18.7, -13], [19.3, 8], [19.9, -3], [[20.6, EVENING], 0]])
+  + cue('toll', EVENING, [[[0, 16.8], 'opacity:0;transform:scale(.25)'], [16.85, 'opacity:.8;transform:scale(.3)'], [[20.4, EVENING], 'opacity:0;transform:scale(1)']], 'ease-out')
+  + turn('scope', EVENING, [[[0, 17, 33, EVENING], 0], [18.3, 21], [[18.9, 29], 18]])
+  // The arch's own lamps start 3.2 seconds behind this clock.
+  + cue('beacon', EVENING, [[[0, 14.2], 'opacity:0;transform:scale(.4) rotate(-45deg)'], [14.6, 'opacity:1;transform:scale(1.2)'], [16, 'opacity:.8;transform:scale(1)'], [[22, EVENING], 'opacity:0;transform:scale(.6)']])
+  + cue('glint', EVENING, [[[0, 18.7, 19.9, EVENING], 'opacity:0;transform:scale(.2)'], [19.1, 'opacity:1;transform:scale(1.5) rotate(40deg)']])
+  + cue('vesper', EVENING, [[[0, 18.6, 23, EVENING], 'transform:scale(.55)'], [19.3, 'transform:scale(1.35) rotate(45deg)'], [20.2, 'transform:scale(1) rotate(45deg)']])
+  + cue('roost', EVENING, [[[0, 16.9], 'opacity:0;transform:none'], [17.2, 'opacity:1'], [22.5, 'opacity:1;transform:translate(330px,-96px)'], [[24, EVENING], 'opacity:0;transform:translate(410px,-110px)']], 'cubic-bezier(.3,.2,.6,1)')
+  + cue('wing', .5, [[[0, .5], 'transform:scaleY(1)'], [.25, 'transform:scaleY(.3)']])
+  + turn('swish', 3.4, [[[0, 3.4], -9], [1.5, 13], [2.1, 6]])
+  + turn('gaze', EVENING, [[[0, 1.6], -13], [[2.4, 16.8], 0], [[17.6, 21], 12], [[22, 33.4], 0], [[34.2, EVENING], -13]])
+  + move('voyage', 150, [[0, [-700, 14]], [75, [900, -12]], [150, [2500, 14]]], 'linear');
+
+function arch() {
+  const colors = { '#c9a161': '#b8935a', '#4a3c4f': '#201a30' };
+  return `<g transform="translate(1500 560) scale(-.66 .66) translate(-1800 -742)">${skyObservatory(rng(33), { body: '#352d4b', shade: '#2a2340', rim: '#8a6577', win: '#ffcf7e' })
+    .replaceAll('#spark', '#flare').replace(/ class="(?:solid|wash)"/g, '').replace(/#[0-9a-f]{6}/g, (hex) => colors[hex] || hex)}</g>`;
+}
+
+function traveller() {
+  const coat = '#4a3049', edge = '#f0b478', cloth = '#d2533d', dark = '#120e19';
+  const leg = (foot) => stroke(`M0-34L${foot}-2H${foot + 7}`, dark, 6.5, ' stroke-linejoin="round"');
+  const legs = act('stand', at(-4, 0, leg(-1)) + at(4, 0, leg(1)))
+    + act('walk', at(0, 0, act('step', leg(0), { hub: [0, -36] }) + act('step', leg(0), { hub: [0, -36], delay: -.42 })), { hidden: true });
+  const pole = at(13, -56, act('pole', stroke('M0 28V-74', '#b98f58', 3) + stroke('M0-66q8-1 9-9', '#b98f58', 2.4) + at(0, -80, flare(13) + cut('M-3.4 3Q-5-3 0-10Q5-3 3.4 3Z', '#fff1c4')), { rest: 'rotate(10)' }));
+  const body = cut('M-9-79H8Q14-52 17-24Q0-19-17-24Q-14-54-9-79Z', coat) + stroke('M8-78Q14-52 17-24', edge, 2) + stroke('M1-74V-24M-14-46H13', dark, 2)
+    + circle(1, -88, 8.5, fill(dark)) + stroke('M8-93Q11-88 7-82', edge, 1.6)
+    + act('cap', cut('M-10-92H17L9-97Q8-105-1-105Q-11-104-10-92Z', dark) + stroke('M9-97Q8-105-1-105', edge, 1.4), { hub: [0, -92] })
+    + act('doff', stroke('M-7-74L-13-54-5-44', coat, 6, ' stroke-linecap="round" stroke-linejoin="round"'), { hub: [-7, -74] });
+  return act('evening', act('face', legs + body + pole + stroke('M5-73L13-56', coat, 6.5, ' stroke-linecap="round"') + circle(13, -56, 3.6, fill(dark)))
+    + act('scarf', cut('M-9-83H9L8-76Q22-70 33-79L30-72 40-69Q22-60 5-75H-8Z', cloth), { hub: [0, -80] }), { rest: `translate(${LAMPS[7] - REACH} ${TERRACE})` });
+}
+
+function cat() {
+  const fur = '#120e19';
+  return at(988, COPING, act('swish', stroke('M9-3Q25-2 21 12T29 27', fur, 4, ' stroke-linecap="round"'), { hub: [9, -3] })
+    + cut('M-8 0Q-12-18-2-24Q10-22 13-7Q14 0 9 0Z', fur) + stroke('M0-24Q11-21 13-6', '#f0b478', 1.3)
+    + act('gaze', circle(-5, -27, 6.6, fill(fur)) + cut('M-11-29L-11-38-6-33ZM-4-33L1-38 1-29Z', fur) + stroke('M-9-27h1.6M-4.5-27h1.6', '#ffd98a', 1.6), { hub: [-3, -21] }));
+}
+
+// What repeats is drawn once: as tiles for what stands on the pedestals, 320 wide where urns and lamps take turns.
+function terrace() {
+  const stone = '#1d1829', top = '#cf9a5c';
+  const glow = (r) => circle(0, 0, r, fill('url(#lamplight)'));
+  const urn = cut('M-13 0V-4H-5L-6-10Q-18-14-17-34H17Q18-14 6-10L5-4H13V0ZM-26-46Q-33-62-18-70Q-14-86 0-84Q14-88 19-71Q33-64 27-48Q24-34 0-34Q-22-34-26-46Z', '#17121f')
+    + stroke('M-19-34H19M-15-30Q-15-16-6-11M4-84Q14-86 19-71Q32-64 27-49', top, 1.6) + stroke('M-6-62q6-6 12-2M4-50q7-5 12-1M-16-52q5-4 9-1', '#8a5a62', 1.6);
+  const lamp = (x) => at(x, GLASS, glow(70)) + at(x, 520, lampPost().replaceAll(ink, '#120e19').replaceAll(shadow, '#2a2038'), ' scale(.52)');
+  const tile = (id, width, height, body) => `<pattern id="${id}" width="${width}" height="${height}" patternUnits="userSpaceOnUse" y="${COPING}">${body}</pattern>`;
+  const standing = (id, width, body) => tile(id, width, 160, at(0, 160 - COPING, body));
+  return `<defs><radialGradient id="lamplight"><stop stop-color="#ffe9bd" stop-opacity=".9"/><stop offset=".3" stop-color="#ffc27d" stop-opacity=".45"/><stop offset="1" stop-color="#f29a6c" stop-opacity="0"/></radialGradient><linearGradient id="haze" x2="0" y2="1"><stop stop-color="#b9707a" stop-opacity="0"/><stop offset="1" stop-color="#c07a7c" stop-opacity=".62"/></linearGradient>`
+    + `${tile('rail', 20, 60, baluster(3, 10, 48, 14, stone))}${standing('row', 160, lamp(80))}${standing('turns', 320, at(80, 520, urn) + lamp(240))}</defs>`
+    + rect(0, 400, W, 186, fill('url(#haze)'))
+    + PASSED.map(([x, t]) => at(x, GLASS, act('pass', glow(112), { delay: t - EVENING, hidden: true }))).join('')
+    + rect(0, COPING, W, 60, fill('url(#rail)')) + cut(`M0 ${COPING}H${W}V${COPING + 10}H0ZM0 574H${W}V590H0Z`, stone)
+    + stroke(`M0 ${COPING}H${W}`, top, 2) + stroke(`M0 575H${W}`, top, 1.2, ' opacity=".5"')
+    + at(LAMPS[0], 0, cut(row(LAMPS.length, 160, 'm-21 520h42v7h-4v61h-34v-61h-4z'), stone) + stroke(row(LAMPS.length, 160, 'm-21 520h42'), top, 2) + stroke(row(LAMPS.length, 160, 'm-10 536h20v34h-20z'), top, 1.2, ' opacity=".55"'))
+    + cut(`M0 366H800V${COPING}H0ZM1600 366H${W}V${COPING}H1600Z`, 'url(#turns)') + rect(800, 366, 800, 160, fill('url(#row)'))
+    + act('spark', cut('M0-34L4-4 34 0 4 4 0 34-4 4-34 0-4-4Z', '#fff6da'), { hidden: true });
+}
+
 function dusk() {
   const r = rng(707);
   const L = LIGHTS.dusk;
@@ -882,15 +971,24 @@ function dusk() {
   const out = [];
   out.push(stars(r, 70, 330, '#f1e6cf', '#e2bf7c', 220));
   out.push(`<path d="M1730 160A40 40 0 1 0 1730 236A32 32 0 1 1 1730 160Z" fill="#f4e7c8"/>`);
+  out.push([[90, 150, 1.1], [620, 118, .8], [980, 208, .9], [1660, 132, 1.2], [2010, 214, .8]].map(([x, y, k], i) => at(x, y, `<g class="pl-fog" style="animation-delay:${-9 * i}s">${cut('M0 0Q90-10 210-5Q330-14 460 0Q260 7 0 0Z', y > 200 ? '#c0838a' : '#f3c39f', ' opacity=".5"')}</g>`, ` scale(${k})`)).join(''));
+  out.push(at(1108, 112, flare(26) + act('vesper', cut('M0-22L3-3 22 0 3 3 0 22-3 3-22 0-3-3Z', '#fff6da'), { rest: 'scale(.55)' })));
   out.push(ridge(r, { x0: 0, x1: W, base: 470, top: 410, rough: 14, step: 24, color: '#5d4b6d' }));
   out.push(skyline(r, { x0: 0, x1: W, base: 472, hMin: 14, hMax: 60, wMin: 14, wMax: 30, s: { ...L.layers.far, body: '#4f4064', shade: '#47395b' }, sunX: 1200, detail: 2.2 }));
+  out.push(at(0, 316, act('voyage', cut('M66 0Q54-20 0-21Q-44-20-64-5L-80-17V15L-64 4Q-44 20 0 20Q52 19 66 0Z', '#3f3557') + stroke('M62-6Q48-20 0-21Q-40-20-60-7M-60 0H60', '#9a6f7c', 1.4) + cut('M-18 24H20L15 33H-13Z', '#2c2540') + cut('M-11 26h5v4h-5zM-2 26h5v4h-5zM7 26h5v4h-5z', '#ffcf7e'), { delay: -62, rest: 'translate(640 0)' })));
   out.push(skyline(r, { x0: 0, x1: W, base: 540, hMin: 50, hMax: 170, wMin: 30, wMax: 70, s: L.layers.mid, sunX: 1200, detail: 3.2 }));
+  out.push(arch());
   const cx = 1500;
   out.push(clockTowerShape({ cx, base: 560, k: 0.66, body: L.layers.mid.body, face: '#ffd78f', gilt: '#b8935a', rim: '#7d5d73', windows: '#ffcf7e' }));
+  out.push([1492, 1508].map((x) => at(x, 238, act('chime', cut('M-4 14Q-4 4 0 2Q4 4 4 14L6 17H-6Z', '#2a2340')))).join(''));
+  out.push(at(cx, 246, [0, .9].map((late) => act('toll', circle(0, 0, 120, ' fill="none" stroke="#ffe0a3" stroke-width="2.4"'), { delay: late, hidden: true })).join('')));
+  out.push(act('roost', [[1380, 238, 1], [1402, 244, .8], [1426, 236, .9], [1446, 242, .7]].map(([x, y, k], i) => at(x, y, act('wing', stroke('M-11-5Q-5-7 0 0Q5-7 11-5', '#1d1829', 2.6), { delay: -.13 * i }), ` scale(${k})`)).join(''), { hidden: true }));
   out.push(`<defs><radialGradient id="clock-lamp"><stop offset="0" stop-color="#ffd78f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd78f" stop-opacity="0"/></radialGradient></defs><circle class="pl-lamp" cx="1500" cy="287" r="76" fill="url(#clock-lamp)"/>`);
-  out.push(skyline(r, { x0: -20, x1: W + 20, base: 600, hMin: 40, hMax: 90, wMin: 50, wMax: 110, s: near, sunX: 1200, detail: 4.5, dark: true, roofs: ['gable', 'gable', 'mansard', 'flat'] }));
-  out.push(rect(0, 586, W, 14, fill('#16131f')));
-  return frame('dusk', [[0, '#f6efe2'], [0.08, '#f1d7b6'], [0.2, '#d99a7a'], [0.38, '#8a5e78'], [0.6, '#3d3358'], [1, '#16131f']], out.join(''));
+  // Nobody sees the windows behind the balustrade come and go, so they hold still.
+  out.push(skyline(r, { x0: -20, x1: W + 20, base: 600, hMin: 40, hMax: 90, wMin: 50, wMax: 110, s: near, sunX: 1200, detail: 4.5, dark: true, roofs: ['gable', 'gable', 'mansard', 'flat'] })
+    .replace(/ class="(?:pl-on|flick)" style="[^"]*"(?= d="M\S+ (\d+))/g, (motion, y) => (y < COPING ? motion : '')));
+  out.push(terrace(), rect(0, 586, W, 14, fill('#16131f')), cat(), traveller());
+  return frame('dusk', [[0, '#f6efe2'], [0.08, '#f1d7b6'], [0.2, '#d99a7a'], [0.38, '#8a5e78'], [0.6, '#3d3358'], [1, '#16131f']], out.join(''), 0, DUSK_CUES);
 }
 
 export const PLATES = { works, observatory, market, library, tower: () => tower(false), 'tower-night': () => tower(true), unwritten, dusk };

@@ -16,7 +16,7 @@ The site paints a warm day palette or a dark night palette. The choice is forced
 ## How to get to it (user POV)
 
 - Open any page; the theme follows the device or the clock.
-- Choose the sun/moon button in the header to switch.
+- Choose the sun and moon dial in the header to switch; it shows the current sky on top and names the other on hover or focus.
 - Navigate to another page or reload; the switch's choice stays.
 - Open a page with `?time=day` or `?time=night` in the address.
 
@@ -40,6 +40,7 @@ Preconditions:
 ## Gotchas
 
 - The clock rule makes a light-emulated page night between 20:00 and 06:00; use `?time=day` when the test must be deterministic.
+- The new theme spreads across the page as a view transition: the choice is stored on the click, and the class, the meta and `aria-pressed` follow within a frame or two. Wait a second before a screenshot. Under reduced motion it changes at once.
 - `localStorage` is per origin; clearing it on one page affects every page on the same origin.
 - The switch is inserted by `portfolio.js`; if the script is blocked, `.time-toggle` does not exist.
 - `agent-browser set media` persists across navigations until changed.

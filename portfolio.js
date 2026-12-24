@@ -22,6 +22,8 @@ function selectTime(){
   var hour=new Date().getHours();
   var night=forced?forced[1]==='night':stored?stored==='night':matchMedia('(prefers-color-scheme:dark)').matches||hour>=20||hour<6;
   document.documentElement.classList.toggle('night',night);
+  // The planet on the header mark stands at the reader's hour, with noon at the top.
+  document.documentElement.style.setProperty('--hour',(hour-12)*15+'deg');
   paintChrome();
 }
 selectTime();
@@ -37,11 +39,37 @@ ready(function(){
   var timeToggle=document.createElement('button');
   timeToggle.type='button';
   timeToggle.className='time-toggle';
-  timeToggle.innerHTML='<svg class="to-day" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="to-night" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5a6.8 6.8 0 1 0 3 10.6A7.4 7.4 0 0 1 13.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  timeToggle.innerHTML='<svg viewBox="0 0 44 44" aria-hidden="true"><path class="limb" d="M26.5 5.19L26.97 3.45M30.7 6.93L31.6 5.37M34.3 9.7L35.58 8.42M37.07 13.3L38.63 12.4M38.81 17.5L40.55 17.03M39.4 22L41.2 22M38.81 26.5L40.55 26.97M37.07 30.7L38.63 31.6M34.3 34.3L35.58 35.58M30.7 37.07L31.6 38.63M26.5 38.81L26.97 40.55M22 39.4L22 41.2M17.5 38.81L17.03 40.55M13.3 37.07L12.4 38.63M9.7 34.3L8.42 35.58M6.93 30.7L5.37 31.6M5.19 26.5L3.45 26.97M4.6 22L2.8 22M5.19 17.5L3.45 17.03M6.93 13.3L5.37 12.4M9.7 9.7L8.42 8.42M13.3 6.93L12.4 5.37M17.5 5.19L17.03 3.45"/><g class="sky"><path class="noon" d="M8 22a14 14 0 0 1 28 0z"/><path class="deep" d="M8 22a14 14 0 0 0 28 0z"/><g class="sun"><circle cx="22" cy="15" r="3.4"/><path d="M0 -5L0 -6.7M3.54 -3.54L4.74 -4.74M5 -0L6.7 -0M3.54 3.54L4.74 4.74M0 5L0 6.7M-3.54 3.54L-4.74 4.74M-5 0L-6.7 0M-3.54 -3.54L-4.74 -4.74" transform="translate(22 15)"/></g><path class="moon" d="M20.2 33.6a4.9 4.9 0 1 0 0-9.2a5.6 5.6 0 0 1 0 9.2z"/><path class="stars" d="M14.6 26.4h.01M29.8 27.2h.01M16.2 30.6h.01"/><path class="rim" d="M8 22h28"/><circle class="rim" cx="22" cy="22" r="14"/></g><path class="index" d="M22 7.4l-2.3-4.2h4.6z"/></svg>';
+  var sky=0;
+  var turning=null;
+  // The new look travels across the page from its cause; without motion it is simply there.
+  function repaint(kind,apply){
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches) return apply();
+    root.dataset.turn=kind;
+    var turn=turning=document.startViewTransition(apply);
+    turn.ready.catch(function(){});
+    turn.finished.finally(function(){
+      if(turning!==turn) return;
+      turning=null;
+      delete root.dataset.turn;
+    });
+  }
+  // While a change travels the browser shows a picture over the page and the root takes every press,
+  // so one made then ends the journey and is handed to the control beneath it.
+  root.addEventListener('click',function(event){
+    if(event.target!==root||!turning) return;
+    turning.skipTransition();
+    var beneath=document.elementFromPoint(event.clientX,event.clientY);
+    var control=beneath&&beneath.closest('a,button');
+    if(control) control.click();
+  });
   function syncTime(){
     var night=root.classList.contains('night');
     timeToggle.setAttribute('aria-pressed',String(night));
     timeToggle.setAttribute('aria-label',night?'Switch to day':'Switch to night');
+    // Only ever turned forwards, so the sun always sets ahead of the rising moon.
+    if((sky/180)%2!==Number(night)) sky+=180;
+    timeToggle.style.setProperty('--sky',sky+'deg');
     paintChrome();
   }
   function refreshTime(){
@@ -54,9 +82,13 @@ ready(function(){
   });
   timeToggle.addEventListener('click',function(){
     var night=!root.classList.contains('night');
-    root.classList.toggle('night',night);
     try{localStorage.setItem('time',night?'night':'day');}catch(error){}
-    syncTime();
+    var dial=timeToggle.getBoundingClientRect();
+    root.style.setProperty('--dial',(dial.x+dial.width/2)+'px '+(dial.y+dial.height/2)+'px');
+    repaint('time',function(){
+      root.classList.toggle('night',night);
+      syncTime();
+    });
   });
   header.querySelector('.shell').insertBefore(timeToggle,document.getElementById('menu-toggle'));
   syncTime();
@@ -169,15 +201,11 @@ ready(function(){
     if(blueprint){
       blueprint.addEventListener('click',function(){
         var on=blueprint.getAttribute('aria-pressed')!=='true';
-        function apply(){
+        repaint(on?'draft':'paint',function(){
           world.classList.toggle('blueprint',on);
           world.parentNode.classList.toggle('is-blueprint',on);
           blueprint.setAttribute('aria-pressed',String(on));
-          world.classList.remove('is-swapping');
-        }
-        if(reduced.matches){apply();return;}
-        world.classList.add('is-swapping');
-        setTimeout(apply,220);
+        });
       });
     }
     reduced.addEventListener('change',enable);
@@ -300,7 +328,11 @@ ready(function(){
       var count=document.createElement('small');
       count.textContent=items.filter(function(item){return topic===null||item.topics.includes(topic);}).length;
       button.append(label,count);
-      button.addEventListener('click',function(){show(topic);});
+      button.addEventListener('click',function(){
+        show(topic);
+        filter.parentNode.setAttribute('data-sorted','');
+        items.filter(function(item){return !item.hidden;}).forEach(function(item,place){item.style.setProperty('--place',place);});
+      });
       filter.appendChild(button);
       buttons.push(button);
     });
@@ -339,3 +371,13 @@ ready(function(){
     if(target){target.setAttribute('tabindex','-1');setTimeout(function(){target.focus({preventScroll:true});},0);}
   });
 });
+
+// The footer's picture is the largest on every page and usually the last one seen, and a browser reads a
+// whole picture before it paints anything, so it is asked for once the first view is up, unless it fills
+// a good part of that view itself.
+document.documentElement.classList.add('opening');
+(function(){
+  var opened=function(){document.documentElement.classList.remove('opening');};
+  ready(function(){if(document.querySelector('footer').getBoundingClientRect().top<innerHeight*.8) opened();});
+  requestAnimationFrame(function(){setTimeout(opened);});
+})();

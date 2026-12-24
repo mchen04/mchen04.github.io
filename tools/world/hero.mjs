@@ -251,7 +251,7 @@ function library(s) {
   return out.join('');
 }
 
-function skyObservatory(r, s) {
+export function skyObservatory(r, s) {
   const { body, shade, rim } = s;
   const ink = '#4a3c4f';
   const out = [];

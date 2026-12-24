@@ -14,8 +14,8 @@ Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`)
 ## Shared files
 
 - [portfolio.css](portfolio.css): all styles. Colours are tokens on `:root`; `.night` on `<html>` swaps them for the dark theme. Each page's `<main>` class (`home`, `page-work`, `page-case`, …) picks its section banner; project and article pages pick theirs from the breadcrumb.
-- [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, and the activity chart.
-- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Newsreader has no arrows or Greek letters, so those always come from a device font. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. [images/](images/) holds photos and app captures.
+- [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, the activity chart, and holding the footer's picture back until the first view has painted.
+- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Newsreader has no arrows or Greek letters, so those always come from a device font. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. Until Newsreader arrives, `portfolio.css` shows Georgia scaled to the same widths, so lines keep their breaks when the face changes; measure the scale again if either font is replaced. [images/](images/) holds photos and app captures.
 
 ## Writing
 
@@ -76,9 +76,14 @@ Motion tells a short story, a different one in each place:
 - Works: the passing train drives the signal and the smithy. Observatory: the telescope follows a comet.
   Market: one gust crosses the stalls in order. Library: a page drifts from the shelf down to a boat.
   About and Resume: bells, water rings and a lamp answered from a boat. 404: a crane tries the clock in its socket.
+  Dusk, at the foot of every page: a traveller trims the terrace lamps, the last one rings the tower bell, and
+  the telescope finds the evening star.
 - Put the main gesture where a 390px screen looks, not at the far edges, and keep headings and text still.
 - The undrawn state is the picture: a part that exists only while moving starts at `opacity="0"`, and
   everything else rests in a pose that looks finished, since the still copy drops the timing.
+- The controls belong to the same city: the header mark carries a planet at the reader's hour, the day and night
+  dial turns the coming sky into place, and a change of light spreads from it. Words never move, and a response
+  only draws a line, turns a star or passes an arrow through its window.
 - Hero timing and night colours are written to the `<!-- world:style -->` block of `index.html`, since only home
   draws them. Its keyframe names must not repeat any in `portfolio.css`. Banner names stay inside their own file.
 
@@ -87,7 +92,7 @@ Motion tells a short story, a different one in each place:
 - `python3 tools/site/new_case.py <spec.json>` writes short project pages from `{slug, title, description, body_html, action?}` and their share picture; add each to `projects/index.html` and `sitemap.xml` with a `lastmod`.
 - `python3 tools/site/posts.py new|sync|check` adds a post or brings every list of posts back in step (see Writing).
 - `python3 tools/site/social.py` redraws every page's share picture from its banner and the current title. Drawing needs Pillow and Chrome's headless shell (set `CHROME` to choose the file).
-- `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`.
+- `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`, leaving out its `fine` engraving below 40px. It needs `rsvg-convert`.
 - `python3 tools/site/refresh_activity.py` refreshes the Projects activity chart from public GitHub events (needs `gh`).
 - `uv run tools/site/fonts.py` cuts both Newsreader files again from the pinned original; add a new character to its `CHARACTERS` first. `--check` fails if any page uses a character those files lack.
 - `python3 tools/site/prune_css.py` removes styles no page uses; `--check` fails if any remain.
