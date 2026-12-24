@@ -1,49 +1,34 @@
 # Michael Chen
 
-> Michael Chen (also known as Michael Luo Chen and by the handle mchen04) is an AI engineer at Zerg AI in the San Francisco Bay Area and a UC Riverside Computer Science graduate (2026). He builds agent runtimes and infrastructure at Zerg AI, compresses and ports open ML models for Apple Silicon with MLX, builds native iOS and web apps including Ollo, and writes at michaelluochen.com.
+> Michael Chen (Michael Luo Chen, mchen04) is an AI engineer at Zerg AI in the San Francisco Bay Area. He builds tools for coding agents, adapts models to run on his Mac and makes apps for friends.
 
-## Facts
+## About Michael
 
-- Name: Michael Chen (alternate names: Michael Luo Chen, mchen04).
-- Disambiguation: Michael Chen of michaelluochen.com is a Bay Area AI engineer at Zerg AI. He is not the journalist and New Yorker editor Michael Luo, nor other engineers or academics named Michael Chen.
-- Role: AI engineer at Zerg AI (October 2025–present), building agent runtimes (ZTC, Zerg Bot), cloud workspaces (ZergBox), LLM routing (ZergRouter), and Fly.io/Sprite CI infrastructure (Zergstack), plus forward-deployed engineering.
-- Prior experience: Software Engineer (part-time) at MOBIVOLT LLC (2023–2025); Founder and President of Artificial Intelligence at UCR (AIR, 2023–2025).
-- Education: B.S. in Computer Science (Minor in Entrepreneurship and Strategy), University of California, Riverside (June 2026).
-- Profiles: GitHub (https://github.com/mchen04), Hugging Face (https://huggingface.co/mchen04), LinkedIn (https://www.linkedin.com/in/michael-luo-chen/), Email (michaelluochen1@gmail.com).
-- Native iPhone app: Ollo (https://listenollo.com), a free offline text-to-speech reader for iPhone (iOS 26+) running on-device Core ML voices with zero uploads and sub-8 ms interaction budgets.
-- MLX releases: Published open-weight Apple Silicon MLX builds on Hugging Face including the 9-build Qwen4-35B-A3B MLX collection (4,579 downloads), Kestrel TTS (distilled 10M-active-parameter Kokoro-82M), LFM2.5-Audio Delegate, Nemotron 3.5 Transcribe REAP-64 mixed 4-bit, Vireo TTS 3B, LFM3 1.7B Heretic & Uncensored, Ornith-1.5-35B-A3B REAP-192 mxfp4, and Ripple-65B Preview 4-bit streamed from disk.
-- Open-source upstream: Merged PR #859 into Blaizzy/mlx-audio fixing five PyTorch-to-MLX iSTFTNet decoder mismatches in Kokoro and KittenTTS.
-- Award: AMD University Program Award ($2,500) for PHiLIP, demoed at AMD Advancing AI 2024.
+- [About](https://michaelluochen.com/about/): B.S. in Computer Science, University of California, Riverside, 2026. Minor in Entrepreneurship and Strategy.
+- [Work](https://michaelluochen.com/work/): At Zerg AI since October 2025. Previously a part-time software engineer at MOBIVOLT and founder of AI at UCR.
+- Profiles: [GitHub](https://github.com/mchen04), [Hugging Face](https://huggingface.co/mchen04), [LinkedIn](https://www.linkedin.com/in/michael-luo-chen/).
 
 ## Questions
 
-### Who is Michael Chen (michaelluochen.com)?
+### What does Michael Chen work on at Zerg AI?
 
-Michael Chen (Michael Luo Chen, handle mchen04) is an AI engineer based in the Bay Area, California. He works at Zerg AI on coding-agent runtimes and infrastructure, publishes Apple Silicon MLX model ports and quantizations on Hugging Face, builds Ollo and web apps for friends, and graduated with a B.S. in Computer Science from UC Riverside in June 2026.
+Michael works on ZTC, a terminal app that runs coding agents. He also builds their workspaces, model connections and deployment tools, and works directly with customers on invoice processing and purchasing.
 
-### Is Michael Chen at michaelluochen.com the New Yorker editor Michael Luo or another Michael Chen?
+### What does he run on Apple Silicon?
 
-No. michaelluochen.com belongs to Michael Chen (Michael Luo Chen, mchen04), a Bay Area AI engineer at Zerg AI and UC Riverside graduate. He is unrelated to the journalist Michael Luo or other people named Michael Chen.
-
-### What does Michael Chen build at Zerg AI?
-
-At Zerg AI, Michael builds ZTC (TypeScript agent runtime with parallel tools, worktree-isolated background agents, context compaction, stream recovery, and remote approvals), Zerg Bot, ZergBox (Rust FUSE workspace client), ZergRouter (shared LLM gateway), Zergstack (Fly.io and Sprite CI pools), and forward-deployed engineering systems.
-
-### What MLX models has Michael Chen published for Apple Silicon?
-
-On Hugging Face (https://huggingface.co/mchen04), Michael maintains a 9-build Qwen4-35B-A3B MLX collection (REAP-192 4-bit resident at 38.7 tok/s on a 24 GiB M4 Mac mini and lossless 105.84 GiB BF16 streamed over HTTP Range in 14.03 GiB peak RAM), Kestrel TTS (10M active parameters), LFM2.5-Audio Delegate, Nemotron 3.5 Transcribe REAP-64 mixed 4-bit, Vireo TTS 3B, LFM3 1.7B Heretic and Uncensored, Ornith-1.5-35B-A3B REAP-192 mxfp4, Ripple-65B Preview 4-bit, and decision-head experiments.
+Michael publishes MLX builds of language and speech models, including smaller versions of Qwen4 and Ornith. His [measurements](https://michaelluochen.com/ml/) include the hardware, quality tradeoffs and failed experiments. He did not train those base models.
 
 ### What is Ollo?
 
-Ollo (https://listenollo.com) is Michael Chen's free offline text-to-speech reader for iPhone (iOS 26+). Built in Swift 6 with on-device Core ML voices, it reads PDFs, EPUBs, Word documents, Markdown, web articles, and scanned pages aloud with zero document uploads and no listening limits.
+[Ollo](https://listenollo.com) reads books and documents aloud on an iPhone running iOS 26 or later. Listening is free, works offline and needs no account. The voices run on the phone.
 
-### How can I reach Michael Chen?
+### How can I reach Michael?
 
-Email michaelluochen1@gmail.com, or find him on GitHub at https://github.com/mchen04, Hugging Face at https://huggingface.co/mchen04, and LinkedIn at https://www.linkedin.com/in/michael-luo-chen/.
+Email michaelluochen1@gmail.com or use the [contact links](https://michaelluochen.com/#contact).
 
 ## MLX Models & Research
 
-- [Qwen4-35B-A3B for MLX (9-build family)](https://michaelluochen.com/projects/qwen4-mlx/): Nine MLX checkpoints for Apple Silicon (4,579 HF downloads, Apache-2.0 inherited). REAP-192 4-bit keeps 14.96 GiB resident + 11.92 GiB external mmap `ple-store.json`, decoding at 38.7 tok/s (344 tok/s prompt at 1,024 tokens, 9/10 text QA, 4/4 vision QA, 3.690 PPL) on a 24 GiB M4 Mac mini; lossless 105.84 GiB BF16 streams shards over HTTP Range in 14.03 GiB peak RAM. Collection: https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79
+- [Qwen4-35B-A3B for MLX](https://michaelluochen.com/projects/qwen4-mlx/): Nine builds for Apple Silicon. The REAP-192 4-bit build decoded 38.7 tokens per second on Michael’s 24 GB M4 Mac mini, with a loss in visual accuracy.
 - [LFM2.5-Audio Delegate](https://michaelluochen.com/projects/lfm25-delegate/): Learned delegation on Liquid AI's LFM2.5-Audio-1.5B on an M4 Mac mini (24 GB), letting a local speech model ask a stronger model for help and speak its reply as text streams. Weights: https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate
 - [Kestrel](https://michaelluochen.com/projects/kestrel-tts/): Distilled Kokoro-82M into a single-voice 10M-active-parameter MLX audiobook TTS engine (Apache-2.0) on an M2 MacBook (16 GB). Repo: https://github.com/mchen04/kestrel-tts · Weights: https://huggingface.co/mchen04/kestrel-tts
 - [mlx-audio decoder fix](https://michaelluochen.com/projects/mlx-audio/): Merged upstream PR (https://github.com/Blaizzy/mlx-audio/pull/859) fixing five PyTorch-to-MLX iSTFTNet decoder mismatches across Kokoro and KittenTTS verified against 55 fp32 reference utterances.
@@ -59,7 +44,7 @@ Email michaelluochen1@gmail.com, or find him on GitHub at https://github.com/mch
 ## Projects & Work
 
 - [Zerg and ZTC](https://michaelluochen.com/projects/zerg-ztc/): TypeScript coding-agent runtime with parallel tools, worktree-isolated background agents, context compaction, stream recovery, and remote approvals (https://zergai.com).
-- [Ollo](https://michaelluochen.com/projects/ollo/): Free offline Swift 6 iPhone text-to-speech reader with on-device Core ML voices and zero uploads (https://listenollo.com).
+- [Ollo](https://michaelluochen.com/projects/ollo/): iPhone text-to-speech reader with free on-device voices (https://listenollo.com).
 - [My audiobook setup](https://michaelluochen.com/projects/audiobook-stack/): How Epub Listener (https://github.com/mchen04/epub-listener), Kestrel, the Hark web player (https://github.com/mchen04/hark-audiobook) and the Ollo iPhone app fit together.
 - [Splitsies](https://michaelluochen.com/projects/splitwisest/): Shared expenses between friends: who paid, who owes whom, and an AI receipt reader you confirm. It never moves money (https://splitwisest-kappa.vercel.app · https://github.com/mchen04/splitwisest).
 - [Poker Banker](https://michaelluochen.com/projects/poker-banker/): Buy-in and cash-out records for the person running the bank at a home poker game, with offline use and photo-assisted chip counts (https://poker-banker.vercel.app · https://github.com/mchen04/poker-banker).
@@ -97,8 +82,8 @@ Email michaelluochen1@gmail.com, or find him on GitHub at https://github.com/mch
 
 - [Home](https://michaelluochen.com/): Introduction, routes into the work, recent writing, and contact
 - [Work](https://michaelluochen.com/work/): Engineering work at Zerg AI, MOBIVOLT, and AI at UCR
-- [ML & Research](https://michaelluochen.com/ml/): Twelve Apple Silicon MLX models, benchmarks, and research prototypes
-- [Projects & Fun](https://michaelluochen.com/projects/): All 28 apps, games and tools outside work, grouped by what they do
+- [ML & Research](https://michaelluochen.com/ml/): Apple Silicon MLX models, benchmarks and research prototypes
+- [Projects & Fun](https://michaelluochen.com/projects/): Apps, games and tools outside work, grouped by what they do
 - [Writing](https://michaelluochen.com/writing/): All 18 essays and posts across Tech & Building, Books & Web Fiction, and Fantasy Sports
 - [About](https://michaelluochen.com/about/): Background, education, and links
 - [Resume](https://michaelluochen.com/resume/): One-page resume in HTML and PDF

@@ -7,6 +7,7 @@ Every page is plain HTML that works without JavaScript and shares one stylesheet
 
 - [index.html](index.html): home. An illustrated city at golden hour, a short introduction, four routes into the rest of the site (work, ML, projects, about), recent writing and contact (`#contact`).
 - [work/](work/index.html), [ml/](ml/index.html), [projects/](projects/index.html), [writing/](writing/index.html), [about/](about/index.html), [resume/](resume/index.html): the sections. Each project has its own page under `projects/`; Kestrel and PHiLIP sit under ML & Research by breadcrumb.
+- [lm.txt](lm.txt) lists the seven sections. [llms.txt](llms.txt) adds answers, projects and the writing archive.
 - [404.html](404.html): served for missing addresses.
 
 Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`) still resolve.
@@ -44,7 +45,8 @@ The first paragraph. Links look [like this](/projects/hark/).
 1. Run `python3 tools/site/posts.py new draft.md`. It writes the page and its share picture, then adds the post to the archive, recent writing, `feed.xml`, `llms.txt` and `sitemap.xml`.
 2. Read the page in a browser, then commit everything it wrote.
 
-`date`, `slug`, `also` (extra topics), `teaser` and `keywords` are optional lines in the draft's heading.
+`date` (YYYY-MM-DD), `slug`, `also` (extra topics), `teaser` and `keywords` are optional lines in the draft's heading.
+If the title would reuse a project or section's share picture, set a different `slug`, such as `hark-on-my-phone`.
 
 To change a post, edit its page: the `<title>`, the description, or anything in the article. Then run
 `python3 tools/site/posts.py sync`, which copies the change everywhere it is repeated and sets the
@@ -91,7 +93,7 @@ Motion tells a short story, a different one in each place:
 
 - `python3 tools/site/new_case.py <spec.json>` writes short project pages from `{slug, title, description, body_html, action?}` and their share picture; add each to `projects/index.html` and `sitemap.xml` with a `lastmod`.
 - `python3 tools/site/posts.py new|sync|check` adds a post or brings every list of posts back in step (see Writing).
-- `python3 tools/site/social.py` redraws every page's share picture from its banner and the current title. Drawing needs Pillow and Chrome's headless shell (set `CHROME` to choose the file).
+- `python3 tools/site/social.py` redraws the home share picture from its introduction and every other page’s picture from its banner and title. Run `python3 tools/site/posts.py sync` afterward to refresh article image addresses in structured data. Drawing needs Pillow and Chrome's headless shell (set `CHROME` to choose the file).
 - `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`, leaving out its `fine` engraving below 40px. It needs `rsvg-convert`.
 - `python3 tools/site/refresh_activity.py` refreshes the Projects activity chart from public GitHub events (needs `gh`).
 - `uv run tools/site/fonts.py` cuts both Newsreader files again from the pinned original; add a new character to its `CHARACTERS` first. `--check` fails if any page uses a character those files lack.
@@ -100,10 +102,9 @@ Motion tells a short story, a different one in each place:
 
 ## Checks
 
-The checks need two installs, neither with administrator rights:
+Browser checks need [agent-browser](https://github.com/vercel-labs/agent-browser) on `PATH`, with its Chrome: `npm install -g agent-browser`, then `agent-browser install`. `theme.mjs` does not find that Chrome by itself: set `CHROME` to the browser binary under `~/.agent-browser/browsers/`.
 
-- [agent-browser](https://github.com/vercel-labs/agent-browser) on `PATH`, with its Chrome: `npm install -g agent-browser`, then `agent-browser install`. `theme.mjs` does not find that Chrome by itself: set `CHROME` to the browser binary under `~/.agent-browser/browsers/`.
-- Pillow for `python3`: `python3 -m pip install --user Pillow`. `pages.mjs` needs it because it runs `new_case.py --check`.
+Only drawing new share pictures needs Pillow (`python3 -m pip install --user Pillow`).
 
 Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROWSER_SESSION=portfolio-verify` before the first check so this run has its own browser session; the scripts inherit it. Close only that session with `agent-browser close`, never `agent-browser close --all`. Then:
 
