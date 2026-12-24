@@ -12,13 +12,10 @@ export const NIGHT = {
   '#5a4656': '#2a2440', '#3b3242': '#7d6b8f', '#2c2433': '#55466b', '#6b5363': '#2a2440', '#4a3c4f': '#1a1626',
 };
 
-export function nightCss() {
-  const rules = [];
-  for (const [day, night] of Object.entries(NIGHT)) {
-    const sel = (attr) => `.night .world [${attr}="${day}"]`;
-    rules.push(`${sel('fill')}{fill:${night}}`, `${sel('stroke')}{stroke:${night}}`, `${sel('stop-color')}{stop-color:${night}}`);
-  }
-  return rules.join('\n');
+export function nightCss(markup) {
+  return Object.entries(NIGHT).flatMap(([day, night]) => ['fill', 'stroke', 'stop-color']
+    .filter((attr) => markup.includes(` ${attr}="${day}"`))
+    .map((attr) => `.night .world [${attr}="${day}"]{${attr}:${night}}`)).join('\n');
 }
 
 const SKY_NIGHT = '<stop offset="0" stop-color="#141a33"/><stop offset=".5" stop-color="#2b2e52"/><stop offset=".8" stop-color="#4f4168"/><stop offset="1" stop-color="#3a3352"/>';

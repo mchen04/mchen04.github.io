@@ -113,11 +113,10 @@ ready(function(){
       var now=new Date();
       var m=now.getMinutes()+now.getSeconds()/60;
       var h=(now.getHours()%12)+m/60;
-      var box=hour.getBBox();
-      var cx=box.x+box.width/2;
-      var cy=box.y+box.height;
-      hour.setAttribute('transform','rotate('+(h*30)+' '+cx+' '+cy+')');
-      minute.setAttribute('transform','rotate('+(m*6)+' '+cx+' '+cy+')');
+      // The hands are drawn up from the hub; measuring them would force a layout during load.
+      var hub=/M(\S+ [\d.]+)V/.exec(hour.getAttribute('d'))[1];
+      hour.setAttribute('transform','rotate('+(h*30)+' '+hub+')');
+      minute.setAttribute('transform','rotate('+(m*6)+' '+hub+')');
     }
     setClock();
     setInterval(setClock,30000);

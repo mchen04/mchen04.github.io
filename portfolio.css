@@ -57,16 +57,16 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 .actor svg{display:block;width:100%;height:100%;overflow:visible}
 .bloom{position:absolute;left:calc(50% + (1880 - 1600 + var(--shift)) * var(--u));top:calc(560 * var(--u));translate:-50% -50%;width:calc(1100 * var(--u));height:calc(700 * var(--u));border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.75),rgba(255,222,160,.3) 55%,rgba(255,222,160,0));pointer-events:none}
 .rays,.glow{position:absolute;left:calc(50% + (1880 - 1600 + var(--shift)) * var(--u));top:calc(500 * var(--u));translate:-50% -50%;border-radius:50%}
-.glow{width:150cqh;height:150cqh;background:radial-gradient(circle,rgba(255,248,226,1) 0,rgba(255,228,168,.78) 11%,rgba(255,206,132,.3) 28%,rgba(255,206,132,0) 50%);animation:breathe 14s ease-in-out infinite alternate}
-.rays{width:200cqh;height:200cqh;background:repeating-conic-gradient(from 0deg,rgba(255,247,226,.42) 0deg 1.4deg,rgba(255,247,226,0) 1.4deg 8deg);-webkit-mask:radial-gradient(circle,transparent 8%,#000 11%,rgba(0,0,0,.4) 26%,transparent 46%);mask:radial-gradient(circle,transparent 8%,#000 11%,rgba(0,0,0,.4) 26%,transparent 46%);animation:spin 600s linear infinite}
+.glow{width:106cqh;height:106cqh;background:radial-gradient(closest-side,rgba(255,248,226,1) 0,rgba(255,228,168,.78) 22%,rgba(255,206,132,.3) 56%,rgba(255,206,132,0));animation:breathe 14s ease-in-out infinite alternate}
+.rays{width:130cqh;height:130cqh;background:repeating-conic-gradient(from 0deg,rgba(255,247,226,.42) 0deg 1.4deg,rgba(255,247,226,0) 1.4deg 8deg);-webkit-mask:radial-gradient(closest-side,transparent 17.4%,#000 24%,rgba(0,0,0,.4) 56.6%,transparent);mask:radial-gradient(closest-side,transparent 17.4%,#000 24%,rgba(0,0,0,.4) 56.6%,transparent);animation:spin 600s linear infinite}
 .cloud{animation:drift 150s linear infinite}
 .c1{animation-delay:-50s}.c2{animation-duration:120s;animation-delay:-90s}.c3{animation-duration:190s;animation-delay:-20s}.c4{animation-duration:140s;animation-delay:-110s}.c5{animation-duration:170s;animation-delay:-140s}
 .glints{animation:shimmer 3.2s ease-in-out infinite alternate}
 .flight{position:absolute;inset:0}
-@media(min-width:701px) and (aspect-ratio > 1/1){.flight{mask-image:linear-gradient(90deg,transparent 49%,#000 58%)}}
-.airship{animation:sail 180s linear infinite}
+.airship{animation:sail 180s -75s linear infinite}
 .airship svg{animation:bob 7s ease-in-out infinite alternate}
-.birds{animation:flock 70s -26s linear infinite}
+/* Without motion the birds rest under the arch, clear of the text. */
+.birds{translate:calc(690 * var(--u)) calc(-10 * var(--u));animation:flock 70s -26s linear infinite}
 .bird{animation:flap .9s ease-in-out infinite alternate}
 .bird:nth-child(2n){animation-delay:-.4s}.bird:nth-child(3n){animation-delay:-.7s}
 .smoke{filter:blur(1.2px)}
@@ -77,8 +77,8 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 .stride{transform-box:fill-box;transform-origin:50% 0;animation:stride .7s ease-in-out infinite alternate}
 .ferry{animation:ferry 80s linear infinite}
 .ferry-boat{transform-box:fill-box;transform-origin:50% 100%;animation:rock 5s ease-in-out infinite alternate}
-.bob{transform-box:fill-box;transform-origin:50% 100%;animation:rock 6.5s ease-in-out infinite alternate}
-.bob.b2{animation-duration:5.2s;animation-delay:-2s}
+.pl-toll,.pl-echo,.pl-splash,.pl-spark{opacity:0}
+.movement{visibility:hidden}
 .bulbs{animation:breathe 3.6s ease-in-out infinite alternate}
 .flick{animation:flick 22s step-end infinite}
 .pillar{position:absolute;right:0;bottom:0;height:100%;width:42cqh}
@@ -94,9 +94,9 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 @keyframes breathe{from{opacity:.78}to{opacity:1}}
 @keyframes drift{0%{translate:calc(-110 * var(--u)) 0;opacity:0}12%{opacity:1}88%{opacity:1}100%{translate:calc(110 * var(--u)) 0;opacity:0}}
 @keyframes shimmer{from{opacity:.45}to{opacity:1}}
-@keyframes sail{from{translate:calc(500 * var(--u)) 0}to{translate:calc(-1900 * var(--u)) 0}}
+@keyframes sail{from{translate:calc(500 * var(--u)) 0}54%{opacity:1}62%{opacity:0}to{opacity:0;translate:calc(-1900 * var(--u)) 0}}
 @keyframes bob{from{translate:0 -2px}to{translate:0 3px}}
-@keyframes flock{0%{translate:calc(-500 * var(--u)) calc(40 * var(--u))}70%{translate:calc(1500 * var(--u)) calc(-80 * var(--u))}100%{translate:calc(1500 * var(--u)) calc(-80 * var(--u))}}
+@keyframes flock{0%{translate:calc(-500 * var(--u)) calc(40 * var(--u))}0%,28%{opacity:0}35%{opacity:1}70%{translate:calc(1500 * var(--u)) calc(-80 * var(--u))}100%{translate:calc(1500 * var(--u)) calc(-80 * var(--u))}}
 @keyframes flap{to{scale:1 .35}}
 @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.5)}10%{opacity:.7}100%{opacity:0;transform:translate(26px,-110px) scale(2.8)}}
 @keyframes pennant{from{transform:skewY(-20deg) scaleX(.82)}to{transform:skewY(22deg) scaleX(1.12)}}
@@ -135,6 +135,15 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 .world.blueprint{background-color:#0f2440;background-image:linear-gradient(rgba(150,190,230,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(150,190,230,.09) 1px,transparent 1px);background-size:48px 48px}
 .world.blueprint::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(150,190,230,.16) 1px,transparent 1px) 0 0/240px 240px,linear-gradient(90deg,rgba(150,190,230,.16) 1px,transparent 1px) 0 0/240px 240px}
 .blueprint .flat :not(text):not(tspan):not(g),.blueprint .pillar :not(text):not(g),.blueprint .orrery :not(text):not(g),.blueprint .rail :not(text):not(g),.blueprint .actor svg :not(g){fill:none!important;stroke:#9cc3ea!important;stroke-width:var(--rule,.9px)!important;vector-effect:non-scaling-stroke;stroke-dasharray:none!important}
+/* A non-scaling stroke keeps a moving part off its own layer, so the whole plate repaints every frame. */
+.world.blueprint [class*="pl-"],.world.blueprint [class*="pl-"] *{vector-effect:none!important;stroke-width:var(--pen,1px)!important}
+.world.blueprint::after{content:'';position:absolute;inset:0 auto 0 0;width:180px;margin-left:-180px;border-right:1.5px solid #d6e7f8;background:linear-gradient(90deg,transparent,#9cc3ea33);opacity:0;animation:plot 1.5s cubic-bezier(.4,0,.3,1)}
+@keyframes plot{0%,80%{opacity:1}to{opacity:0;transform:translateX(calc(100vw + 180px))}}
+.blueprint .movement{visibility:visible}
+.blueprint .cog{animation:spin var(--t) linear infinite}
+.blueprint .cog.back{animation-direction:reverse}
+.blueprint .torque{animation:torque 1.1s linear infinite}
+@keyframes torque{50%{scale:1 -1}}
 .blueprint .far{opacity:.58}
 .blueprint .near{opacity:.8}
 .blueprint .flat .solid,.blueprint .flat .shift [fill="#53405b"],.blueprint .pillar rect:first-of-type,.blueprint .rail rect,.blueprint .orrery circle[r="112"]{fill:#0f2440!important}
@@ -169,9 +178,10 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 .is-blueprint .social-links a:hover{background:#ffffff1a;color:#fff}
 .night .world{background:linear-gradient(180deg,#141a33 0%,#22264a 30%,#3b3560 50%,#5b4670 60%,#3d3456 64.6%,#2a2742 100%)}
 .night .world .rays{display:none}
-.night .world .glow{width:110cqh;height:110cqh;background:radial-gradient(circle,rgba(244,236,214,.55) 0,rgba(214,206,232,.22) 12%,rgba(170,160,210,.08) 30%,transparent 50%)}
+.night .world .glow{width:78cqh;height:78cqh;background:radial-gradient(closest-side,rgba(244,236,214,.55) 0,rgba(214,206,232,.22) 24%,rgba(170,160,210,.08) 60%,transparent)}
 .night .world .bloom{background:radial-gradient(closest-side,rgba(200,190,235,.22),rgba(160,150,210,.08) 55%,transparent)}
-.night .world .sky::after{content:'';position:absolute;inset:0;background:radial-gradient(1.6px 1.6px at 25.6% 25.1%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 58.8% 41.0%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1px 1px at 37.0% 16.8%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 43.4% 50.9%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1px 1px at 21.4% 27.6%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1px 1px at 36.5% 9.4%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(2px 2px at 28.0% 37.1%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(2px 2px at 10.0% 36.3%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1px 1px at 31.0% 41.9%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 62.4% 38.1%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 31.3% 26.2%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 71.6% 6.0%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(2px 2px at 59.9% 48.2%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1px 1px at 4.1% 39.0%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(2px 2px at 34.7% 14.5%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 64.8% 9.3%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1px 1px at 96.9% 33.9%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 79.6% 18.7%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 21.3% 51.1%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 56.3% 8.6%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 88.9% 22.7%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 17.5% 20.6%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 6.8% 23.0%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 14.8% 48.1%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 61.8% 10.5%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 52.2% 50.0%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 68.5% 17.9%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1px 1px at 27.9% 25.5%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 89.4% 7.6%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 81.6% 28.6%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 18.6% 48.9%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 86.0% 11.0%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(2px 2px at 49.2% 27.8%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 54.7% 27.1%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 7.2% 41.8%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 35.9% 31.4%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1px 1px at 4.4% 17.3%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(2px 2px at 55.8% 35.4%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(2px 2px at 82.9% 15.2%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1px 1px at 97.1% 37.8%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1px 1px at 94.8% 19.0%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 18.5% 44.6%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 47.5% 40.7%,rgba(255,246,222,0.5) 60%,transparent 100%),radial-gradient(1.3px 1.3px at 32.9% 15.7%,rgba(255,246,222,0.7) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 29.3% 27.0%,rgba(255,246,222,0.9) 60%,transparent 100%),radial-gradient(1.6px 1.6px at 67.0% 19.8%,rgba(255,246,222,0.9) 60%,transparent 100%);animation:twinkle 5s ease-in-out infinite alternate}
+/* Each star paints a 5px tile; as full-size layers they took most of the first paint. */
+.night .world .sky::after{content:'';position:absolute;inset:0;background:radial-gradient(1.6px,rgba(255,246,222,.9) 60%,transparent) 25.6% 25.1%,radial-gradient(1.6px,rgba(255,246,222,.9) 60%,transparent) 58.8% 41.0%,radial-gradient(1px,rgba(255,246,222,.7) 60%,transparent) 37.0% 16.8%,radial-gradient(1.3px,rgba(255,246,222,.9) 60%,transparent) 43.4% 50.9%,radial-gradient(1px,rgba(255,246,222,.5) 60%,transparent) 21.4% 27.6%,radial-gradient(1px,rgba(255,246,222,.7) 60%,transparent) 36.5% 9.4%,radial-gradient(2px,rgba(255,246,222,.5) 60%,transparent) 28.0% 37.1%,radial-gradient(2px,rgba(255,246,222,.9) 60%,transparent) 10.0% 36.3%,radial-gradient(1px,rgba(255,246,222,.9) 60%,transparent) 31.0% 41.9%,radial-gradient(1.3px,rgba(255,246,222,.5) 60%,transparent) 62.4% 38.1%,radial-gradient(1.3px,rgba(255,246,222,.7) 60%,transparent) 31.3% 26.2%,radial-gradient(1.6px,rgba(255,246,222,.5) 60%,transparent) 71.6% 6.0%,radial-gradient(2px,rgba(255,246,222,.5) 60%,transparent) 59.9% 48.2%,radial-gradient(1px,rgba(255,246,222,.5) 60%,transparent) 4.1% 39.0%,radial-gradient(2px,rgba(255,246,222,.5) 60%,transparent) 34.7% 14.5%,radial-gradient(1.3px,rgba(255,246,222,.5) 60%,transparent) 64.8% 9.3%,radial-gradient(1px,rgba(255,246,222,.5) 60%,transparent) 96.9% 33.9%,radial-gradient(1.3px,rgba(255,246,222,.5) 60%,transparent) 79.6% 18.7%,radial-gradient(1.3px,rgba(255,246,222,.7) 60%,transparent) 21.3% 51.1%,radial-gradient(1.6px,rgba(255,246,222,.5) 60%,transparent) 56.3% 8.6%,radial-gradient(1.3px,rgba(255,246,222,.5) 60%,transparent) 88.9% 22.7%,radial-gradient(1.3px,rgba(255,246,222,.7) 60%,transparent) 17.5% 20.6%,radial-gradient(1.6px,rgba(255,246,222,.5) 60%,transparent) 6.8% 23.0%,radial-gradient(1.6px,rgba(255,246,222,.7) 60%,transparent) 14.8% 48.1%,radial-gradient(1.3px,rgba(255,246,222,.5) 60%,transparent) 61.8% 10.5%,radial-gradient(1.6px,rgba(255,246,222,.5) 60%,transparent) 52.2% 50.0%,radial-gradient(1.6px,rgba(255,246,222,.7) 60%,transparent) 68.5% 17.9%,radial-gradient(1px,rgba(255,246,222,.9) 60%,transparent) 27.9% 25.5%,radial-gradient(1.6px,rgba(255,246,222,.5) 60%,transparent) 89.4% 7.6%,radial-gradient(1.6px,rgba(255,246,222,.7) 60%,transparent) 81.6% 28.6%,radial-gradient(1.6px,rgba(255,246,222,.7) 60%,transparent) 18.6% 48.9%,radial-gradient(1.6px,rgba(255,246,222,.5) 60%,transparent) 86.0% 11.0%,radial-gradient(2px,rgba(255,246,222,.7) 60%,transparent) 49.2% 27.8%,radial-gradient(1.3px,rgba(255,246,222,.5) 60%,transparent) 54.7% 27.1%,radial-gradient(1.6px,rgba(255,246,222,.5) 60%,transparent) 7.2% 41.8%,radial-gradient(1.6px,rgba(255,246,222,.7) 60%,transparent) 35.9% 31.4%,radial-gradient(1px,rgba(255,246,222,.9) 60%,transparent) 4.4% 17.3%,radial-gradient(2px,rgba(255,246,222,.7) 60%,transparent) 55.8% 35.4%,radial-gradient(2px,rgba(255,246,222,.9) 60%,transparent) 82.9% 15.2%,radial-gradient(1px,rgba(255,246,222,.7) 60%,transparent) 97.1% 37.8%,radial-gradient(1px,rgba(255,246,222,.9) 60%,transparent) 94.8% 19.0%,radial-gradient(1.3px,rgba(255,246,222,.9) 60%,transparent) 18.5% 44.6%,radial-gradient(1.3px,rgba(255,246,222,.5) 60%,transparent) 47.5% 40.7%,radial-gradient(1.3px,rgba(255,246,222,.7) 60%,transparent) 32.9% 15.7%,radial-gradient(1.6px,rgba(255,246,222,.9) 60%,transparent) 29.3% 27.0%,radial-gradient(1.6px,rgba(255,246,222,.9) 60%,transparent) 67.0% 19.8%;background-size:5px 5px;background-repeat:no-repeat;animation:twinkle 5s ease-in-out infinite alternate}
 .night .world .grain{opacity:.18}
 .night .world .lamp-glow{opacity:1}
 .night .hero{background:#141a33}
@@ -214,129 +224,6 @@ ul[role=list],ol[role=list]{list-style:none;margin:0;padding:0}
 .night .page-lost{--plate:url('/world/unwritten-night.svg')}
 .night{color-scheme:dark;--paper:#17141f;--paper-deep:#1f1a2a;--card:#221d2e;--ink:#f1e8d6;--body:#d6ccbb;--quiet:#ab9d8f;--line:#352e41;--gilt:#c9a161;--gilt-soft:#6f5a3d;--gilt-ink:#d6b46e;--accent:#ee9c84;--btn:#efe5d1;--btn-ink:#1b1830;--btn-hover:#ffffff;--hub:#0f0d15;--tint:#c9a1611f;--tint-accent:#ee9c841f}
 .night ::selection{background:#6f5a3d;color:#fff}
-/* world:night */.night .world [fill="#e8bb9a"]{fill:#3d3456}
-.night .world [stroke="#e8bb9a"]{stroke:#3d3456}
-.night .world [stop-color="#e8bb9a"]{stop-color:#3d3456}
-.night .world [fill="#deae95"]{fill:#4b3f62}
-.night .world [stroke="#deae95"]{stroke:#4b3f62}
-.night .world [stop-color="#deae95"]{stop-color:#4b3f62}
-.night .world [fill="#d6a38f"]{fill:#45395b}
-.night .world [stroke="#d6a38f"]{stroke:#45395b}
-.night .world [stop-color="#d6a38f"]{stop-color:#45395b}
-.night .world [fill="#f6d6a6"]{fill:#6e5f8a}
-.night .world [stroke="#f6d6a6"]{stroke:#6e5f8a}
-.night .world [stop-color="#f6d6a6"]{stop-color:#6e5f8a}
-.night .world [fill="#cf9585"]{fill:#7a4a5a}
-.night .world [stroke="#cf9585"]{stroke:#7a4a5a}
-.night .world [stop-color="#cf9585"]{stop-color:#7a4a5a}
-.night .world [fill="#a3828c"]{fill:#352d4b}
-.night .world [stroke="#a3828c"]{stroke:#352d4b}
-.night .world [stop-color="#a3828c"]{stop-color:#352d4b}
-.night .world [fill="#937482"]{fill:#2f2843}
-.night .world [stroke="#937482"]{stroke:#2f2843}
-.night .world [stop-color="#937482"]{stop-color:#2f2843}
-.night .world [fill="#f8cf8e"]{fill:#5d5384}
-.night .world [stroke="#f8cf8e"]{stroke:#5d5384}
-.night .world [stop-color="#f8cf8e"]{stop-color:#5d5384}
-.night .world [fill="#a8574a"]{fill:#6b3a48}
-.night .world [stroke="#a8574a"]{stroke:#6b3a48}
-.night .world [stop-color="#a8574a"]{stop-color:#6b3a48}
-.night .world [fill="#4b3d55"]{fill:#231e33}
-.night .world [stroke="#4b3d55"]{stroke:#231e33}
-.night .world [stop-color="#4b3d55"]{stop-color:#231e33}
-.night .world [fill="#3f334a"]{fill:#1e1a2c}
-.night .world [stroke="#3f334a"]{stroke:#1e1a2c}
-.night .world [stop-color="#3f334a"]{stop-color:#1e1a2c}
-.night .world [fill="#efb46c"]{fill:#5c4f7c}
-.night .world [stroke="#efb46c"]{stroke:#5c4f7c}
-.night .world [stop-color="#efb46c"]{stop-color:#5c4f7c}
-.night .world [fill="#251f2c"]{fill:#14111c}
-.night .world [stroke="#251f2c"]{stroke:#14111c}
-.night .world [stop-color="#251f2c"]{stop-color:#14111c}
-.night .world [fill="#1c1722"]{fill:#0f0d15}
-.night .world [stroke="#1c1722"]{stroke:#0f0d15}
-.night .world [stop-color="#1c1722"]{stop-color:#0f0d15}
-.night .world [fill="#e9b066"]{fill:#4f4470}
-.night .world [stroke="#e9b066"]{stroke:#4f4470}
-.night .world [stop-color="#e9b066"]{stop-color:#4f4470}
-.night .world [fill="#f2c27c"]{fill:#5a4a70}
-.night .world [stroke="#f2c27c"]{stroke:#5a4a70}
-.night .world [stop-color="#f2c27c"]{stop-color:#5a4a70}
-.night .world [fill="#efbf78"]{fill:#4b3f62}
-.night .world [stroke="#efbf78"]{stroke:#4b3f62}
-.night .world [stop-color="#efbf78"]{stop-color:#4b3f62}
-.night .world [fill="#d9a35e"]{fill:#3d3456}
-.night .world [stroke="#d9a35e"]{stroke:#3d3456}
-.night .world [stop-color="#d9a35e"]{stop-color:#3d3456}
-.night .world [fill="#53405b"]{fill:#241f36}
-.night .world [stroke="#53405b"]{stroke:#241f36}
-.night .world [stop-color="#53405b"]{stop-color:#241f36}
-.night .world [fill="#614b66"]{fill:#2a2440}
-.night .world [stroke="#614b66"]{stroke:#2a2440}
-.night .world [stop-color="#614b66"]{stop-color:#2a2440}
-.night .world [fill="#523f58"]{fill:#221d33}
-.night .world [stroke="#523f58"]{stroke:#221d33}
-.night .world [stop-color="#523f58"]{stop-color:#221d33}
-.night .world [fill="#ffd9a0"]{fill:#5d5384}
-.night .world [stroke="#ffd9a0"]{stroke:#5d5384}
-.night .world [stop-color="#ffd9a0"]{stop-color:#5d5384}
-.night .world [fill="#ffe7b0"]{fill:#5d5384}
-.night .world [stroke="#ffe7b0"]{stroke:#5d5384}
-.night .world [stop-color="#ffe7b0"]{stop-color:#5d5384}
-.night .world [fill="#fbf0dd"]{fill:#4c4466}
-.night .world [stroke="#fbf0dd"]{stroke:#4c4466}
-.night .world [stop-color="#fbf0dd"]{stop-color:#4c4466}
-.night .world [fill="#fff8ea"]{fill:#625a84}
-.night .world [stroke="#fff8ea"]{stroke:#625a84}
-.night .world [stop-color="#fff8ea"]{stop-color:#625a84}
-.night .world [fill="#f0c9a2"]{fill:#3a3453}
-.night .world [stroke="#f0c9a2"]{stroke:#3a3453}
-.night .world [stop-color="#f0c9a2"]{stop-color:#3a3453}
-.night .world [fill="#f7e6cf"]{fill:#6a6080}
-.night .world [stroke="#f7e6cf"]{stroke:#6a6080}
-.night .world [stop-color="#f7e6cf"]{stop-color:#6a6080}
-.night .world [fill="#f1c590"]{fill:#3a3352}
-.night .world [stroke="#f1c590"]{stroke:#3a3352}
-.night .world [stop-color="#f1c590"]{stop-color:#3a3352}
-.night .world [fill="#e3a27f"]{fill:#2a2742}
-.night .world [stroke="#e3a27f"]{stroke:#2a2742}
-.night .world [stop-color="#e3a27f"]{stop-color:#2a2742}
-.night .world [fill="#c98a7f"]{fill:#1f1d33}
-.night .world [stroke="#c98a7f"]{stroke:#1f1d33}
-.night .world [stop-color="#c98a7f"]{stop-color:#1f1d33}
-.night .world [fill="#e8a57c"]{fill:#3d3456}
-.night .world [stroke="#e8a57c"]{stroke:#3d3456}
-.night .world [stop-color="#e8a57c"]{stop-color:#3d3456}
-.night .world [fill="#fff3cf"]{fill:#e8dcc0}
-.night .world [stroke="#fff3cf"]{stroke:#e8dcc0}
-.night .world [stop-color="#fff3cf"]{stop-color:#e8dcc0}
-.night .world [fill="#fff8e4"]{fill:#efe4c8}
-.night .world [stroke="#fff8e4"]{stroke:#efe4c8}
-.night .world [stop-color="#fff8e4"]{stop-color:#efe4c8}
-.night .world [fill="#fff8e6"]{fill:#fbf6e8}
-.night .world [stroke="#fff8e6"]{stroke:#fbf6e8}
-.night .world [stop-color="#fff8e6"]{stop-color:#fbf6e8}
-.night .world [fill="#fbe6b0"]{fill:#ece2c6}
-.night .world [stroke="#fbe6b0"]{stroke:#ece2c6}
-.night .world [stop-color="#fbe6b0"]{stop-color:#ece2c6}
-.night .world [fill="#ffe2a6"]{fill:#e6dcc0}
-.night .world [stroke="#ffe2a6"]{stroke:#e6dcc0}
-.night .world [stop-color="#ffe2a6"]{stop-color:#e6dcc0}
-.night .world [fill="#5a4656"]{fill:#2a2440}
-.night .world [stroke="#5a4656"]{stroke:#2a2440}
-.night .world [stop-color="#5a4656"]{stop-color:#2a2440}
-.night .world [fill="#3b3242"]{fill:#7d6b8f}
-.night .world [stroke="#3b3242"]{stroke:#7d6b8f}
-.night .world [stop-color="#3b3242"]{stop-color:#7d6b8f}
-.night .world [fill="#2c2433"]{fill:#55466b}
-.night .world [stroke="#2c2433"]{stroke:#55466b}
-.night .world [stop-color="#2c2433"]{stop-color:#55466b}
-.night .world [fill="#6b5363"]{fill:#2a2440}
-.night .world [stroke="#6b5363"]{stroke:#2a2440}
-.night .world [stop-color="#6b5363"]{stop-color:#2a2440}
-.night .world [fill="#4a3c4f"]{fill:#1a1626}
-.night .world [stroke="#4a3c4f"]{stroke:#1a1626}
-.night .world [stop-color="#4a3c4f"]{stop-color:#1a1626}/* /world:night */
 .social-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
 .social-links a{width:44px;height:44px;display:grid;place-items:center;color:var(--quiet);border-radius:50%;text-decoration:none;transition:background .2s,color .2s}
 .social-links a:hover{color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent)}
@@ -646,7 +533,7 @@ time{white-space:nowrap}
   .world .layer{top:auto;bottom:calc(var(--scene) * -.02);height:calc(var(--scene) * 1.04);--shift:-250;--u:calc(var(--scene) * .00104)}
   .world .layer.front{left:0;right:0;bottom:0;height:var(--scene)}
   .pillar{display:none}
-  .world.blueprint{--rule:.68px}
+  .world.blueprint{--rule:.68px;--pen:1.35px}
   .blueprint .wide,.blueprint .cloud{display:none}
   .blueprint .code-note{font-size:20px}
   .blueprint .clock-label{transform:translateX(11px)}

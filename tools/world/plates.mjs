@@ -1,17 +1,21 @@
-import { rng, n, rect, circle, fill, LIGHTS, skyline, ridge, cloud, clockTowerShape } from './kit.mjs';
+import { rng, n, rect, circle, fill, gear, LIGHTS, skyline, ridge, cloud, clockTowerShape } from './kit.mjs';
 import { nightPlate } from './night.mjs';
 import { cut, stroke, row } from './cupola.mjs';
-import { observatory as drawObservatory } from './observatory.mjs';
+import { observatory as drawObservatory, OBSERVATORY_CUES } from './observatory.mjs';
+import { act, cue, move, place, round, show, turn, walk } from './motion.mjs';
 
 const W = 2400;
 const STYLE = '<style>@media (prefers-reduced-motion:no-preference){.pl-drift,.pl-puff,.pl-spin,.pl-rev,.pl-train,.pl-twinkle,.pl-flutter,.pl-bulbs,.pl-fog,.pl-pennant,.pl-on,.flick{transform-box:fill-box;transform-origin:center}.pl-drift{animation:pc 140s linear infinite}.pl-drift:nth-of-type(2n){animation-duration:180s;animation-delay:-70s}.pl-puff{animation:psmoke 7s linear infinite}.pl-spin{animation:ps 60s linear infinite}.pl-rev{animation:ps 30s linear infinite reverse}.pl-mill{transform-box:view-box;animation:ps 24s linear infinite}.pl-train{animation:pt 46s linear infinite}.pl-twinkle{animation:pw 3.8s ease-in-out infinite alternate}.pl-twinkle:nth-of-type(2n){animation-delay:-1.4s}.pl-twinkle:nth-of-type(3n){animation-duration:5.2s}.pl-flutter{animation:pf 15s linear infinite}.pl-kite{transform-box:view-box;animation:pk 6.4s ease-in-out infinite alternate}.pl-tail{transform-box:view-box;animation:ptail 3s ease-in-out infinite alternate}.pl-bulbs{animation:pb 3.4s ease-in-out infinite alternate}.pl-draw{animation:pr 3s linear infinite}.pl-fog{animation:pd 40s ease-in-out infinite alternate}.pl-pennant{transform-origin:0 50%;animation:penn .9s ease-in-out infinite alternate}.pl-on{animation:pn 1.6s ease-out both}.pl-lamp{animation:pn 2.6s ease-out 1.1s both}.flick{animation:pl 24s step-end infinite}@keyframes pd{to{transform:translateX(70px)}}@keyframes pc{0%{transform:translateX(-90px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(90px);opacity:0}}@keyframes psmoke{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}12%{opacity:.7}100%{opacity:0;transform:translate(38px,-70px) scale(2.1)}}@keyframes ps{to{transform:rotate(360deg)}}@keyframes pt{from{transform:translateX(1300px)}to{transform:translateX(-1700px)}}@keyframes pw{from{opacity:.35}to{opacity:1}}@keyframes pf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate(120px,-34px) rotate(230deg)}}@keyframes pk{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}@keyframes ptail{from{transform:rotate(-3.5deg)}to{transform:rotate(4.5deg)}}@keyframes pb{from{opacity:.7}to{opacity:1}}@keyframes pr{to{stroke-dashoffset:-24}}@keyframes pl{0%{opacity:1}46%{opacity:.1}71%{opacity:1}}@keyframes penn{from{transform:skewY(-20deg) scaleX(.82)}to{transform:skewY(22deg) scaleX(1.12)}}@keyframes pn{from{opacity:0}}}</style>';
 const H = 600;
+const FLARE = '<defs><radialGradient id="flare"><stop stop-color="#fff8e6"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>';
+const flare = (r) => circle(0, 0, r, ' fill="url(#flare)"');
+const LAPPING = move('lap', 5.2, [[[0, 5.2], [-9, -1]], [2.6, [9, 1.5]]]);
 
-function frame(id, stops, body, bleed = 0) {
+function frame(id, stops, body, bleed = 0, cues = '') {
   const grad = stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
   const width = W + 2 * bleed;
   const scene = rect(-bleed, 0, width, H, ` fill="url(#${id}-sky)"`) + body;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${H}" preserveAspectRatio="xMidYMid slice">${STYLE}<defs><linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1">${grad}</linearGradient></defs>${bleed ? at(bleed, 0, scene) : scene}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${H}" preserveAspectRatio="xMidYMid slice">${STYLE}${cues && `<style>@media(prefers-reduced-motion:no-preference){${cues}}</style>${FLARE}`}<defs><linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1">${grad}</linearGradient></defs>${bleed ? at(bleed, 0, scene) : scene}</svg>`;
 }
 
 function sun(id, x, y, r, core, disc, halo, glow = 0.7) {
@@ -48,9 +52,11 @@ function water(id, y, stops, glintX, glint, r, bleed = 0) {
 const bleed = 960;
 const ink = '#251f2c', slate = '#4b3d55', shadow = '#3f334a';
 const brass = '#cd9350', gilt = '#ffe2a6', lamp = '#ffd98a';
+const WHEEL = { x: 1130, y: 270, tilt: 17.8 };
 const at = (x, y, body, transform = '') => `<g transform="translate(${x} ${y})${transform}">${body}</g>`;
 const ring = (x, y, r, c, w, face = 'none') => circle(x, y, r, ` fill="${face}" stroke="${c}" stroke-width="${w}"`);
 const repeat = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
+const pennant = cut('M0 0Q17 5 32-2L23 6 33 13Q16 18 0 13Z', '#b74839');
 
 function panes(count, pitch, color = lamp) {
   return cut(row(count, pitch, 'v-22a7 7 0 0 1 14 0v22z'), color)
@@ -70,12 +76,12 @@ function districtSky(r, id, x, y, radius, banks) {
   return out.join('');
 }
 
-function steam(short = false) {
+function steam(short = false, beat = 0) {
   const curl = short ? 'M-9 4C-17-13 19-15 9-34C-9-64 63-36 84-68Q82-43 48-44C18-45 43-29 23-18Q4-9 9 4Z'
     : 'M-9 4C-28-24 16-28 6-53C-3-85 74-65 80-90Q96-122 160-102Q134-102 131-90C126-66 50-86 45-54C42-35-2-35 9 4Z';
-  return cut(curl, '#c2a09a', ' opacity=".72"')
+  return act('plume', cut(curl, '#c2a09a', ' opacity=".72"')
     + cut(short ? 'M-6 0Q26-27 19-32Q9-58 59-49Q20-52 25-31Q26-14-6 0' : 'M-7 1Q-15-17 11-33C58-54 7-70 78-77Q123-82 123-91Q126-75 82-72C44-67 62-44 20-30Q-2-20-7 1', '#fff8ea', ' opacity=".7"')
-    + cut('M13-50Q30-74 76-68Q50-65 47-56T13-50', '#fbf0dd', ' class="pl-puff" style="--dx:-37px;--dy:49px;animation-delay:-3s"');
+    + cut('M13-50Q30-74 76-68Q50-65 47-56T13-50', '#fbf0dd', ' class="pl-puff" style="--dx:-37px;--dy:49px;animation-delay:-3s"'), { delay: -beat });
 }
 
 // Pitch radii 168 and 84 put the meshed shafts 252 units apart. The
@@ -105,32 +111,125 @@ function derrick() {
     + stroke('M-82-6H89M-73 9H82M-67 65H76', brass, 3)
     + at(-57, 54, panes(6, 22, '#ffbf70'));
   return at(1518, 382, base + stroke('M-39 0L-9-184H13L49 0M-13-155L26-115H-20L33-70H-26L43-20H-36M-103-184H82L228-262 218-278-7-197H-103Z', shadow, 7)
-    + stroke('M-101-191L-6-287 214-275M-40-187L-6-287 31-187M-103-181H81L228-261M49-186L81-228 101-197 123-244 143-220 165-260 184-242 213-276M197-257V-138H212V-253', ink, 3)
+    + stroke('M-101-191L-6-287 214-275M-40-187L-6-287 31-187M-103-181H81L228-261M49-186L81-228 101-197 123-244 143-220 165-260 184-242 213-276', ink, 3)
+    + stroke('M197-257V-138H212V-253', ink, 3, ' class="pl-rope" style="transform-origin:205px -257px"')
     + cut('M-94-182H-44V-148H-94ZM-24-150V-212H24L40-176V-150ZM-8-277L-5-319-2-277Z', slate)
     + cut('M-16-202H0V-180H-16ZM6-202H18L28-180H6Z', lamp)
     + stroke('M-34-149H47M-102-196H0L219-278M-22-211H25M-9-148L-36-3M-26-67H31M-101-191L-6-287 214-275M50-184H81L228-261', brass, 3)
     + stroke('M-83-183V-148M-58-183V-148M-96-151H-43M82-215L103-198', brass, 2)
     + ring(-6, -287, 5, brass, 2, ink)
-    + ring(205, -135, 8, brass, 3, ink) + stroke('M205-128q14 15-1 19l-31 23m31-23 32 23', ink, 3)
-    + cut('M170-88H240V-42H170Z', '#614b66') + stroke('M170-88H240V-42H170ZM181-86V-43L230-86V-43', brass, 3)
+    + act('load', act('swing', ring(205, -135, 8, brass, 3, ink) + stroke('M205-128q14 15-1 19l-31 23m31-23 32 23', ink, 3)
+      + cut('M170-88H240V-42H170Z', '#614b66') + stroke('M170-88H240V-42H170ZM181-86V-43L230-86V-43', brass, 3)
+      + stroke('M170-80H240M170-50H240', shadow, 2), { hub: [205, -135] }))
     + circle(-5, -301, 5, fill(lamp)));
 }
 
-function express() {
-  const coach = cut('M0-12V-52Q2-59 18-59H123Q138-59 140-52V-12ZM-6-16H146V-11H-6Z', ink)
-    + stroke('M0-52H140M4-19H136', brass, 3)
-    + at(9, -28, cut(row(7, 18, 'v-13q0-4 4-4h8v17z'), lamp))
-    + ring(21, -9, 8, brass, 2, ink) + ring(119, -9, 8, brass, 2, ink);
-  return '<style>@keyframes crossing{from{transform:translateX(2600px)}to{transform:translateX(-2600px)}}</style>'
-    + '<g class="pl-train" style="animation-name:crossing;animation-duration:80s;animation-delay:-39s">' + at(817, 462,
-    at(40, -80, steam(true), ' scale(1.8 .69)')
+// The pinion's crank pulls a rod, the rod rocks the winch lever, and the lever
+// takes the crane's load up: one turn of the pinion is one lift.
+const LINK = (() => {
+  const tilt = (WHEEL.tilt * Math.PI) / 180;
+  const crank = [WHEEL.x + 252 * Math.cos(tilt), WHEEL.y + 252 * Math.sin(tilt)];
+  const winch = [1477, 366];
+  const [throwOf, rod, lever] = [27, 112, 56];
+  const deg = (rad) => (rad * 180) / Math.PI;
+  return { crank, winch, rod, lever, poses: Array.from({ length: 25 }, (_, i) => {
+    const spin = -(i / 24) * 2 * Math.PI;
+    const pin = [crank[0] + throwOf * Math.cos(spin), crank[1] + throwOf * Math.sin(spin)];
+    const [dx, dy] = [winch[0] - pin[0], winch[1] - pin[1]];
+    const span = Math.hypot(dx, dy);
+    const reach = Math.atan2(dy, dx) - Math.acos((rod ** 2 + span ** 2 - lever ** 2) / (2 * rod * span));
+    const top = [pin[0] + rod * Math.cos(reach), pin[1] + rod * Math.sin(reach)];
+    return { time: i / 2, spin: deg(spin), pin, reach: deg(reach), rock: deg(Math.atan2(top[1] - winch[1], top[0] - winch[0])) + 90 };
+  }) };
+})();
+
+function linkage() {
+  const [{ pin, reach, rock }] = LINK.poses;
+  const [cx, cy] = LINK.crank;
+  const [wx, wy] = LINK.winch;
+  const px = (v) => v.replaceAll('px', '').replaceAll('deg', '');
+  const teeth = stroke(repeat(14, i => { const a = i * Math.PI / 7; return `M${n(13 * Math.cos(a))} ${n(13 * Math.sin(a))}L${n(19 * Math.cos(a))} ${n(19 * Math.sin(a))}`; }), ink, 4);
+  return stroke(`M${wx - 13} ${wy - 6}L1500 236M${wx + 13} ${wy - 6}L1510 236`, ink, 3) + stroke(`M${wx + 13} ${wy - 6}L1510 236`, brass, 1.2)
+    + cut(`M${wx - 24} 386L${wx - 8} ${wy - 4}H${wx + 8}L${wx + 24} 386Z`, ink) + stroke(`M${wx - 20} 382L${wx - 6} ${wy}M${wx + 20} 382L${wx + 6} ${wy}`, brass, 2)
+    + at(wx, wy, act('rock', teeth + ring(0, 0, 14, brass, 2.5, shadow) + cut(`M-6 4L-4-${LINK.lever}H4L6 4Z`, ink) + stroke(`M-3 2V-${LINK.lever - 4}`, brass, 1.6) + circle(0, 0, 4, fill(gilt)), { rest: px(place([0, 0, rock])) || 'rotate(0)' }))
+    + at(n(cx), n(cy), act('crank', cut('M-11-10H24Q37-10 37 0T24 10H-11Z', ink) + stroke('M-8-7H24Q34-7 34 0T24 7H-8Z', brass, 2) + ring(0, 0, 8, brass, 3, ink)))
+    + act('rod', cut(`M-9-6H${LINK.rod + 9}V6H-9Z`, ink) + stroke(`M-4-3H${LINK.rod + 4}`, gilt, 1.8) + stroke(`M-4 4H${LINK.rod + 4}`, brass, 1.4)
+      + ring(0, 0, 7, ink, 2, gilt) + ring(LINK.rod, 0, 7, ink, 2, gilt), { rest: px(place([...pin, reach])) });
+}
+
+function semaphore() {
+  return at(886, 462, cut('M-13 0L-7-9H7L13 0Z', ink) + stroke('M0 0V-139', ink, 7) + stroke('M-2-6V-134', brass, 1.8)
+    + stroke(repeat(6, i => `M3 ${-18 - 18 * i}h8`), ink, 3) + stroke('M12-6V-126', ink, 2) + cut('M-6-139L0-150 6-139Z', brass)
+    + at(0, -126, act('arm', cut('M8-8H-49V8H8Z', '#b74839') + cut('M-41-8H-34V8H-41Z', '#fff3cf') + stroke('M8-8H-49V8H8Z', ink, 2)
+      + ring(14, 0, 9, ink, 3, '#ff9a4e') + ring(0, 0, 4, brass, 2, ink))));
+}
+
+function smith() {
+  return at(968, 462, visitor(-23, 0, 1.3) + cut('M-1 0L3-13H-3L-9-22H27L20-13H17L21 0Z', ink) + stroke('M-9-22H27', brass, 2.5)
+    + cut('M2-26H16V-22H2Z', '#ff9a4e')
+    + act('spark', stroke('M8-31L0-43M11-31L12-47M15-30L26-41M17-27L31-31M3-28L-7-33', '#ffb451', 2.4), { hub: [9, -26], hidden: true })
+    + act('hammer', stroke('M-21-33L-6-36 9-27', ink, 5) + cut('M3-36H16V-26H3Z', shadow) + stroke('M3-27H16', brass, 2), { hub: [-21, -34] }));
+}
+
+function carriageGear(x) {
+  return ring(x, -9, 8, brass, 2, ink) + act('axle', stroke(`M${x - 6}-9h12m-6-6v12`, brass, 1.6), { hub: [x, -9] });
+}
+
+function locomotive() {
+  const spokes = stroke('M-12 0H12M0-12V12M-8-8L8 8M8-8L-8 8', brass, 1.5) + cut('M-10 7Q0 18 10 7L5 3H-5Z', gilt);
+  return at(40, -86, repeat(4, i => act('chuff', cut('M-9 0Q-14-14 0-15T9-2Q15 9 2 10T-9 0Z', '#fff8ea'), { delay: -.48 * i, hidden: true })))
+    + at(40, -80, steam(true), ' scale(1.8 .69)')
     + cut('M0-4L15-21V-46H33V-68L25-82H55L47-68V-46H68V-55Q78-68 88-55V-46H110V-66H103V-72H169V-66H162V-16H177V-10H25L23-4Z', ink)
     + cut('M119-61H133V-42H119ZM139-61H153V-42H139Z', lamp)
     + stroke('M15-45H110M26-82H55M24-22H162M103-71H169M47-45V-25M98-45V-25', brass, 3)
     + ring(14, -38, 7, brass, 2, '#fff3cf') + ring(28, -9, 8, brass, 2, ink)
-    + repeat(3, i => ring(62 + 40 * i, -16, 15, brass, 3, ink))
-    + stroke('M60-12H142', gilt, 4) + repeat(4, i => at(181 + 148 * i, 0, coach))) + '</g>';
+    + repeat(3, i => ring(62 + 40 * i, -16, 15, brass, 3, ink) + at(62 + 40 * i, -16, act('axle', spokes)))
+    + stroke('M60-12H142', gilt, 4, ' class="pl-coupling"');
 }
+
+function coach() {
+  return cut('M0-12V-52Q2-59 18-59H123Q138-59 140-52V-12ZM-6-16H146V-11H-6Z', ink)
+    + stroke('M0-52H140M4-19H136', brass, 3) + at(9, -28, cut(row(7, 18, 'v-13q0-4 4-4h8v17z'), lamp)) + carriageGear(21) + carriageGear(119);
+}
+
+const FREIGHT = [
+  cut('M8-40Q18-60 38-52Q56-68 82-54Q108-64 132-40Z', ink) + cut('M2-42H138L132-14H8Z', slate) + stroke('M2-42H138M24-40L28-16M70-40V-16M116-40L112-16', brass, 2.5),
+  gear(70, -45, 31, 16, ` fill="${shadow}" stroke="${brass}" stroke-width="2.5"`) + ring(70, -45, 17, brass, 2, ink) + ring(70, -45, 6, gilt, 2, ink) + stroke('M30-16L52-34M110-16L88-34', ink, 4),
+  cut('M10-58H62V-16H10ZM70-44H126V-16H70Z', '#614b66') + stroke('M10-58H62V-16H10ZM12-56L60-18M70-44H126V-16H70ZM72-42L124-18', brass, 2.5),
+  repeat(4, i => cut(`M${14 + 30 * i}-16q-6-15 0-30h20q6 15 0 30z`, i % 2 ? '#ad7551' : '#614b66') + stroke(`M${11 + 30 * i}-24h26m-26-14h26`, brass, 2)),
+];
+
+function rolling(cars, delay, rest = '') {
+  return act('train', at(817, 462, locomotive() + cars.map((car, i) => at(181 + 148 * i, 0, car)).join('')), { delay, rest });
+}
+
+// The lit coaches cross the canal upside down, broken by the same ripples.
+function trainlight(delay, rest = '') {
+  const dash = (y, w, shift) => cars => `M${cars + shift} ${y}h${w}`;
+  const rows = [[512, 104, 12], [521, 74, 34], [531, 92, 8], [542, 52, 48], [554, 78, 20], [568, 40, 58], [582, 58, 30]];
+  const d = repeat(4, i => rows.map(([y, w, shift]) => dash(y, w, shift)(998 + 148 * i)).join(''));
+  return act('train', stroke(d, lamp, 4, ' opacity=".8"') + stroke('M826 520h34m-28 10h20m-26 12h30m-22 13h14', '#fff3cf', 4), { delay, rest });
+}
+
+const WORKS_CUES = (() => {
+  const lift = LINK.poses.map(({ rock }) => rock);
+  const [low, high] = [Math.min(...lift), Math.max(...lift)];
+  const raise = ({ rock }) => -64 * ((rock - low) / (high - low));
+  const poses = (name, draw) => move(name, 12, LINK.poses.map((pose) => [pose.time, draw(pose)]), 'linear');
+  return '.pl-spin{animation-duration:24s}.pl-rev{animation-duration:12s}.pl-axle{animation:ps .87s linear infinite reverse}'
+    + '.pl-train{animation:crossing 48s linear infinite}@keyframes crossing{from{transform:translateX(2600px)}to{transform:translateX(-2600px)}}'
+    + poses('crank', ({ spin }) => [0, 0, spin]) + poses('rod', ({ pin, reach }) => [...pin, reach]) + poses('rock', ({ rock }) => [0, 0, rock])
+    + poses('load', (pose) => [0, raise(pose)])
+    + cue('rope', 12, LINK.poses.map((pose) => [pose.time, `transform:scaleY(${n(100 + (raise(pose) / 119) * 100) / 100})`]), 'linear')
+    + turn('swing', 6, [[[0, 6], -2.4], [3, 2.6]])
+    + cue('coupling', .87, round(8, .87, (a) => `transform:${place([6 * Math.cos(a), -6 * Math.sin(a)])}`), 'linear')
+    + cue('chuff', 1.92, [[0, 'opacity:0;transform:translate(0,4px) scale(.35)'], [.2, 'opacity:.9;transform:translate(9px,-9px) scale(.8)'], [1.92, 'opacity:0;transform:translate(196px,-58px) scale(3)']], 'linear')
+    + cue('plume', 7, [[[0, 7], 'transform:skewX(3deg) scaleY(.97)'], [3.5, 'transform:skewX(-7deg) scaleY(1.06)']])
+    + turn('arm', 24, [[[0, 7.2], -44], [7.6, 5], [7.9, -4], [8.2, 0], [19.6, 0], [20.1, -48], [[20.5, 24], -44]], 'ease-out')
+    + turn('hammer', 1.6, [[0, 0], [.7, -76], [.95, -70], [1.12, 3], [[1.2, 1.6], 0]], 'ease-in')
+    + cue('spark', 1.6, [[[0, 1.08], 'opacity:0;transform:scale(.3)'], [1.14, 'opacity:1;transform:scale(.75)'], [[1.5, 1.6], 'opacity:0;transform:scale(1.7)']], 'ease-out')
+    + LAPPING;
+})();
 
 function viaduct() {
   const truss = cut('M-22 146V25H22V101C78 5 342 5 398 101V25H420V146H395C360 14 60 14 25 146Z', ink)
@@ -156,7 +255,8 @@ function ripples(r, lit) {
     const band = bands[lit(x) || r.chance(.18) ? 1 : 0];
     for (let i = 1; i < 10; i++) band.push(`M${x + r.int(-22, 8)} ${470 + 13 * i + r.int(-4, 4)}h${r.int(9, 54)}`);
   }
-  return stroke(bands[0].join(''), shadow, 2, ' opacity=".28"') + stroke(bands[1].join(''), lamp, 2.5, ' opacity=".6"');
+  return stroke(bands[0].join(''), shadow, 2, ' opacity=".28" class="pl-lap"')
+    + stroke(bands[1].join(''), lamp, 2.5, ' opacity=".6" class="pl-lap" style="animation-delay:-2.6s"');
 }
 
 function works() {
@@ -167,12 +267,12 @@ function works() {
       s: LIGHTS.gold.layers.mid, sunX: 961, roofs: ['gable', 'flat', 'stepped', 'dome'], detail: 6 }));
   }
   for (const [x, y, k, plume] of [[-211, 187, 1.1, 1], [305, 212, 1, 0], [655, 181, 1.2, 1], [728, 217, 1, 2], [805, 251, .8, 0], [1910, 206, 1.2, 2], [2106, 256, .8, 0], [2617, 222, 1.1, 1]]) {
-    out.push(at(x, y, (plume ? steam(plume === 2) : '') + cut('M-12 0H12L21 281H-21Z', slate)
+    out.push(at(x, y, (plume ? steam(plume === 2, k * 3) : '') + cut('M-12 0H12L21 281H-21Z', slate)
       + stroke('M-17 0H17M-15 10H15M-15 40H15M-17 93H17', ink, 6)
       + stroke('M-17-3H17M11 4L19 227M-15 40H15', brass, 2), ` scale(${k})`));
   }
-  out.push(derrick(), at(1130, 270, cut('M-96 205L-10-8H10L96 205H63L0 34-63 205ZM196 205L231 71H249L280 205Z', shadow)
-    + `<g transform="rotate(17.8)">${flywheel()}${at(252, 0, flywheel(true))}</g>`),
+  out.push(derrick(), at(WHEEL.x, WHEEL.y, cut('M-96 205L-10-8H10L96 205H63L0 34-63 205ZM196 205L231 71H249L280 205Z', shadow)
+    + `<g transform="rotate(${WHEEL.tilt})">${flywheel()}${at(252, 0, flywheel(true))}</g>`), linkage(), smith(),
     cut('M820 462V427H946V462ZM1622 462V402L1657 378 1692 402V462Z', '#937482'),
     at(857, 443, cut(row(6, 12, 'v-6h6v6z'), lamp)), at(1631, 417, cut(row(4, 15, 'v-8h6v8z'), lamp)),
     freightYard(-194, 320, 1.1), freightYard(300, 287, 1.2), freightYard(1942, 304, 1), freightYard(2540, 295, 1.3));
@@ -184,13 +284,36 @@ function works() {
       + at(14, 112, panes(9, 21)), ` scale(${k})`));
   }
   out.push(water('canal', 466, [[0, '#f1c590'], [1, '#c98a7f']], 961, gilt, r, bleed),
-    ripples(r, x => x < 810 || x > 1800), express(), viaduct());
-  return frame('works', [[0, '#f6ecd8'], [0.5, '#f3d7aa'], [0.7, '#eebd8d'], [1, '#e5a07d']], out.join(''), bleed);
+    ripples(r, x => x < 810 || x > 1800), trainlight(-23.4), semaphore(),
+    rolling(Array(4).fill(coach()), -23.4), rolling(FREIGHT.map((goods) => goods + cut('M-6-16H146V-11H-6Z', ink) + stroke('M-4-16H144', brass, 2) + carriageGear(21) + carriageGear(119)), -47.4, 'translate(-2700 0)'), viaduct());
+  return frame('works', [[0, '#f6ecd8'], [0.5, '#f3d7aa'], [0.7, '#eebd8d'], [1, '#e5a07d']], out.join(''), bleed, WORKS_CUES);
 }
 
 function observatory() {
-  return frame('obs', [[0, '#121830'], [0.4, '#232849'], [0.7, '#3f3760'], [0.88, '#6a4d6c'], [1, '#8f6474']], drawObservatory(bleed), bleed);
+  return frame('obs', [[0, '#121830'], [0.4, '#232849'], [0.7, '#3f3760'], [0.88, '#6a4d6c'], [1, '#8f6474']], drawObservatory(bleed), bleed, OBSERVATORY_CUES);
 }
+
+// One gust crosses the square from the west every nine seconds. Whatever hangs,
+// stands or flies at x answers when the front reaches x, never before.
+const GUST = 9;
+const front = (x) => (x - 600) / 640 - GUST;
+const hanging = (x, body, hub) => act('hang', body, { delay: front(x), hub });
+
+const MARKET_CUES = turn('hang', GUST, [[0, 0], [.5, -21], [1.2, 9], [1.9, -14], [2.6, 5], [3.4, -8], [4.4, 3], [5.6, -4], [7.2, 1.5], [GUST, 0]])
+  + turn('stem', GUST, [[0, 0], [.6, 15], [1.2, 6], [1.8, 12], [2.8, 2], [3.8, 6], [5.4, -1], [7, 2], [GUST, 0]])
+  + cue('frill', GUST, [[[0, GUST], 'transform:none'], [.5, 'transform:skewX(-24deg) scaleY(.62)'], [1, 'transform:skewX(-6deg) scaleY(1.25)'], [1.6, 'transform:skewX(-18deg) scaleY(.75)'], [2.4, 'transform:skewX(-3deg) scaleY(1.15)'], [3.4, 'transform:skewX(-9deg) scaleY(.92)'], [5.5, 'transform:none']])
+  + cue('scarf', 1.1, [[[0, 1.1], 'transform:skewY(9deg) scaleX(1.05)'], [.55, 'transform:skewY(-12deg) scaleX(.88)']])
+  + cue('mill', GUST, round(18, GUST, (a) => `transform:rotate(${n((a * 90) / Math.PI + 24 * (Math.sin(a - .6) + Math.sin(.6)))}deg)`), 'linear')
+  + move('kite', GUST, [[[0, GUST], [0, 0, 0]], [.8, [0, 0, 5, 1.05]], [1.6, [0, 0, 1.5, .98]], [2.5, [0, 0, 4, 1.03]], [4.2, [0, 0, -2.6, .97]], [6.2, [0, 0, 1.6, 1.01]], [7.6, [0, 0, -1.6, .99]]])
+  + turn('tail', 2.25, [[[0, 2.25], -11], [1.12, 13]])
+  + turn('tug', GUST, [[[0, GUST], 0], [.8, 3], [1.5, .5], [2.5, 2.4], [4, -1.2], [6.2, .8]])
+  + cue('petal', GUST, [[0, 'opacity:0;transform:translate(0,0) rotate(0)'], [.4, 'opacity:1;transform:translate(14px,-16px) rotate(60deg)'], [2.2, 'opacity:1;transform:translate(150px,-66px) rotate(420deg)'], [4, 'opacity:1;transform:translate(290px,-12px) rotate(700deg)'], [5.2, 'opacity:0;transform:translate(390px,40px) rotate(900deg)'], [GUST, 'opacity:0;transform:translate(390px,40px)']], 'linear')
+  + cue('orange', 18, [[[0, 1.1], 'transform:translate(-40px,-32px)'], [1.5, 'transform:translate(-8px,-31px) rotate(160deg)'], [1.8, 'transform:translate(6px,0) rotate(260deg)'], [2, 'transform:translate(17px,-9px) rotate(330deg)'], [2.2, 'transform:translate(27px,0) rotate(400deg)'], [4.6, 'transform:translate(116px,0) rotate(910deg)'], [[5.2, 9.2], 'transform:translate(118px,0) rotate(930deg)'], [10.8, 'transform:translate(250px,-9px) rotate(1900deg)'], [[12.6, 18], 'transform:translate(330px,-9px) rotate(2400deg)']], 'linear')
+  + turn('paw', 18, [[[0, 8.4], 0], [8.9, -64], [9.2, 12], [[9.8, 18], 0]])
+  + turn('cattail', 18, [[[0, 4.4, 18], 0], [5, 22], [5.6, -8], [6.4, 20], [7.2, -8], [8, 16], [9.2, -14], [10.2, 8], [12, -4], [15, 9]])
+  + move('cross', 27, [[0, [0, 0]], [[14.5, 27], [372, 0]]], 'linear')
+  + cue('gait', .84, [[[0, .84], 'transform:none'], [.42, 'transform:translateY(-2.5px) rotate(2.5deg)']])
+;
 
 function mill() {
   const sail = cut('M1-36V-138H27L22-36Z', '#ad7551')
@@ -200,7 +323,7 @@ function mill() {
     + cut('M-54 4Q-28-3 0-64Q27-3 54 4ZM10 5H40L68 270H25ZM-65 104H65L48 121H-48Z', shadow)
     + stroke('M-54 4H54M0-68Q26-6 54 4M40 5L66 190M-66 103H66M-66 87H66', brass, 3)
     + at(-63, 104, stroke(row(10, 14, 'v-18'), ink, 3)) + at(-7, 71, panes(1, 0))
-    + '<g class="pl-mill" style="transform-origin:0px 0px"><g transform="rotate(27)">'
+    + '<g class="pl-mill"><g transform="rotate(27)">'
     + repeat(4, i => `<g transform="rotate(${90 * i})">${sail}</g>`) + '</g></g>'
     + ring(0, 0, 15, brass, 4, ink) + circle(0, 0, 6, fill(gilt)));
 }
@@ -215,7 +338,7 @@ function kite(x, y, anchor, color, angle, scale, swallow = false) {
       + cut('M0-48L35-10 0-15-35-10ZM-23 2L0 18 23 2 0 34Z', lamp) + stroke('M0-48V48', ink, 2);
   const tail = stroke('M0 35C-19 80 66 56 46 105S81 131 99 153', color, 3)
     + cut('M3 49l15 17 1-14-17 10ZM34 86l23 13-2-16-18 18ZM34 130l18 12 3-14-20 14Z', brass);
-  return `<g class="pl-kite" style="transform-origin:${anchor}px 524px;animation-duration:${swallow ? 7 : 5}s">`
+  return `<g class="pl-kite" style="transform-origin:${anchor}px 524px;animation-delay:${n(front(x))}s">`
     + stroke(`M${anchor} 524Q${x - 42} 324 ${x} ${y}`, '#6b5363', 1.8)
     + at(x, y, silk + `<g class="pl-tail" style="transform-origin:0px 35px">${tail}</g>`, ` rotate(${angle}) scale(${scale})`) + '</g>';
 }
@@ -224,9 +347,10 @@ function festoon(x, y, length, sag, count) {
   return at(x, y, stroke(`M0 0q${length / 2} ${2 * sag} ${length} 0`, ink, 3)
     + `<g class="pl-bulbs">` + repeat(count - 1, i => {
       const t = (i + 1) / count;
-      return at(n(t * length), n(4 * sag * t * (1 - t)),
+      return at(n(t * length), n(4 * sag * t * (1 - t)), hanging(x + t * length,
         cut('M-2 0H2V9H7V34H-7V9H-2Z', ink) + cut('M-6 11Q-16 21-6 31H6Q16 21 6 11Z', i % 3 ? lamp : '#f48852')
-        + stroke('M0 11Q-6 20 0 30', '#fff3cf', 3));
+        + stroke('M0 11Q-6 20 0 30', '#fff3cf', 3)
+        + stroke('M0 34V42M-3 42H3', brass, 1.6)));
     }) + '</g>');
 }
 
@@ -247,6 +371,13 @@ function wares(kind) {
     + stroke('M-24-3H24M-21 5H21', brass, 3)));
 }
 
+// Hung under the awning in front of the counter: cups, pretzels, or garlic.
+const HUNG = {
+  pottery: stroke('M0-2V6', ink, 2) + cut('M-7 6H7L5 19H-5Z', '#cd9350') + stroke('M7 9q7 1 1 7M-7 9H7', gilt, 2),
+  bread: stroke('M0-2V5', ink, 2) + stroke('M0 21C-13 13-9 3-3 6S7 15 3 20M0 21C13 13 9 3 3 6S-7 15-3 20', '#db8d40', 3.2),
+  fruit: stroke('M0-2V22', '#49706b', 2) + repeat(3, i => cut(`M-${7 - i} ${8 + 6 * i}q${7 - i}-9 ${14 - 2 * i} 0q-${7 - i} 7-${14 - 2 * i} 0z`, i % 2 ? '#fff3cf' : '#97a578')),
+};
+
 function shop(x, y, k, cloth, kind) {
   const stripes = repeat(9, i => {
     const a = (i - 4.5) * 20, b = (i - 4.5) * 26;
@@ -256,15 +387,19 @@ function shop(x, y, k, cloth, kind) {
     + cut('M-88 53H88V125H-88Z', '#8d5350') + at(-72, 112, panes(5, 32), ' scale(1 1.8)')
     + visitor(kind === 'fruit' ? 17 : -34, 130, 1.5) + wares(kind) + cut('M-109 124H109V138H-109Z', slate)
     + stroke('M-105 125H105M-89 52V124M89 52V124M-84 149H84V184H-84Z', brass, 3)
-    + stripes + stroke('M-117 50H117M-95-2H95', ink, 4) + stroke('M-117 48H117M-96-4H96', gilt, 2), ` scale(${k})`);
+    + [-52, 2, 62].map(hx => at(hx, 58, hanging(x + hx * k, HUNG[kind]))).join('')
+    + stripes + repeat(9, i => at(26 * i - 104, 57, act('frill', cut('M-13-2H13V3Q0 23-13 3Z', i % 2 ? '#fbf0dd' : cloth) + stroke('M-12 5Q0 20 12 5', brass, 1.6), { delay: front(x + (26 * i - 104) * k) })))
+    + stroke('M-117 50H117M-95-2H95', ink, 4) + stroke('M-117 48H117M-96-4H96', gilt, 2), ` scale(${k})`);
 }
 
 function flowerCart() {
-  const blooms = [-82, -50, 16, 44, 81].map((x,i) => at(x, 0,
+  const blooms = [-82, -50, 16, 44, 81].map((x,i) => at(x, 0, act('stem',
     cut('M-5 1Q-33-51-24-56Q-5-46-2-18L4-65Q15-47 7-27Q29-61 25-41L7 4Z', '#49706b')
     + cut('M-18-33Q-31-57-12-51Q-7-74 4-58Q22-72 16-49Q32-49 18-36Q0-47-18-33Z', i % 2 ? '#dc7046' : lamp)
-    + cut('M-15-21H15L9 1H-9Z', '#b36047') + stroke('M-15-21H15', gilt, 3), ` scale(1 ${[.8,1.2,1,.8,1.4][i]})`)).join('');
-  return at(1650, 539, visitor(-13, -2, 1.94) + blooms
+    , { hub: [0, -14], delay: front(1650 + x) })
+    + cut('M-15-21H15L9 1H-9Z', '#b36047') + stroke('M-15-21H15', gilt, 3), ` scale(1 ${[.8,1.2,1,.8,1.4][i]})`)).join('')
+    + repeat(9, i => at(24 * i - 92, -48 - 13 * (i % 3), act('petal', cut('M-6 0Q-1-8 7-3Q3 6-6 0Z', i % 3 ? '#dc7046' : lamp), { delay: front(1640) + .34 * (i % 5), hidden: true })));
+  return at(1650, 539, visitor(-13, -2, 1.94) + stroke('M-32-46L-49-34-46-22M6-46L20-55', ink, 7) + blooms
     + cut('M-117-5H118L108 24H-108Z', slate) + stroke('M-116-4H116M-108 20H108', brass, 4)
     + [-74, 74].map(x => at(x, 31, ring(0, 0, 25, ink, 7, shadow) + ring(0, 0, 23, brass, 2)
       + stroke('M-22 0H22M0-22V22M-15-15L15 15M15-15L-15 15', brass, 2))).join(''));
@@ -284,15 +419,21 @@ function market() {
       s: L.layers.near, sunX: 1456, detail: 8, dark: true, roofs: ['gable', 'mansard', 'cone'] }));
   }
   for (const x of [600, 1032, 1432, 1829]) out.push(stroke(`M${x} 330V600`, ink, 7), ring(x, 329, 7, ink, 4, brass));
+  const stroller = (coat, k, hat) => act('gait', visitor(0, 0, k, coat) + hat);
+  const parasol = stroke('M9-24V-49', brass, 2) + cut('M-14-47Q-8-66 9-66T32-47Q20-52 9-47Q-2-52-14-47Z', '#b74839') + stroke('M9-66Q1-58 0-49M9-66Q17-58 18-49', gilt, 1.6);
   out.push(festoon(600, 342, 432, 38, 7), festoon(1032, 342, 400, 66, 7), festoon(1432, 342, 397, 55, 7),
+    act('cross', at(1008, 517, stroller('#a8574a', 1.05, parasol)) + at(978, 518, stroller('#614b66', .92, cut('M-9-39H9L5-49H-5Z', ink))), { delay: -4 }),
+    at(1108, 588, act('orange', circle(0, -9, 9, ` fill="#dc7046" stroke="${ink}" stroke-width="1.5"`) + stroke('M-4-15q-3 3-2 7', gilt, 2) + cut('M1-17q5-7 9-2q-4 4-9 2z', '#49706b'), { hub: [0, -9], rest: 'translate(118 0)' })),
     shop(753, 431, 1, '#a14c3f', 'pottery'), shop(995, 454, .82, '#b87a39', 'bread'),
     shop(1410, 450, .86, '#357175', 'fruit'), flowerCart(),
     visitor(1150, 518, .86, '#614b66'), visitor(1129, 518, .7), visitor(1294, 541, .92),
-    cut('M1111 582Q1190 575 1270 583Q1196 587 1111 582Z', '#a3828c'), visitor(1188, 581, 1.5),
-    stroke('M1187 541L1207 536 1214 524M1181 541L1166 553', ink, 6),
-    cut('M1194 535Q1167 546 1146 533Q1151 547 1162 546L1153 552Q1176 549 1194 541Z', '#b74839'),
-    cut('M1232 581Q1232 564 1245 564L1243 554L1251 559L1258 554L1256 566L1252 580Z', ink), stroke('M1238 579q-17 2-14-11t-4-9', ink, 4));
-  return frame('market', [[0, '#f7e9cf'], [0.5, '#f5d2a0'], [0.75, '#f0b585'], [1, '#e79b78']], out.join(''), bleed);
+    cut('M1111 582Q1190 575 1270 583Q1196 587 1111 582Z', '#a3828c'),
+    act('tug', visitor(1188, 581, 1.5) + stroke('M1187 541L1207 536 1214 524M1181 541L1166 553', ink, 6)
+      + act('scarf', cut('M1194 535Q1167 546 1146 533Q1151 547 1162 546L1153 552Q1176 549 1194 541Z', '#b74839'), { hub: [1194, 537] }), { hub: [1188, 581], delay: front(1262) }),
+    act('cattail', stroke('M1238 579q-17 2-14-11t-4-9', ink, 4), { hub: [1238, 579] }),
+    cut('M1232 581Q1232 564 1245 564L1243 554L1251 559L1258 554L1256 566L1252 580Z', ink),
+    act('paw', stroke('M1240 573L1230 580', ink, 4.5, ' stroke-linecap="round"'), { hub: [1240, 573] }));
+  return frame('market', [[0, '#f7e9cf'], [0.5, '#f5d2a0'], [0.75, '#f0b585'], [1, '#e79b78']], out.join(''), bleed, MARKET_CUES);
 }
 
 function rotunda() {
@@ -308,7 +449,9 @@ function rotunda() {
     + cut('M-162-6H162V4L149 14V77L182 77 192 125H-192L-182 77H-149V14L-162 4Z', slate)
     + cut('M-161 1H161L149 17H-149ZM-162 66H162V82H-162Z', ink)
     + stroke('M-162-6H162M-153 11H153M-162 66H162M-149 83H149M-179 74H179', brass, 3)
-    + at(-132, 58, panes(11, 25), ' scale(1 1.22)') + at(-140, 64, stroke(row(12, 25, 'v-47'), brass, 2.5)));
+    + at(-132, 58, panes(11, 25), ' scale(1 1.22)')
+    + repeat(11, i => at(25 * i - 132, 58, act('lantern', cut('M-3 1v-28q10-14 20 0v28z', '#fff8e6') + stroke('M7 0v-34', shadow, 2) + circle(7, -10, 4, fill('#ff9a4e')), { delay: .4 * i - 10, hidden: true })))
+    + at(-140, 64, stroke(row(12, 25, 'v-47'), brass, 2.5)));
 }
 
 function gallery() {
@@ -332,6 +475,7 @@ function portico() {
     + cut('M-162-22L0-74 162-22Z', shadow)
     + stroke('M-210-14L0-85 210-14ZM-163-22L0-74 163-22ZM-202-4H202', brass, 3)
     + ring(0, -45, 17, brass, 4, ink) + circle(0, -45, 10, fill(lamp))
+    + at(0, -45, act('rose', stroke('M0-13V-6M0 13V6M-13 0H-6M13 0H6M-9-9L-4-4M9 9L4 4M9-9L4-4M-9 9L-4 4', brass, 2.4) + ring(0, 0, 4, brass, 1.6, '#fff3cf')))
     + stroke('M-103-30L-29-46M103-30L29-46M-45 103V59A45 45 0 0 1 45 59V103', brass, 3)
     + cut('M-36 103V59A36 36 0 0 1 36 59V103Z', lamp)
     + stroke('M0 22V103M-38 60H38M-26 34L0 60 26 34M-23 103V62M23 103V62', shadow, 4)
@@ -339,14 +483,56 @@ function portico() {
     + [-177,-138,-99,-60,60,99,138,177].map(x => at(x, 6, column)).join('')
     + cut('M-196 103H196L242 153H-242Z', shadow)
     + stroke(repeat(7, i => `M${-196 - i * 7} ${104 + 8 * i}h${392 + i * 14}`), '#f6dcaa', 3)
-    + visitor(-12, 106, .83) + visitor(66, 126, 1, '#a8574a') + visitor(91, 126, .79, '#614b66'));
+    + act('fan', cut('M-30 104H30L74 152H-74Z', lamp, ' opacity=".38"'), { hub: [0, 104] })
+    + visitor(-12, 106, .83) + act('reader', act('step', visitor(66, 126, 1, '#a8574a') + cut('M71 104H82V113H71Z', '#fff3cf')))
+    + act('reader', act('step', visitor(91, 126, .79, '#614b66'), { delay: -.3 }), { delay: .5 - SHELF }));
 }
 
+// Pages leave through the lantern above the dome, beat like wings on the wind,
+// and one of them comes down to the boat waiting on the canal.
+const SHELF = 16;
+const PAGES = [[1410, 195, -29, 1, 0], [1516, 134, 20, .73, 3.1], [1620, 99, -18, .82, 6.4], [1780, 127, 23, .62, 9.6], [1934, 82, -10, .46, 12.7]];
+
 function leaves() {
+  const half = cut('M0-7Q9-16 24-13L18 12Q7 11 0 18Z', lamp, ' stroke="#ac734b" stroke-width="2"');
   const sheet = cut('M-24-13Q-10-16 0-7Q9-16 24-13L18 12Q7 11 0 18Q-6 11-19 11Z', '#fff3cf', ' stroke="#ac734b" stroke-width="2"')
     + cut('M0-7Q9-16 24-13L18 12Q7 11 0 18Z', lamp) + stroke('M0-7V17M-17-6L-6-2M-15 1L-7 4', '#8a6a5a', 2);
-  return [[1410,195,-29,1],[1516,134,20,.73],[1620,99,-18,.82],[1780,127,23,.62],[1934,82,-10,.46]].map(([x,y,a,k], i) =>
-    `<g class="pl-flutter" style="animation-duration:${15 + i}s;animation-delay:-${[3,9,4,14,11][i]}s">${at(x,y,sheet,` rotate(${a}) scale(${k})`)}</g>`).join('');
+  const letter = cut('M-24-13Q-10-16 0-7L0 18Q-6 11-19 11Z', '#fff3cf', ' stroke="#ac734b" stroke-width="2"') + half
+    + stroke('M-17-6L-6-2M-15 1L-7 4M6-3L17-7M6 4L15 1', '#8a6a5a', 1.8);
+  return PAGES.map(([x, y, a, k, start], i) => act(`page${'abcde'[i]}`, at(x, y, act('beat', sheet, { delay: -.17 * i }), ` rotate(${a}) scale(${k})`), { delay: start - SHELF })).join('')
+    + act('letter', act('beat', letter), { hidden: true });
+}
+
+const LIBRARY_CUES = (() => {
+  const from = [1200, 38];
+  const flight = PAGES.map(([x, y, a], i) => cue(`page${'abcde'[i]}`, SHELF, [0, .6, 2, 4, 6.5, 9, 12, 15, SHELF].map((t) => {
+    const go = t / SHELF;
+    const ease = go ** .82;
+    const px = from[0] + (x + 620 - from[0]) * ease;
+    const py = from[1] + (y - from[1]) * Math.sin(Math.min(1, go * 1.9) * Math.PI / 2) + 24 * Math.sin(go * 9 + i) * Math.min(1, go * 4);
+    return [t, `opacity:${t < .5 || t > 15.5 ? 0 : 1};transform:translate(${n(px)}px,${n(py)}px) rotate(${n(9 * Math.sin(go * 11 + i))}deg) scale(${n(Math.min(1, .3 + go * 4) * 10) / 10}) translate(${-x}px,${-y}px)`];
+  })));
+  return flight.join('')
+    + cue('beat', .84, [[[0, .84], 'transform:none'], [.42, 'transform:scale(.62,1.12) translateY(-5px)']])
+    + cue('letter', SHELF, [[[0, .8], 'opacity:0;transform:translate(1206px,36px) scale(.3)'], [1.4, 'opacity:1;transform:translate(1262px,52px) rotate(14deg) scale(.7)'], [3, 'opacity:1;transform:translate(1390px,142px) rotate(-22deg)'], [4.4, 'opacity:1;transform:translate(1326px,226px) rotate(20deg)'], [6, 'opacity:1;transform:translate(1470px,316px) rotate(-22deg)'], [7.4, 'opacity:1;transform:translate(1432px,392px) rotate(18deg)'], [8.8, 'opacity:1;transform:translate(1566px,464px) rotate(-12deg) scale(.9)'], [[9.7, 12.6], 'opacity:1;transform:translate(1553px,512px) rotate(8deg) scale(.7)'], [[13.6, SHELF], 'opacity:0;transform:translate(1546px,524px) scale(.4)']])
+    + turn('catch', SHELF, [[[0, 7.6, 13, SHELF], 0], [[9.2, 12], -46]])
+    + move('surge', 4, [[[0, 4], [-8, 0, .5]], [1, [22, -2, -1.2]], [2.4, [8, 1, .6]]])
+    + turn('oar', 4, [[[0, 4], -13], [1.1, 15], [2, 6]])
+    + turn('lean', 4, [[[0, 4], 5], [1.1, -7]])
+    + cue('eddy', 4, [[[0, .7], 'opacity:0;transform:scale(.2)'], [1.1, 'opacity:.9;transform:scale(.5)'], [3.4, 'opacity:0;transform:translate(-46px,0) scale(1.7)'], [4, 'opacity:0;transform:scale(.2)']], 'linear')
+    + show('lantern', 11, [[[0, .9, 11], 0], [[.25, .55], 1]], 'linear')
+    + turn('rose', 24, [[0, 0], [24, 360]], 'linear')
+    + cue('fan', SHELF, [[[0, 1, SHELF], 'opacity:.35;transform:scaleX(.5)'], [[2.4, 7], 'opacity:1;transform:scaleX(1)'], [9, 'opacity:.35;transform:scaleX(.5)'], [[12, 15], 'opacity:1;transform:scaleX(1)']])
+    + cue('reader', SHELF, [[[0, 1.4], 'opacity:0;transform:translate(-66px,-30px)'], [2.2, 'opacity:1;transform:translate(-62px,-24px)'], [[6.4, 11], 'opacity:1;transform:none'], [14.4, 'opacity:1;transform:translate(-62px,-24px)'], [[15, SHELF], 'opacity:0;transform:translate(-66px,-30px)']])
+    + cue('step', .7, [[[0, .7], 'transform:none'], [.35, 'transform:translateY(-2.4px)']])
+    + cue('gull', 1, [[[0, 1], 'transform:scaleY(1)'], [.5, 'transform:scaleY(-.35)']])
+    + move('glide', 18, [[[0, 18], [0, 0]], [5, [66, -34]], [9, [128, 6]], [13, [60, 26]]])
+    + cue('flag', 1.2, [[[0, 1.2], 'transform:skewY(-13deg) scaleX(.9)'], [.6, 'transform:skewY(12deg) scaleX(1.08)']])
+    + LAPPING;
+})();
+
+function gulls(lines, color) {
+  return act('glide', lines.map((d, i) => cut(d, color, ` class="pl-gull" style="transform-box:fill-box;transform-origin:50% 60%;animation-delay:-${n(i * .37)}s;animation-duration:${n(.95 + i * .14)}s"`)).join(''));
 }
 
 function canal(r) {
@@ -358,34 +544,41 @@ function canal(r) {
     + stroke('M160 459H485M485 440H2170M485 425H2170', brass, 3)
     + at(485, 441, stroke(row(85, 20, 'v-17'), ink, 3))
     + repeat(8, i => at(497 + 236 * i, 441, stroke('M0 0V-49', ink, 5) + ring(0, -48, 9, ink, 3, lamp))), ` scale(${side} 1)`));
-  out.push(at(1440, 568, visitor(52, -10, 1.13, '#a8574a') + stroke('M6-62L75 7M50-38L34-45 24-45', ink, 4)
+  out.push(at(1440, 568, stroke('M-52 16H-14M-88 24H-30M-120 14H-66', gilt, 3, ' class="pl-lap"') + act('surge',
+    act('lean', visitor(52, -10, 1.13, '#a8574a'), { hub: [52, -10] })
+    + act('oar', stroke('M6-62L75 7M50-38L34-45 24-45', ink, 4) + stroke('M66-4L82 12', ink, 8), { hub: [38, -30] })
     + stroke('M40-60H63M6-61L28-40M21 14H102M126 14H177', brass, 3)
     + cut('M-17-36Q-1-10 64-17H169Q195-17 203-44Q207-6 163 5H24Q-10 3-17-36ZM86-17Q94-47 146-40L167-17Z', ink)
     + stroke('M-16-36Q-7-5 47-9H153Q197-8 203-42M86-17Q94-47 146-40L167-17M6 11H164M55 18H97', brass, 3)
-    + cut('M104-20V-33H117V-20ZM123-20V-33H137V-20Z', lamp)));
+    + cut('M104-20V-33H117V-20ZM123-20V-33H137V-20Z', lamp)
+    + circle(70, -48, 5.5, fill(ink)) + cut('M65-43H76L82-14H60Z', '#614b66') + act('catch', stroke('M73-38L84-26 90-20', ink, 4), { hub: [73, -38] })
+    + stroke('M203-44V-60', ink, 2.5) + cut('M197-60H209L207-50H199Z', lamp, ` stroke="${ink}" stroke-width="1.6"`))
+    + at(86, 14, act('eddy', stroke('M-30 0a30 6 0 1 0 60 0a30 6 0 1 0-60 0M-15 0a15 3 0 1 0 30 0a15 3 0 1 0-30 0', gilt, 2), { hidden: true }))));
   return out.join('');
 }
 
 function library() {
   const r = rng(404);
-  const out = [districtSky(r, 'l', 894, 172, 74, [[189, 198, 425], [1848, 247, 430]]), leaves()];
+  const out = [districtSky(r, 'l', 894, 172, 74, [[189, 198, 425], [1848, 247, 430]])];
   for (const [x0, x1] of [[-bleed, 728], [1655, W + bleed]]) {
     out.push(skyline(r, { x0, x1, base: 472, hMin: 48, hMax: 153, wMin: 64, wMax: 131,
       s: LIGHTS.gold.layers.mid, sunX: 894, detail: 5, roofs: ['mansard', 'gable', 'dome', 'cone'] }));
   }
-  out.push(cut('M539 195q15-4 26 5q11-10 23-9q-16 4-23 14q-11-9-26-10M628 175q9-4 19 4q9-7 18-5q-10 3-18 10q-9-7-19-9M601 211q6-3 14 3q9-6 17-4q-10 2-17 8q-7-6-14-7', slate),
-    canal(r), rotunda(), portico());
-  return frame('lib', [[0, '#f6efe3'], [0.5, '#f1e1cc'], [0.8, '#e9cbb3'], [1, '#e0b9a2']], out.join(''), bleed);
+  out.push(gulls(['M539 195q15-4 26 5q11-10 23-9q-16 4-23 14q-11-9-26-10', 'M628 175q9-4 19 4q9-7 18-5q-10 3-18 10q-9-7-19-9', 'M601 211q6-3 14 3q9-6 17-4q-10 2-17 8q-7-6-14-7'], slate),
+    canal(r), [785, 1615].map((x, i) => at(x, 146, act('flag', pennant, { delay: -.4 * i }))).join(''), rotunda(), portico());
+  out.push(leaves());
+  return frame('lib', [[0, '#f6efe3'], [0.5, '#f1e1cc'], [0.8, '#e9cbb3'], [1, '#e0b9a2']], out.join(''), bleed, LIBRARY_CUES);
 }
 
 // The missing dial and its socket are the same casting on both plates.
-function dial() {
+function dial(hand = '', hands = '') {
+  const pointers = cut('M-25-16L-16-15 6 1 2 6-19-9ZM-7 4L23-25 32-28 28-20-4 8Z', ink);
   return '<defs><radialGradient id="opal"><stop stop-color="#fff8e6"/><stop offset=".76" stop-color="#ffe2a6"/><stop offset="1" stop-color="#ffb451"/></radialGradient></defs>'
     + ring(0, 0, 61, ink, 6, brass) + ring(0, 0, 55, ink, 6, 'url(#opal)')
     + circle(0, 0, 57, ` fill="none" stroke="${gilt}" stroke-width="2" stroke-dasharray="2 4"`)
     + repeat(12, i => stroke(i % 3 ? 'M0-48v7' : 'M-3-48L0-37 3-48', ink, 3, ` transform="rotate(${30 * i})"`))
-    + ring(0, 0, 35, brass, 1.5) + cut('M-25-16L-16-15 6 1 2 6-19-9ZM-7 4L23-25 32-28 28-20-4 8Z', ink)
-    + ring(0, 0, 5, ink, 3, brass);
+    + ring(0, 0, 35, brass, 1.5) + (hands ? act(hands, pointers) : pointers)
+    + (hand && act(hand, stroke('M0 12V-42', '#b74839', 2) + circle(0, -30, 3.4, fill('#b74839')))) + ring(0, 0, 5, ink, 3, brass);
 }
 
 const steeple = 'M-64 120L-47 105Q-15 80 0 37Q15 80 47 105L64 120ZM-55 120V181H55V120M-48 120L-29 111 0 37 29 111 48 120';
@@ -399,14 +592,21 @@ function belfry() {
     + stroke('M-64 120Q-15 76 0 37M-55 130V178M-19 75H19', gilt, 2.5)
     + stroke('M-61 116L-58 96-53 112M61 116L58 96 53 112M-28 93L-4 50M28 93L4 50', brass, 2.6)
     + circle(0, 32, 6, fill(brass)) + circle(0, 109, 5, fill(lamp))
-    + cut(lancets, ink, ` stroke="${brass}" stroke-width="2.5"`) + at(-22, 170, bell) + at(22, 170, bell);
+    + cut(lancets, ink, ` stroke="${brass}" stroke-width="2.5"`) + at(-22, 170, act('bell', bell, { hub: [0, -25] })) + at(22, 170, act('bell', bell, { hub: [0, -25], delay: .55 }))
+    + stroke('M-38 146H-6M6 146H38', brass, 2.4);
 }
+
+// One pen line for the roof still missing, so the nib can follow it.
+const EAVES = [[[-64, 120], [-47, 105]], [[-47, 105], [-15, 80], [0, 37]], [[0, 37], [15, 80], [47, 105]], [[47, 105], [64, 120]], [[64, 120], [-64, 120]]];
+const ROOF = 'M-64 120L-47 105Q-15 80 0 37Q15 80 47 105L64 120Z';
 
 function gate(unfinished = false) {
   const crown = unfinished
     ? stroke(steeple + lancets + 'M0 15V201M-87 118H87M-98 180H98M-78 180V275M78 180V275', '#8a6a5a', 3, ' class="pl-draw" stroke-dasharray="8 4"')
       + cut('M-78 263V196H-43V211H-6V226H42V246H76V263Z', '#614b66')
       + stroke('M-78 197H-43V211H-6V226H42V246H76M-55 196V211M-32 212V226', brass, 3)
+      + act('ink', stroke(ROOF, brass, 4, ' pathLength="1" stroke-dasharray="1" class="pl-trace"') + stroke(lancets, brass, 3, ' pathLength="2" stroke-dasharray="1" class="pl-trace"'), { hidden: true })
+      + act('nib', cut('M0 0L-5-13 9-46 21-41 8-8Z', ink) + cut('M0 0L-5-13 8-8Z', brass) + stroke('M9-46L21-41M5-34L15-30', gilt, 3), { hidden: true })
     : belfry() + cut('M-77 181H77V267H-77ZM-87 179H87V190H-87Z', slate)
       + stroke('M-88 179H88M-87 189H87M-74 190V267M74 190V267', brass, 3)
       + cut('M-69 196H-42L-69 221ZM69 196H42L69 221Z', brass) + stroke('M-52 187H52', gilt, 2);
@@ -422,7 +622,7 @@ function gate(unfinished = false) {
     + cut('M-29 444V416A29 29 0 0 1 29 416V444Z', ink, ` stroke="${brass}" stroke-width="3"`)
     + cut('M-20 444V417A20 20 0 0 1 20 417V444Z', lamp) + stroke('M0 397V444M-19 417H19', slate, 3)
     + (unfinished ? ring(0, 241, 63, brass, 5, ink) + ring(0, 241, 54, '#614b66', 4)
-      + stroke('M-62 241H62M0 179V303', '#8d7a74', 2, ' stroke-dasharray="8 6"') : at(0, 241, dial()));
+      + stroke('M-62 241H62M0 179V303', '#8d7a74', 2, ' stroke-dasharray="8 6"') : at(0, 241, dial('second')));
 }
 
 function crossing() {
@@ -444,20 +644,20 @@ function crossing() {
 }
 
 function cutter() {
-  return at(847, 532, '<style>@media(prefers-reduced-motion:no-preference){.pl-tide{animation:tide 4s ease-in-out infinite alternate}@keyframes tide{from{transform:translateY(2px)}to{transform:translateY(-3px)}}}</style>'
-    + cut('M-108 6H160L118 19H42L85 30H-40L-14 21H-82Z', shadow, ' opacity=".56"')
+  return at(847, 532, act('shade', cut('M-108 6H160L118 19H42L85 30H-40L-14 21H-82Z', shadow, ' opacity=".56"'))
     + '<g class="pl-tide">' + stroke('M-112-30L-14-258 170-54M-14-34V-280M-31-62L140-89', ink, 4)
-    + cut('M-14-276Q7-288 21-277T72-278Q51-260 24-263T-14-258Z', '#b74839')
+    + act('flag', cut('M-14-276Q7-288 21-277T72-278Q51-260 24-263T-14-258Z', '#b74839'), { hub: [-14, -267] })
     + cut('M-22-237Q-80-170-107-75Q-60-95-22-88Z', '#bf6543', ` stroke="${ink}" stroke-width="3"`)
     + cut('M-20-212Q-66-155-90-92L-75-96Q-58-149-20-189Z', lamp)
-    + cut('M-4-248Q103-181 131-89Q34-97-4-68Z', '#fff3cf', ` stroke="${ink}" stroke-width="4"`)
+    + act('sail', cut('M-4-248Q103-181 131-89Q34-97-4-68Z', '#fff3cf', ` stroke="${ink}" stroke-width="4"`)
     + cut('M-1-242Q66-168 62-90L126-92Q104-165-1-242Z', '#f6d6a6')
-    + stroke('M-2-210Q67-168 99-92M-3-163Q28-137 32-84M-2-118Q40-143 110-132M-103-76Q-80-141-24-221', brass, 2.5)
-    + visitor(-63, -31, .98) + stroke('M-73-68H-51M-59-58L-46-48-41-61', ink, 4)
+    + stroke('M-2-210Q67-168 99-92M-3-163Q28-137 32-84M-2-118Q40-143 110-132', brass, 2.5), { hub: [-4, -160] }) + stroke('M-103-76Q-80-141-24-221', brass, 2.5)
+    + visitor(-63, -31, .98) + stroke('M-73-68H-51', ink, 4) + act('hail', stroke('M-59-58L-46-48-41-61', ink, 4), { hub: [-59, -58] })
     + cut('M-127-43Q-62-23 89-31L170-55Q154-11 99 0H-94ZM1-31L13-64H78L94-31Z', ink)
     + stroke('M-122-38Q31-2 162-47M-106-13H113M7-64H83M-108-2H127', brass, 3)
-    + at(16, -40, cut(row(4, 16, 'v-15h10v15z'), lamp)) + ring(143, -41, 6, ink, 2, lamp) + '</g>'
-    + stroke('M-170 4H17M58 5H177M-95 22H-29M106 12H213M-21 28H71', gilt, 3));
+    + at(16, -40, cut(row(4, 16, 'v-15h10v15z'), lamp)) + ring(143, -41, 6, ink, 2, lamp)
+    + at(143, -41, act('blink', flare(52) + cut('M0-34L4-4 34 0 4 4 0 34-4 4-34 0-4-4Z', '#fff8e6'), { hidden: true })) + '</g>'
+    + stroke('M-170 4H17M58 5H177M-95 22H-29M106 12H213M-21 28H71', gilt, 3, ' class="pl-lap"'));
 }
 
 function lampPost() {
@@ -472,9 +672,11 @@ function promenade() {
     + stroke('M-15-70H15M-10-60H10M-7-49V-7', brass, 3);
   return at(1470, 561, cut('M-94 39L0 0H1900V39Z', ink) + stroke('M0 0H1900M-34 16H1515M-71 31H1300', brass, 3)
     + `<defs><g id="chain">${chain}</g></defs>` + repeat(15, i => `<use href="#chain" x="${215 + 110 * i}"/>`)
-    + at(152, 0, lampPost(), ' scale(1.26)') + visitor(26, 0, 2.32) + visitor(72, 0, 1.75, '#a8574a')
-    + stroke('M19-65L-6-61-21-80M34-67L57-46 72-52', ink, 7)
-    + cut('M15-72Q49-68 72-94L66-82 84-87Q60-62 16-65Z', '#b74839'));
+    + at(152, -186, act('reply', flare(120)
+      + stroke('M0-58V-84M41-41L59-59M58 0H84M-41-41L-59-59M-58 0H-84', gilt, 4), { hidden: true }))
+    + at(152, 0, lampPost(), ' scale(1.26)') + visitor(26, 0, 2.32) + act('hop', visitor(72, 0, 1.75, '#a8574a'))
+    + act('wave', stroke('M19-65L-6-61-21-80', ink, 7), { hub: [19, -65] }) + stroke('M34-67L57-46 72-52', ink, 7)
+    + act('flag', cut('M15-72Q49-68 72-94L66-82 84-87Q60-62 16-65Z', '#b74839'), { hub: [16, -69] }));
 }
 
 function quayside() {
@@ -489,6 +691,52 @@ function quayside() {
       .map(([x,k]) => at(x, 399, '<use href="#wharf"/>', ` scale(${k})`)).join('');
 }
 
+// The bell strikes, its wake reaches the cutter, the cutter's bow lamp answers
+// across the water, and the lamp on the quay and the waiting pair reply.
+const TOLL = 12;
+const RELAY = [[1012, 505], [1072, 520], [1136, 511], [1204, 530], [1276, 521], [1350, 536], [1424, 526], [1498, 540]];
+
+function toll() {
+  return at(1270, 158, repeat(3, i => act('ring', ring(0, 0, 200, brass, 3.4) + circle(0, 0, 186, ` fill="none" stroke="${gilt}" stroke-width="3" stroke-dasharray="3 11"`), { delay: .35 + 1.1 * i, hidden: true })));
+}
+
+function wake() {
+  return at(1270, 480, repeat(3, i => act('wake', `<ellipse rx="420" ry="66" fill="none" stroke="${gilt}" stroke-width="4"/><ellipse rx="396" ry="60" fill="none" stroke="${slate}" stroke-width="3"/>`, { delay: .7 + 1.1 * i, hidden: true })));
+}
+
+function relay() {
+  return RELAY.map(([x, y], i) => at(x, y, act('relay', flare(34) + cut('M-40 0L-6-3 0-13 6-3 40 0 6 3 0 9-6 3Z', '#fff8e6') + stroke('M-20 13H16M-9-13H-22', lamp, 3), { delay: 5.1 + .16 * i, hidden: true }))).join('');
+}
+
+function strollers() {
+  const wheel = (x) => ring(x, -9, 9, ink, 2.4) + at(x, -9, act('axle', stroke('M-8 0H8M0-8V8', ink, 1.4)));
+  const cyclist = wheel(-15) + wheel(15) + stroke('M-15-9L-5-24H9L15-9M-5-24L2-9H15', ink, 2.6) + circle(3, -50, 5.5, fill(ink)) + cut('M-8-25L-4-44H6L4-25Z', '#a8574a') + stroke('M3-40L12-27M-4-25L3-12', ink, 3.4);
+  const parasol = visitor(0, 0, 1, '#614b66') + stroke('M8-26V-50', brass, 2) + cut('M-14-48Q-7-64 8-64T30-48Q8-55-14-48Z', '#b74839');
+  return act('stroll', repeat(4, i => at(1440 * i - 2300, 388, act('jog', visitor(0, 0, 1.05)) + at(34, 0, act('jog', visitor(0, 0, .8, '#a8574a'), { delay: -.3 }))
+    + at(420, 0, cyclist) + at(860, 0, act('jog', parasol, { delay: -.2 })))));
+}
+
+const TOWER_CUES = turn('bell', TOLL, [[[0, .15], 0], [.45, 34], [1, -31], [1.55, 29], [2.1, -26], [2.65, 21], [3.2, -14], [3.8, 8], [4.4, -4], [[5, TOLL], 0]])
+  + cue('ring', TOLL, [[0, 'opacity:0;transform:scale(.2)'], [.2, 'opacity:.95;transform:scale(.36)'], [[3.4, TOLL], 'opacity:0;transform:scale(1.75)']], 'cubic-bezier(.2,.6,.5,1)')
+  + cue('wake', TOLL, [[0, 'opacity:0;transform:scale(.22)'], [.4, 'opacity:.75;transform:scale(.4)'], [[4.2, TOLL], 'opacity:0;transform:scale(1.55)']], 'cubic-bezier(.2,.6,.6,1)')
+  + move('tide', TOLL, [[[0, TOLL], [0, 2, -.5]], [1.6, [2, -1, .6]], [2.7, [-3, 2, -2.6]], [3.6, [4, -5, 2.6]], [4.5, [0, 1, -1.8]], [5.5, [3, -3, 1.3]], [7, [0, 2, -.8]], [9.4, [5, -2, .8]]])
+  + cue('shade', TOLL, [[[0, TOLL], 'transform:scaleX(1)'], [2.7, 'transform:scaleX(1.05) skewX(5deg)'], [3.6, 'transform:scaleX(.94) skewX(-6deg)'], [4.5, 'transform:scaleX(1.03) skewX(3deg)'], [7, 'transform:scaleX(.99)']])
+  + cue('sail', 6, [[[0, 6], 'transform:scaleX(1)'], [1.8, 'transform:scaleX(1.05) skewY(-1deg)'], [3.6, 'transform:scaleX(.95) skewY(1deg)']])
+  + turn('hail', TOLL, [[[0, 3.8, 6.4, TOLL], 0], [4.1, -46], [4.5, 6], [4.9, -46], [5.3, 6], [5.7, -40]])
+  + cue('blink', TOLL, [[[0, 4.2, 4.75, 5.3, TOLL], 'opacity:0;transform:scale(.3)'], [4.45, 'opacity:1;transform:scale(1) rotate(20deg)'], [5, 'opacity:1;transform:scale(1.2) rotate(50deg)']])
+  + cue('relay', TOLL, [[[0, .9, TOLL], 'opacity:0;transform:scale(.5)'], [.25, 'opacity:1;transform:scale(1.15)']])
+  + cue('reply', TOLL, [[[0, 6.4, 7.7, 10, TOLL], 'opacity:0;transform:scale(.5)'], [6.9, 'opacity:1;transform:scale(1)'], [8.3, 'opacity:1;transform:scale(1.15)']])
+  + turn('wave', TOLL, [[[0, 6.8, 10.4, TOLL], 0], [7.1, 24], [7.5, -22], [7.9, 24], [8.3, -22], [8.8, 22], [9.3, -16]])
+  + cue('hop', TOLL, [[[0, 7, 7.5, 8, 8.5, TOLL], 'transform:none'], [[7.25, 7.75, 8.25], 'transform:translateY(-9px)']])
+  + turn('second', 60, Array.from({ length: 60 }, (_, i) => [[i, i + .82], i * 6]).concat([[60, 360]]), 'ease-in')
+  + '.pl-axle{animation:ps 1.5s linear infinite}'
+  + move('stroll', 48, [[0, [0, 0]], [48, [1440, 0]]], 'linear')
+  + cue('jog', .8, [[[0, .8], 'transform:none'], [.4, 'transform:translateY(-3px)']])
+  + cue('gull', 1.1, [[[0, 1.1], 'transform:scaleY(1)'], [.55, 'transform:scaleY(-.4)']])
+  + move('glide', TOLL, [[[0, .5, TOLL], [0, 0]], [2.2, [34, -46, -4]], [5, [96, -18, 2]], [8.4, [52, 12, 1]]])
+  + cue('flag', 1.2, [[[0, 1.2], 'transform:skewY(-6deg) scaleX(.94)'], [.6, 'transform:skewY(7deg) scaleX(1.05)']])
+  + LAPPING;
+
 function tower(night = false) {
   const r = rng(505);
   const out = [night ? stars(rng(88), 135, 315, '#f1e6cf', '#e2bf7c') : '',
@@ -499,13 +747,13 @@ function tower(night = false) {
     out.push(skyline(r, { x0, x1, base: 421, hMin: 66, hMax: 179, wMin: 50, wMax: 100,
       s: LIGHTS.gold.layers.mid, sunX: 1028, roofs: ['gable', 'spire', 'mansard', 'dome'], detail: 5 }));
   }
-  out.push(cut('M642 177q30-5 45 9q25-21 54-15q-28 1-54 27q-17-17-45-21M732 147q21-3 33 7q15-17 41-14q-22 4-41 22q-17-14-33-15M737 199q14-3 23 3q10-11 25-10q-13 5-24 17q-10-7-24-10', shadow),
+  out.push(toll(), gulls(['M642 177q30-5 45 9q25-21 54-15q-28 1-54 27q-17-17-45-21', 'M732 147q21-3 33 7q15-17 41-14q-22 4-41 22q-17-14-33-15', 'M737 199q14-3 23 3q10-11 25-10q-13 5-24 17q-10-7-24-10'], shadow),
     water('t', 420, [[0, '#f1c590'], [.5, '#e3a27f'], [1, '#c98a7f']], 1028, '#fff3cf', r, bleed),
-    at(1270, 465, cut('M-121 0H121V26H91L113 38H56L81 72H39L62 107H-54L-37 87H-76L-46 60H-87L-66 37H-113L-93 19H-121Z', shadow, ' opacity=".54"')),
+    at(1270, 465, act('shade', cut('M-121 0H121V26H91L113 38H56L81 72H39L62 107H-54L-37 87H-76L-46 60H-87L-66 37H-113L-93 19H-121Z', shadow, ' opacity=".54"'))),
     ripples(r, x => Math.abs(x - 1028) < 115),
-    at(1270, 478, stroke('M-48 0H37M-19 8H49M-34 16H25M-57 37H-15M-22 44H44M-52 69H33M-37 76H50M-31 92H9M-55 100H35', lamp, 4)),
-    quayside(), crossing(), cutter(), promenade());
-  const scene = frame('tower', [[0, '#f6ecd8'], [.42, '#f4dcb2'], [.7, '#f0c48f'], [1, '#e8a57c']], out.join(''), bleed);
+    at(1270, 478, stroke('M-48 0H37M-19 8H49M-34 16H25M-57 37H-15M-22 44H44M-52 69H33M-37 76H50M-31 92H9M-55 100H35', lamp, 4, ' class="pl-lap"')),
+    wake(), quayside(), strollers(), crossing(), relay(), cutter(), promenade());
+  const scene = frame('tower', [[0, '#f6ecd8'], [.42, '#f4dcb2'], [.7, '#f0c48f'], [1, '#e8a57c']], out.join(''), bleed, TOWER_CUES);
   return night ? nightPlate(scene, 0) : scene;
 }
 
@@ -531,15 +779,16 @@ function scaffold() {
     + repeat(3, i => at(0, -82 * i, stage))
     + stroke('M0-246H180M0-264H168', ink, 7) + stroke('M-7-249H187M-5-267H172', brass, 3)
     + at(-92, 4, stroke('M0 0V-216M32 0V-216', ink, 6) + stroke(repeat(10, i => `M0 ${-17 - 19 * i}h32`), brass, 5), ' rotate(24)')
-    + visitor(116, -249, 1.32) + stroke('M103-298H129M120-286L132-277 144-303M137-305L153-300', ink, 5)
-    + cut('M0-234Q43-207 91-233L91-181Q47-169 15-188L7-179Z', '#a8574a')
-    + stroke('M0-234Q43-207 91-233M8-214Q40-191 90-215', lamp, 2.5));
+    + visitor(116, -249, 1.32) + stroke('M103-298H129', ink, 5)
+    + act('beckon', stroke('M120-286L132-277 144-303M137-305L153-300', ink, 5), { hub: [120, -286] })
+    + act('cloth', cut('M0-234Q43-207 91-233L91-181Q47-169 15-188L7-179Z', '#a8574a')
+    + stroke('M0-234Q43-207 91-233M8-214Q40-191 90-215', lamp, 2.5), { hub: [0, -234] }));
 }
 
 function hoist() {
   // Keep the pivot at the trolley axle, not at the centre of the load.
-  return '<style>@media(prefers-reduced-motion:no-preference){.pl-load{transform-box:view-box;transform-origin:0 0;animation:plsway 5.5s ease-in-out infinite alternate}@keyframes plsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}}</style>'
-    + at(1490, 142, stroke('M-28 0V322H28V0M-301-14L0-99 165-14M-134-16L0-99 82-16M-22 0L0-99 22 0', ink, 5)
+  const roller = (x) => ring(x, 0, 7, brass, 3, ink) + at(x, 0, act('roll', stroke('M-5 0H5M0-5V5', gilt, 2)));
+  return at(1490, 142, stroke('M-28 0V322H28V0M-301-14L0-99 165-14M-134-16L0-99 82-16M-22 0L0-99 22 0', ink, 5)
     + stroke(repeat(6, i => `M-26 ${i * 53}l52 53h-52l52-53`), ink, 6)
     + stroke(repeat(6, i => `M-24 ${i * 53}l52 53`), brass, 2)
     + stroke('M-30 0V322M25 0V322M-300-16L0-100 165-16M-134-16L0-99 82-16', brass, 3)
@@ -550,24 +799,26 @@ function hoist() {
     + stroke('M-314-33H181M-323 2H181M-27 0L0-99 26 0', brass, 3)
     + cut('M-27-6V-42L0-101 27-42V-6ZM-72 48V19L-55-9H29V48ZM-82 43H41V54H-82Z', ink)
     + cut('M-63 32V20L-50 0H-37V32ZM-30 0H-9V32H-30ZM-3 0H18V32H-3Z', lamp)
+    + at(-35, 32, act('lever', circle(0, -21, 5, fill(ink)) + cut('M-6-15H6L9 0H-9Z', '#a8574a') + stroke('M-2-12L-14-6-15-15', ink, 3)))
     + stroke('M-82 44H41M-58-10H29M-63 17H19M-23-33L0-101 24-33', brass, 3)
     + ring(0, -95, 7, ink, 4, lamp) + stroke('M0-104V-116', ink, 3)
-    + cut('M0-115Q22-122 34-114T70-111Q42-95 28-102T0-100Z', '#b74839')
-    + at(-211, 0, cut('M-27-10H27V12H-27Z', ink) + ring(-14, 0, 7, brass, 3, ink) + ring(14, 0, 7, brass, 3, ink)
+    + act('flag', cut('M0-115Q22-122 34-114T70-111Q42-95 28-102T0-100Z', '#b74839'), { hub: [0, -108] })
+    + at(-211, 0, act('trolley', cut('M-27-10H27V12H-27Z', ink) + roller(-14) + roller(14)
       + '<g class="pl-load">' + stroke('M-9 9V46H9V9M0 51Q11 61 0 67L-53 110M0 67L53 110', ink, 4)
-      + ring(0, 47, 10, brass, 3, ink) + at(0, 148, dial(), ' rotate(-9)') + '</g>'));
+      + ring(0, 47, 10, brass, 3, ink) + at(0, 148, dial('', 'flurry'), ' rotate(-9)') + '</g>'))
+    + at(-357, 130, act('clink', cut('M0-30L4-6 26-14 8 0 26 14 4 6 0 30-4 6-26 14-8 0-26-14-4-6Z', '#fff8e6'), { hidden: true })));
 }
 
 function wrongTurn() {
   const arrow = cut('M-11-18H93L119 0 93 18H-11Z', ink) + stroke('M-7-14H92L111 0 92 14H-7', brass, 3)
     + stroke('M15-6H66M75 8H92', '#614b66', 2) + circle(0, 0, 4, fill(gilt));
   return at(1353, 581, cut('M-63 4Q-4-17 92 3Q74 14-63 4', shadow, ' opacity=".42"')
-    + at(0, 0, lampPost(), ' scale(1.08)') + at(0, -101, arrow, ' rotate(7) scale(-1 1)') + at(0, -60, arrow, ' rotate(-12)')
+    + at(0, 0, lampPost(), ' scale(1.08)') + at(0, -101, act('swap', arrow), ' rotate(7) scale(-1 1)') + at(0, -60, act('creak', arrow), ' rotate(-12)')
     + cut('M-189 1Q-150-8-99 1Q-140 10-189 1', shadow, ' opacity=".6"')
-    + visitor(-152, 0, 2.24) + stroke('M-174-88H-132M-159-63L-141-42-125-58M-145-63L-102-52', ink, 8)
+    + visitor(-152, 0, 2.24) + stroke('M-174-88H-132', ink, 8) + act('chart', stroke('M-159-63L-141-42-125-58M-145-63L-102-52', ink, 8)
     + cut('M-136-68L-117-61-99-73-84-67-97-35-112-40-133-31-146-37Z', '#fff3cf', ` stroke="${ink}" stroke-width="3"`)
-    + stroke('M-117-61L-133-31M-99-73L-112-40', brass, 3)
-    + cut('M-169-70Q-192-62-210-80Q-204-58-191-57L-204-50Q-178-49-148-68Z', '#b74839'));
+    + stroke('M-117-61L-133-31M-99-73L-112-40', brass, 3), { hub: [-152, -62] })
+    + act('scarf', cut('M-169-70Q-192-62-210-80Q-204-58-191-57L-204-50Q-178-49-148-68Z', '#b74839'), { hub: [-160, -69] }));
 }
 
 function mist() {
@@ -576,11 +827,34 @@ function mist() {
     + '<g class="pl-fog">' + cut('M-1060 395Q-513 277 316 394T1178 418Q587 477-1060 412ZM1662 369Q2184 347 2525 324T3420 341Q2872 335 2244 379T1662 369', '#f2ebe1', ' opacity=".28"') + '</g>';
 }
 
+// The clock is hoisted home, kisses the socket and swings away again: the hands
+// scatter, the signs change their mind, and the pen carries on with the roof.
+const SITE = 14;
+const NIB = walk(EAVES, 13);
+const SITE_CUES = move('trolley', SITE, [[[0, .5, 11.4, SITE], [0, 0]], [[3.7, 6.6], [-64, 0]]])
+  + turn('roll', SITE, [[[0, .5, 11.4, SITE], 0], [[3.7, 6.6], -520]])
+  + turn('load', SITE, [[[0, SITE], 0], [1.4, -6], [2.7, -2], [4.2, 9.2], [5.3, -6], [6.4, 4], [8.2, 6.5], [10.2, -1], [11.7, -6], [12.8, 3]])
+  + cue('clink', SITE, [[[0, 4.1, 4.8, SITE], 'opacity:0;transform:scale(.3)'], [4.35, 'opacity:1;transform:scale(1.1) rotate(24deg)']])
+  + turn('flurry', SITE, [[[0, 4.2], 0], [5.6, 520], [6.6, 690], [7.6, 720], [[7.61, SITE], 0]], 'ease-out')
+  + turn('lever', SITE, [[[0, .3, 3.7, 6.4, 11.4, SITE], 0], [[.7, 3], -12], [[7, 10.8], 11]])
+  + turn('beckon', SITE, [[[0, .4, 3.8, 9.4, SITE], 0], [[.9, 1.9, 2.9], -34], [[1.4, 2.4, 3.4], 14], [4.4, -52], [6, -52], [[10, 10.8, 11.6], -30], [[10.3, 11.1, 11.9], 24]])
+  + cue('trace', SITE, [[[0, 5.4], 'stroke-dashoffset:1'], [[9, SITE], 'stroke-dashoffset:0']], 'linear')
+  + show('ink', SITE, [[[0, 5.3, 13, SITE], 0], [[5.4, 11.4], 1]])
+  + cue('nib', SITE, [[[0, 4.9], `opacity:0;transform:translate(${NIB[0][0] - 40}px,60px)`], ...NIB.map(([x, y], i) => [5.4 + .3 * i, `opacity:1;transform:${place([x, y, i % 2 ? 5 : -5, 1.35])}`]), [[9.7, SITE], `opacity:0;transform:translate(${NIB[0][0] - 40}px,60px)`]], 'linear')
+  + cue('swap', SITE, [[[0, 5, 12.4, SITE], 'transform:scaleX(1)'], [5.35, 'transform:rotate(38deg) scaleX(-1.06)'], [5.7, 'transform:rotate(24deg) scaleX(-.96)'], [[6, 12], 'transform:rotate(30deg) scaleX(-1)']])
+  + turn('creak', SITE, [[[0, 5.2, 8, SITE], 0], [5.6, 13], [6.1, -9], [6.6, 6], [7.2, -3], [12.6, 5]])
+  + turn('chart', SITE, [[[0, 5.8, 9.2, SITE], 0], [6.3, -17], [7.3, -13], [8.3, -17]])
+  + cue('scarf', 1.1, [[[0, 1.1], 'transform:skewY(-9deg) scaleX(.94)'], [.55, 'transform:skewY(10deg) scaleX(1.1)']])
+  + cue('cloth', 2.6, [[[0, 2.6], 'transform:skewY(-2deg)'], [1.3, 'transform:skewY(3deg) scaleY(1.07)']])
+  + cue('flag', 1.2, [[[0, 1.2], 'transform:skewY(-6deg) scaleX(.94)'], [.6, 'transform:skewY(7deg) scaleX(1.05)']])
+  + show('warn', 1.8, [[[0, .7, 1.8], 0], [[.15, .5], 1]])
+  + '.pl-fog{animation-duration:17s}';
+
 function worksite() {
   const timber = cut('M0 0V-45H139V0Z', shadow) + stroke('M0-45H139M-9-30H129M4-15H143M21-47V0M103-47V0', brass, 4);
   const barricade = stroke('M-90 0L-80-80M90 0L80-80', ink, 10) + cut('M-109-67H109V-25H-109Z', ink)
     + at(-103, -30, cut(row(5, 38, 'l19-32h19l-19 32z'), brass)) + stroke('M-109-67H109', gilt, 3)
-    + ring(-80, -85, 10, ink, 4, '#ff9a4e') + ring(80, -85, 10, ink, 4, '#ff9a4e');
+    + repeat(2, i => ring(160 * i - 80, -85, 10, ink, 4, '#ff9a4e') + at(160 * i - 80, -85, act('warn', flare(40) + circle(0, 0, 7, ' fill="#fff8e6"'), { delay: .9 * i - 1.8, hidden: true })));
   return cut('M-960 465H3360V600H-960Z', '#a3828c')
     + cut('M-960 487H972L905 522H588L450 545H-960ZM1585 488H3360V556H1905L1946 530H1485Z', '#937482')
     + cut('M1034 466C1031 517 853 549 740 600H1170C1070 540 1130 517 1105 466Z', '#f6d6a6')
@@ -598,7 +872,7 @@ function unwritten() {
     ridge(r, { x0: -bleed, x1: W + bleed, base: 479, top: 333, rough: 43, step: 40, color: '#e8bb9a' }),
     skyline(r, { x0: -bleed, x1: W + bleed, base: 470, hMin: 43, hMax: 130, wMin: 54, wMax: 94, s: LIGHTS.gold.layers.far, sunX: 730 }),
     elevations(), worksite()];
-  return frame('unw', [[0, '#f6ecd8'], [.55, '#f4dcb2'], [.74, '#f0c48f'], [1, '#e8a57c']], out.join(''), bleed);
+  return frame('unw', [[0, '#f6ecd8'], [.55, '#f4dcb2'], [.74, '#f0c48f'], [1, '#e8a57c']], out.join(''), bleed, SITE_CUES);
 }
 
 function dusk() {

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { heroMarkup } from './hero.mjs';
+import { heroMarkup, HERO_CUES } from './hero.mjs';
 import { PLATES } from './plates.mjs';
 import { nightCss, nightPlate } from './night.mjs';
 
@@ -29,8 +29,10 @@ if (preview > 0) {
   writeFileSync(join(out, 'hero.html'), heroMarkup());
   console.log('preview written');
 } else {
-  console.log(splice('index.html', 'hero', heroMarkup()) ? 'index.html updated' : 'index.html unchanged');
-  splice('portfolio.css', 'night', nightCss());
+  const hero = heroMarkup();
+  console.log(splice('index.html', 'hero', hero) ? 'index.html updated' : 'index.html unchanged');
+  // Only home draws the hero, so the other pages do not carry its timing or night palette.
+  splice('index.html', 'style', `<style>${HERO_CUES}\n${nightCss(hero)}</style>`);
   mkdirSync(join(root, 'world'), { recursive: true });
   for (const [name, draw] of Object.entries(PLATES)) writeFileSync(join(root, 'world', `${name}.svg`), draw());
   for (const name of ['works', 'market', 'library']) writeFileSync(join(root, 'world', `${name}-night.svg`), nightPlate(PLATES[name]()));

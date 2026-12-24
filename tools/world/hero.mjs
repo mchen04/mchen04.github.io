@@ -1,8 +1,9 @@
 import {
   rng, n, poly, rect, circle, fill, line, arc, LIGHTS, building, skyline, ridge,
-  baluster,
+  baluster, gear,
 } from './kit.mjs';
 import { cupola, cut, stroke, row } from './cupola.mjs';
+import { act, cue, show, turn, walk } from './motion.mjs';
 
 export const SCENE = { w: 3200, h: 1000, horizon: 640, shore: 760 };
 export const SUN = { x: 1880, y: 500, r: 150 };
@@ -10,6 +11,8 @@ export const TOWER = { x: 1800, base: 742, color: '#53405b' };
 const LANDMARK = { body: '#614b66', shade: '#523f58', rim: '#ffd9a0', win: '#ffd98a', lit: 0.3 };
 
 const L = LIGHTS.gold;
+const STAR = 'M0-22L3-3 22 0 3 3 0 22-3 3-22 0-3-3Z';
+const GLOW = (r, extra = '') => circle(0, 0, r, ` class="wash${extra && ` ${extra}`}" fill="url(#spark)"`);
 const svg = (cls, viewBox, body, extra = '') =>
   `<svg class="${cls}" viewBox="${viewBox}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"${extra}>${body}</svg>`;
 
@@ -111,7 +114,7 @@ function clockTower(s) {
     + `<path d="M${cx - 21} ${base - 456}V${base - 488}A9 9 0 0 1 ${cx - 3} ${base - 488}V${base - 456}Z"/>`
     + `<path d="M${cx + 3} ${base - 456}V${base - 488}A9 9 0 0 1 ${cx + 21} ${base - 488}V${base - 456}Z"/></g>`);
   const bell = (bx) => `<path d="M${bx - 6} ${base - 462}Q${bx - 5} ${base - 476} ${bx} ${base - 478}Q${bx + 5} ${base - 476} ${bx + 6} ${base - 462}H${bx + 7.5}V${base - 460}H${bx - 7.5}V${base - 462}Z"/>${circle(bx, base - 457.5, 1.8)}`;
-  out.push(`<g fill="${L.gilt}">${bell(cx - 12)}${bell(cx + 12)}${rect(cx - 21, base - 482, 42, 1.6)}</g>`);
+  out.push(`<g fill="${L.gilt}">${act('peal', bell(cx - 12), { hub: [cx - 12, base - 479] })}${act('peal', bell(cx + 12), { hub: [cx + 12, base - 479], delay: .12 })}${rect(cx - 21, base - 482, 42, 1.6)}</g>`);
   out.push(`<path d="M${cx - 10} ${base}V${base - 30}a10 10 0 0 1 20 0V${base}Z" fill="${L.layers.mid.win}"/><path d="M${cx - 10} ${base}V${base - 30}a10 10 0 0 1 20 0V${base}" fill="none" stroke="${L.gilt}" stroke-width="1.4"/>`);
   out.push(`<g fill="${L.layers.mid.win}" opacity=".85">${rect(cx - 36, base - 36, 8, 14)}${rect(cx + 28, base - 36, 8, 14)}</g>`);
   out.push(`<g fill="none" stroke="${L.gilt}" stroke-width="1.2"><path d="M${cx - 24} ${base - 453}V${base - 488}A12 12 0 0 1 ${cx} ${base - 488}A12 12 0 0 1 ${cx + 24} ${base - 488}V${base - 453}"/></g>`);
@@ -154,6 +157,9 @@ function clockTower(s) {
     slits.push(`<path d="M${cx - 4} ${y + h}V${y + 4}A4 4 0 0 1 ${cx + 4} ${y + 4}V${y + h}Z"/>`);
   }
   out.push(`<g fill="${s.win}" opacity=".9">${slits.join('')}</g>`);
+  out.push(`<g transform="translate(${cx} ${base - 119})">`,
+    cut('M-13 47V6Q-10-3 0-7 10-3 13 6V47Z', '#4a3c4f', ` stroke="${L.gilt}" stroke-width="1.6"`), cut('M-9 44V9Q-7 2 0-1 7 2 9 9V44Z', s.win),
+    act('pendulum', stroke('M0-2V31', '#4a3c4f', 1.8) + circle(0, 33, 5.4, ` fill="${L.gilt}" stroke="#4a3c4f" stroke-width="1.6"`)), '</g>', movement(cx, base));
   out.push(`<g fill="none" stroke="${rim}" stroke-width="1.4" opacity=".9">`
     + line(cx - 42, base - 200, cx - 42, base - 52) + line(cx + 42, base - 200, cx + 42, base - 52)
     + line(cx - 37, base - 300, cx - 37, base - 200) + line(cx + 37, base - 300, cx + 37, base - 200)
@@ -162,6 +168,22 @@ function clockTower(s) {
     + line(cx - 30, base - 518, cx, base - 640) + line(cx, base - 640, cx + 30, base - 518)
     + `</g>`);
   return out.join('');
+}
+
+// Blueprint opens the case. Every pair meets at the sum of its radii and turns
+// at a rate set by its teeth, so the escapement really could pace the bells.
+function movement(cx, base) {
+  const wheel = (x, y, r, teeth, way, phase = 0) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(phase)})"><g class="cog${way < 0 ? ' back' : ''}" style="--t:${teeth}s">`
+    + gear(0, 0, r + 2, teeth, fill('none')) + circle(0, 0, r * .62, fill('none')) + circle(0, 0, 3, fill('none')) + line(0, -r * .62, 0, r * .62) + line(-r * .62, 0, r * .62, 0) + '</g></g>';
+  const y = (d) => base - d;
+  return `<g class="movement"><path class="solid" d="M${cx - 31} ${y(374)}h62v74h3v96h-68v-96h3z"/>`
+    + wheel(cx - 7, y(233), 24, 24, 1) + wheel(cx + 13, y(263), 12, 12, -1, 8) + wheel(cx - 7, y(285.4), 18, 18, 1, 4)
+    + wheel(cx + 9, y(313), 14, 14, -1, 9)
+    + `<g transform="translate(${cx + 3} ${y(341)})">${act('pendulum', stroke('M-13 12Q-12-2 0-4 12-2 13 12M0-4V-31', L.gilt))}</g>`
+    + `<g transform="translate(${cx} ${y(462)})">${act('hammer', stroke('M-29 118V22L-21 2M29 96V22L21 2', L.gilt))}</g>`
+    + `<path class="solid" d="M${cx + 40} 287h196v9H${cx + 40}z"/><g transform="translate(${cx + 40} 291.5)"><g class="torque">${stroke(row(16, 12, 'm3-4l7 8'), L.gilt)}</g></g>`
+    + circle(cx + 252, 296, 27, ' class="solid"') + wheel(cx + 252, 296, 23, 22, 1)
+    + stroke(`M${cx + 236} 283v17M${cx + 246} 272V262H${cx + 258}V272`, L.gilt) + '</g>';
 }
 
 function towerReflection() {
@@ -254,11 +276,12 @@ function skyObservatory(r, s) {
   out.push(cut('M2037 399H2109L2103 410H2045Z', ink), stroke('M2037 400H2108M2046 409H2103', rim),
     circle(2067, 325, 11, ` fill="${ink}" stroke="${L.gilt}" stroke-width="2"`),
     stroke('M2067 316V334M2058 325H2076M2047 490H2118M2038 607H2120', rim));
-  out.push(cupola(2044, 216, .88, { wall: body, shadow: ink, rim }),
+  out.push(cupola(2044, 216, .88, { wall: body, shadow: ink, rim, scope: 'pl-scope', glint: 'pl-glint' }),
     `<g transform="translate(1828 272)">`, stroke(row(31, 10, 'v-17') + 'M0-17H300M0-11H300', ink, 2),
     stroke('M0-18H300', L.gilt, 1.6), stroke('M0 1H306', shade, 6), stroke('M0 0H306', rim, 2), '</g>');
-  for (const x of [1862, 1958, 2126]) out.push(`<g transform="translate(${x} 269)">`,
-    cut('M-3 0V-21L-7-32 0-43 7-32 3-21V0Z', ink), cut('M-4-32H4L2-23H-2Z', s.win), '</g>');
+  [1862, 1958, 2126].forEach((x, i) => out.push(`<g transform="translate(${x} 269)">`,
+    cut('M-3 0V-21L-7-32 0-43 7-32 3-21V0Z', ink), cut('M-4-32H4L2-23H-2Z', s.win),
+    `<g transform="translate(0 -28)">${act('beacon', GLOW(44) + cut(STAR, '#fff8e6', ` stroke="${L.gilt}" stroke-width="1.4"`), { delay: 3.2 + .45 * i, hidden: true })}</g></g>`));
   return out.join('');
 }
 
@@ -301,6 +324,8 @@ function mid(r) {
     <text class="code-note foundry-label wide" x="1638" y="514">foundry(r, s)</text>
     <text class="code-note wide" x="1220" y="797">skyline(r, { x0: 880, x1: 1540 })</text>
     <text class="code-note" x="1934" y="542">SUN.r = 150</text>
+    <text class="code-note" x="1934" y="478">gearTrain()</text>
+    <g class="code-note dim"><path d="M1838 473H1862M1838 469v8"/></g>
     <g class="code-note dim wide"><path d="M1730 52V742M1724 52h12M1724 742h12"/>
     <text class="code-note" x="1722" y="400" transform="rotate(-90 1722 400)">h = 690</text></g>
   </g>`);
@@ -350,9 +375,21 @@ function wake() {
       const off = r.range(-.48, .48) * breadth;
       waves.push(`M${n(x + off - w)} ${n(y)}l${n(w)} -2 ${n(w)} 2 -${n(w * .8)} 1z`);
     }
-    out.push(cut(waves.join(''), c, ' opacity=".48"'));
+    out.push(act('ebb', cut(waves.join(''), c, ' opacity=".48"'), { delay: -out.length * 1.3 }));
   }
   return `<g class="wash">${out.join('')}</g>`;
+}
+
+function lookout(s) {
+  const lantern = act('level', GLOW(58, 'pl-flare') + stroke('M0 0V5', L.gilt, 2) + cut('M-5 5H5L7 19H-7Z', '#ffe2a6', ` stroke="${s.body}" stroke-width="2"`));
+  return '<g transform="translate(1646 872)">' + act('raise', stroke('M5-35L20-30', s.body, 4) + `<g transform="translate(20 -30)">${lantern}</g>`, { hub: [5, -35] })
+    + stroke('M-5 0V-15M5 0V-15', s.body, 5) + cut('M-9-12L-6-38H7L10-12Z', s.body) + circle(0, -45, 6.5, fill(s.body))
+    + cut('M-9-49H9L6-55H-5Z', s.body) + stroke('M-6-36L-12-24-4-19', s.body, 4) + act('flag', cut('M-7-40H7L5-35-5-34Q-18-28-30-35L-22-37-29-42Q-16-38-7-40Z', '#a8574a'), { hub: [-5, -37] }) + '</g>';
+}
+
+function angler(s) {
+  return '<g transform="translate(2070 872)">' + stroke('M-2-3H-16L-19 14M2-4H-10L-12 13', s.body, 4.5) + cut('M-6 0L-5-25H7L9 0Z', s.body) + circle(0, -31, 6, fill(s.body)) + cut('M-12-34H12L6-37V-42H-6V-37Z', s.body)
+    + stroke('M2-22L-14-15', s.body, 4) + act('bite', stroke('M-8-13L-60-52', s.rim, 1.8) + stroke('M-60-52V2', s.rim, .9) + cut('M-63-1Q-60-6-57-1L-60 5Z', '#a8574a'), { hub: [-10, -14] }) + '</g>';
 }
 
 function near(r) {
@@ -365,8 +402,9 @@ function near(r) {
   out.push(wake());
   for (const x of [1538, 2040]) out.push(`<g transform="translate(${x} 872)">`,
     cut('M0 0H133V9H0Z' + row(5, 30, 'v-11h6v57h-6Z'), s.body), stroke('M0 0H133', s.rim, 2), '</g>');
-  out.push(`<g class="bob">${boat(1740, 858, s, 0.83)}</g>`);
-  out.push(`<g class="bob b2">${boat(1950, 839, s, 0.57)}</g>`);
+  out.push(`<g class="pl-swell">${boat(1740, 858, s, 0.83)}</g>`);
+  out.push(`<g class="pl-swell" style="animation-delay:.5s">${boat(1950, 839, s, 0.57)}</g>`);
+  out.push(lookout(s), angler(s));
   out.push(skyline(r, { x0: 2120, x1: 3220, base: 1000, hMin: 110, hMax: 200, wMin: 60, wMax: 120, s, sunX: SUN.x, detail: 6, dark: true, roofs: ['gable', 'gable', 'mansard', 'flat', 'gable', 'spire'], gap: [-8, 0], cap: (mx) => (mx < 2330 ? 70 : 200) }));
   out.push(cut('M1313 924V870L1388 813H1478L1530 868V924ZM2156 941V872L2230 818H2290V941Z', s.shade),
     stroke('M1309 870L1388 813H1478L1532 869M2151 872L2230 818H2290M1388 814L1430 868H1530', s.rim),
@@ -434,25 +472,25 @@ function orrery() {
   out.push(`<path d="M${cx - 52} 280H${cx + 52}L${cx + 36} 266H${cx - 36}Z" fill="${b.base}"/>`);
   out.push(rect(cx - 5, 186, 10, 82, fill(b.base)));
   out.push(rect(cx - 2, 186, 2, 82, fill(b.light)));
-  out.push(`<g fill="none" stroke="${b.base}" stroke-width="3">${circle(cx, cy, 112)}</g>`);
-  out.push(`<g fill="none" stroke="${b.light}" stroke-width="1" opacity=".8">${circle(cx, cy, 108)}</g>`);
+  const ring = `<g fill="none" stroke="${b.base}" stroke-width="3">${circle(cx, cy, 112)}</g><g fill="none" stroke="${b.light}" stroke-width="1" opacity=".8">${circle(cx, cy, 108)}</g>`;
   const ticks = [];
   for (let i = 0; i < 48; i += 1) {
     const a = (i / 48) * Math.PI * 2;
     const r0 = i % 4 ? 112 : 118;
     ticks.push(line(cx + r0 * Math.cos(a), cy + r0 * Math.sin(a), cx + 124 * Math.cos(a), cy + 124 * Math.sin(a)));
   }
-  out.push(`<g stroke="${b.base}" stroke-width="1.4">${ticks.join('')}</g>`);
+  out.push(act('index', `${ring}<g stroke="${b.base}" stroke-width="1.4">${ticks.join('')}</g>`, { hub: [cx, cy] }));
   out.push(`<g fill="none" stroke="${b.base}" stroke-width="2"><ellipse cx="${cx}" cy="${cy}" rx="112" ry="30" transform="rotate(-16 ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="78" ry="20" transform="rotate(-16 ${cx} ${cy})" stroke-dasharray="3 4"/><ellipse cx="${cx}" cy="${cy}" rx="46" ry="12" transform="rotate(-16 ${cx} ${cy})"/></g>`);
   out.push(cut('M81 299L93 286H207L219 299ZM109 279L132 265H168L191 279Z', s.body),
     stroke('M85 292H215M101 280H199M135 266H165M140 257H160', b.light, 3),
     stroke('M38 158A112 112 0 0 0 262 158', b.dark, 9),
     stroke('M38 158A112 112 0 0 0 262 158', b.light, 2),
     stroke('M150 46V30M38 158H24M262 158H276M36 158Q35 239 112 273M264 158Q265 239 188 273', b.base, 4),
-    `<ellipse cx="150" cy="158" rx="49" ry="113" transform="rotate(27 150 158)" fill="none" stroke="${b.dark}" stroke-width="4"/>`,
+    act('meridian', `<ellipse cx="150" cy="158" rx="49" ry="113" transform="rotate(27 150 158)" fill="none" stroke="${b.dark}" stroke-width="4"/>`, { hub: [cx, cy] }),
     stroke('M150 35L146 43H154Z', b.light, 3));
   out.push(circle(cx, cy, 24, ' fill="url(#orb)"'));
   out.push(circle(cx, cy, 34, ` fill="none" stroke="${b.glow}" stroke-width="2" opacity=".5"`));
+  out.push(`<g transform="translate(${cx} ${cy})">${act('orb', GLOW(92) + circle(0, 0, 24, ' fill="none" stroke="#fff8e6" stroke-width="3"'), { hidden: true })}</g>`);
   const orbit = (rx, ry) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0`;
   out.push(`<g transform="rotate(-16 ${cx} ${cy})">`
     + `<circle class="planet p1" r="6" fill="${b.light}" style="offset-path:path('${orbit(46, 12)}')"/>`
@@ -463,8 +501,8 @@ function orrery() {
   return `<svg class="orrery" viewBox="0 0 300 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">${out.join('')}</svg>`;
 }
 
-function actor(cls, x, y, w, h, body, viewBox = `0 0 ${w} ${h}`) {
-  return `<div class="actor ${cls}" style="--x:${n(x)};--y:${n(y)};--w:${n(w)};--h:${n(h)}"><svg viewBox="${viewBox}" aria-hidden="true" focusable="false">${body}</svg></div>`;
+function actor(cls, x, y, w, h, body, viewBox = `0 0 ${w} ${h}`, delay = 0) {
+  return `<div class="actor ${cls}" style="--x:${n(x)};--y:${n(y)};--w:${n(w)};--h:${n(h)}${delay ? `;animation-delay:${n(delay)}s` : ''}"><svg viewBox="${viewBox}" aria-hidden="true" focusable="false">${body}</svg></div>`;
 }
 
 function clouds() {
@@ -483,7 +521,7 @@ function clouds() {
 function birds() {
   const one = (x, y, k) => `<g class="bird" style="transform-origin:${x}px ${y}px"><path d="M${x - 9 * k} ${y - 3 * k}Q${x - 4 * k} ${y - 5 * k} ${x} ${y}Q${x + 4 * k} ${y - 5 * k} ${x + 9 * k} ${y - 3 * k}Q${x + 4 * k} ${y - 2 * k} ${x} ${y + 1.6 * k}Q${x - 4 * k} ${y - 2 * k} ${x - 9 * k} ${y - 3 * k}Z"/></g>`;
   const body = [one(20, 30, 1.3), one(48, 18, 1.1), one(66, 40, 1), one(92, 24, 0.9), one(110, 46, 0.8), one(134, 34, 0.75)].join('');
-  return actor('birds', 1180, 380, 150, 60, `<g fill="#4a3c4f">${body}</g>`);
+  return actor('birds', 1180, 380, 150, 60, act('startle', `<g fill="#4a3c4f">${body}</g>`));
 }
 
 function airship() {
@@ -491,7 +529,7 @@ function airship() {
   const body = `<ellipse cx="60" cy="20" rx="52" ry="17" fill="${s.body}"/><path d="M10 20Q60 6 110 20" fill="none" stroke="${s.rim}" stroke-width="1.4"/>`
     + `<path d="M104 14l14-10v32l-14-10z" fill="${s.shade}"/>${rect(44, 38, 30, 9, fill(s.shade, ' rx="2"'))}`
     + `<path d="M50 36l-4 3M70 36l4 3" stroke="${s.body}" stroke-width="1.4"/>${rect(48, 40, 4, 4, fill(s.win))}${rect(58, 40, 4, 4, fill(s.win))}${rect(68, 40, 4, 4, fill(s.win))}`;
-  return actor('airship', 2500, 300, 120, 50, body
+  return actor('airship', 2500, 402, 120, 50, body
     + stroke('M10 20Q54 44 108 21M18 11Q37 20 48 38M98 12Q87 21 72 38', s.rim));
 }
 
@@ -527,6 +565,67 @@ function ferry() {
     + `<path d="M4 33h52" stroke="${L.glint}" stroke-width="1.2" opacity=".7"/></g>`);
 }
 
+// One beat runs through the whole view. The bells strike, their rings cross the
+// water and rock the boats, the terrace lamps carry the call to the observatory,
+// the telescope sends a light skipping to the lookout, and the lantern lines
+// hand it on to the orrery.
+const BEAT = 16;
+const LENS = [2165, 108];
+const FLIGHT = [
+  [5.5, 6.9, [LENS, [2080, -50], [1950, 280], [1930, 800]], 12],
+  [6.9, 7.4, [[1930, 800], [1893, 735], [1853, 735], [1812, 818]], 5],
+  [7.4, 7.9, [[1812, 818], [1775, 765], [1725, 770], [1666, 852]], 5],
+  [8.5, 9.1, [[1666, 834], [1590, 730], [1465, 745], [1380, 838]], 6],
+  [9.1, 9.7, [[1380, 838], [1285, 880], [1190, 838]], 5],
+  [9.7, 10.2, [[1190, 838], [1115, 872], [1040, 838]], 5],
+  [10.2, 10.6, [[1040, 838], [1000, 790], [965, 775]], 4],
+];
+
+const fade = (name, opacity, from, to, end) => cue(name, BEAT, [[0, `opacity:${opacity};transform:scale(${from})`], [[end, BEAT], `opacity:0;transform:scale(${to})`]], 'cubic-bezier(.2,.6,.5,1)');
+const steps = (at, deg, count) => Array.from({ length: count }, (_, i) => [[at + .6 * i, at + .6 * i + .4].map((t, j) => t - (j ? 0 : .18)), deg * i]);
+
+export const HERO_CUES = turn('peal', BEAT, [[[0, 1.6], 0], [1.85, 32], [2.35, -30], [2.85, 27], [3.35, -24], [3.85, 18], [4.35, -12], [4.85, 6], [[5.4, BEAT], 0]])
+  + fade('toll', .9, .1, 1, 4.4) + fade('echo', .95, .12, 1, 4.6) + fade('splash', .9, .15, 1, 1.5)
+  + cue('swell', BEAT, [[[0, BEAT], 'transform:rotate(-1.4deg)'], [1.6, 'transform:rotate(1deg) translateY(1px)'], [3, 'transform:rotate(-5deg) translateY(2px)'], [3.9, 'transform:rotate(5.4deg) translateY(-2px)'], [4.9, 'transform:rotate(-4.2deg) translateY(2px)'], [6, 'transform:rotate(3deg)'], [7.6, 'transform:rotate(-2deg) translateY(1px)'], [10, 'transform:rotate(1.6deg)'], [13, 'transform:rotate(-1.2deg) translateY(1px)'], [14.6, 'transform:rotate(1deg)']])
+  + '.pl-swell{transform-box:fill-box;transform-origin:50% 100%}'
+  + cue('ebb', 5.6, [[[0, 5.6], 'transform:translateX(-7px)'], [2.8, 'transform:translateX(8px)']])
+  + cue('startle', BEAT, [[[0, 1.9, BEAT], 'transform:none'], [3.4, 'transform:translate(16px,-46px) scale(.94)'], [6, 'transform:translate(34px,-12px)'], [9, 'transform:translate(12px,8px)']])
+  + cue('beacon', BEAT, [[[0, 1.9, BEAT], 'opacity:0;transform:scale(.3)'], [.3, 'opacity:1;transform:scale(1.1)'], [.9, 'opacity:.9;transform:scale(.9) rotate(20deg)']])
+  + turn('scope', BEAT, [[[0, 3.9, 12.6, BEAT], 0], [4.8, 13], [[5.3, 8.6], 9], [10.4, -7]])
+  + cue('glint', BEAT, [[[0, 5, 6.3, BEAT], 'opacity:0;transform:scale(.2)'], [5.45, 'opacity:1;transform:scale(1.7) rotate(40deg)']])
+  + cue('spark', BEAT, [[[0, 5.4], 'opacity:0;transform:none'], ...FLIGHT.flatMap(([a, b, curve, count]) => walk([curve], count).map(([x, y], i) => [a + ((b - a - .01) * i) / (count - 1), `opacity:1;transform:translate(${n(x - LENS[0])}%,${n(y - LENS[1])}%)`])), [[10.8, BEAT], `opacity:0;transform:translate(${965 - LENS[0]}%,${775 - LENS[1]}%)`]], 'linear')
+  + turn('raise', BEAT, [[[0, 6.8, 11, BEAT], 0], [7.7, -84], [8.3, -66], [8.9, -84], [9.6, -70]])
+  + turn('level', BEAT, [[[0, 6.8, 11, BEAT], 0], [7.7, 84], [8.3, 66], [8.9, 84], [9.6, 70]])
+  + show('flare', BEAT, [[[0, 7.7, 11, BEAT], .22], [[8, 8.5], .75], [9.4, .4]])
+  + turn('bite', BEAT, [[[0, 3.1, 5.6, 7.2, 8.7, BEAT], 0], [3.5, -9], [4, 5], [4.6, -5], [7.5, -14], [8, 4]])
+  + turn('index', BEAT, [[0, 0], ...steps(10.8, 7.5, 4), [[12.8, BEAT], 30]])
+  + cue('orb', BEAT, [[[0, 10.5, 13.6, BEAT], 'opacity:0;transform:scale(.6)'], [10.9, 'opacity:.95;transform:scale(1.1)'], [12, 'opacity:.5;transform:scale(1)']])
+  + cue('meridian', 14, [[[0, 14], 'transform:none'], [7, 'transform:rotate(27deg) scaleX(-1) rotate(-27deg)']])
+  + turn('pendulum', 2, [[[0, 2], 15], [1, -15]])
+  + cue('hammer', BEAT, [[[0, 1.6, 2.1, 2.6, 3.1, 3.6, 4.4, BEAT], 'transform:none'], [[1.85, 2.35, 2.85, 3.35, 3.85], 'transform:translateY(-6px)']])
+  + cue('flag', 1.2, [[[0, 1.2], 'transform:skewY(-7deg) scaleX(.92)'], [.6, 'transform:skewY(9deg) scaleX(1.06)']]);
+
+function tolls() {
+  const ring = circle(0, 0, 245, ` fill="none" stroke="${L.gilt}" stroke-width="3"`) + circle(0, 0, 230, ' fill="none" stroke="#fff8e6" stroke-width="4" stroke-dasharray="3 13"');
+  return [0, 1, 2].map((i) => actor('pl-toll', TOWER.x - 250, 272 - 250, 500, 500, ring, '-250 -250 500 500', 1.8 + i)).join('');
+}
+
+// Only the near half shows; the far half would cut across the tower's islet.
+function echoes() {
+  const ripple = stroke('M-330 0A330 58 0 0 0 330 0', '#fff8e4', 4) + stroke('M-306 0A306 52 0 0 0 306 0', LANDMARK.body, 3);
+  return [0, 1, 2].map((i) => actor('pl-echo', TOWER.x - 335, 776 - 60, 670, 120, ripple, '-335 -60 670 120', 2.3 + i)).join('');
+}
+
+function signal() {
+  const spark = '<defs><radialGradient id="spark"><stop stop-color="#fff8e6"/><stop offset=".3" stop-color="#ffe2a6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient></defs>'
+    + GLOW(46) + cut(STAR, '#fff8e6', ` stroke="${L.gilt}" stroke-width="1.4"`);
+  const ember = circle(0, 0, 7, ` fill="#ffe2a6" stroke="${L.gilt}" stroke-width="1.5"`);
+  const splash = '<g fill="none" stroke="#fff8e6" stroke-width="3"><ellipse rx="60" ry="11"/><ellipse rx="36" ry="6"/></g>';
+  return FLIGHT.slice(0, 2).map(([, land, curve]) => actor('pl-splash', curve.at(-1)[0] - 64, curve.at(-1)[1] - 14, 128, 28, splash, '-64 -14 128 28', land)).join('')
+    + [.17, .11, .055].map((lag, i) => actor('pl-spark', LENS[0] - 50, LENS[1] - 50, 100, 100, `<g transform="scale(${.4 + .25 * i})">${ember}</g>`, '-50 -50 100 100', lag)).join('')
+    + actor('pl-spark', LENS[0] - 50, LENS[1] - 50, 100, 100, spark, '-50 -50 100 100');
+}
+
 export function heroMarkup(seed = 7) {
   const r = rng(seed);
   const farSvg = far(r);
@@ -537,8 +636,8 @@ export function heroMarkup(seed = 7) {
     `<div class="world" aria-hidden="true">`,
     `<div class="layer sky" data-depth="1"><div class="rays"></div><div class="glow"></div></div>`,
     `<div class="layer far" data-depth=".8">${farSvg}${cloudSet}${glints()}</div>`,
-    `<div class="layer mid" data-depth=".55"><div class="bloom"></div><div class="flight">${airship()}${birds()}</div>${midSvg}${smoke()}${walkers()}${ferry()}</div>`,
-    `<div class="layer near" data-depth=".3">${nearSvg}</div>`,
+    `<div class="layer mid" data-depth=".55"><div class="bloom"></div><div class="flight">${tolls()}${airship()}${birds()}</div>${midSvg}${echoes()}${smoke()}${walkers()}${ferry()}</div>`,
+    `<div class="layer near" data-depth=".3">${nearSvg}${signal()}</div>`,
     `<div class="layer front" data-depth="0">${rail()}${pillar()}${orrery()}</div>`,
     `<div class="grain"></div>`,
     `</div>`,

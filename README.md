@@ -60,11 +60,27 @@ changing it; output is seeded, so a rebuild is byte-identical.
 - `kit.mjs`: palettes and building blocks (buildings, skylines, clouds, the clock tower, ornaments).
 - `hero.mjs`: the home scene, written into the `<!-- world:hero -->` block of `index.html`.
 - `plates.mjs`: one animated banner per section, written to [world/](world/).
-- `night.mjs`: the night palette. The build writes night banners and the hero's night colours (`/* world:night */` in `portfolio.css`).
+- `cupola.mjs`, `observatory.mjs`: the hilltop observatory and its night, drawn apart because both are intricate.
+- `motion.mjs`: how things move. `turn`, `show` and `move` take a list of `[second, pose]` on one clock.
+- `night.mjs`: the night palette. The build writes night banners and the hero's night colours.
 
 The build also writes a `-still.svg` copy of every banner and swaps them in under reduced motion
 (`/* world:still */`), because browsers do not pass that setting into background images. Motion follows
 one wind (left to right) and one light source per scene. Hero animations pause off screen.
+
+Motion tells a short story, a different one in each place:
+
+- One clock per place. Every gesture in a chain is timed on it, so a cause always comes just before its answer.
+- Home: the bells strike, rings cross the water, boats rock and birds lift, a lamp flashes back, the
+  telescope catches it and passes a spark along. In Blueprint a drafting line sweeps once and the gear train shows.
+- Works: the passing train drives the signal and the smithy. Observatory: the telescope follows a comet.
+  Market: one gust crosses the stalls in order. Library: a page drifts from the shelf down to a boat.
+  About and Resume: bells, water rings and a lamp answered from a boat. 404: a crane tries the clock in its socket.
+- Put the main gesture where a 390px screen looks, not at the far edges, and keep headings and text still.
+- The undrawn state is the picture: a part that exists only while moving starts at `opacity="0"`, and
+  everything else rests in a pose that looks finished, since the still copy drops the timing.
+- Hero timing and night colours are written to the `<!-- world:style -->` block of `index.html`, since only home
+  draws them. Its keyframe names must not repeat any in `portfolio.css`. Banner names stay inside their own file.
 
 ## Helpers
 
