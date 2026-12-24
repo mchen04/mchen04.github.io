@@ -25,6 +25,7 @@ const chrome = findChrome();
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+let finishStream = () => {};
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://x');
   let file = join(root, decodeURIComponent(url.pathname));
@@ -37,7 +38,8 @@ const server = createServer((request, response) => {
       const text = data.toString();
       const cut = text.indexOf('<main');
       response.write(text.slice(0, cut));
-      setTimeout(() => response.end(text.slice(cut)), 5000);
+      // The checker ends the page once it has read it: a timer can run out before a busy machine paints.
+      finishStream = () => response.end(text.slice(cut));
     } else response.end(data);
   } catch {
     response.writeHead(404);
@@ -106,12 +108,16 @@ const check = (name, ok, facts) => {
 
 const profile = mkdtempSync(join(tmpdir(), 'theme-check-'));
 let browser;
+let browserClosed;
 let cdp;
 try {
   if (!chrome) throw new Error('Chrome for Testing not found; set CHROME');
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  browser = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-background-networking', 'about:blank'], { stdio: 'ignore' });
+  browser = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-background-networking', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  browser.stderr.resume();
+  // Chrome's helpers go on writing to the profile after it exits. They share its stderr, so 'close' waits for them; 'exit' does not.
+  browserClosed = new Promise((resolve) => browser.once('close', resolve));
   const portFile = join(profile, 'DevToolsActivePort');
   let port;
   for (let attempt = 0; attempt < 100 && !port; attempt += 1) {
@@ -178,11 +184,13 @@ try {
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
 
     await navigate(`${origin}/`);
-    const streamLoaded = cdp.once('Page.loadEventFired', 15000).catch(() => {});
     navigate(`${origin}/?time=night&stream=${width}`, false);
-    const streamReady = await waitFor("document.readyState === 'loading' && document.documentElement.classList.contains('js') && getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() !== '' && performance.getEntriesByType('paint').length > 0", 4500);
+    // A page that has only just replaced the last one has no documentElement yet.
+    const streamReady = await waitFor("document.readyState === 'loading' && document.documentElement?.classList.contains('js') && getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() !== '' && performance.getEntriesByType('paint').length > 0", 30000);
     const stream = await facts();
     check(`stream-first-paint-meta-${width}`, streamReady && stream.state === 'loading' && stream.paints > 0 && stream.night && stream.meta === stream.paper, { ...stream, streamReady });
+    const streamLoaded = cdp.once('Page.loadEventFired');
+    finishStream();
     await streamLoaded;
 
     for (const [query, night] of [['day', false], ['night', true]]) {
@@ -273,10 +281,9 @@ try {
   if (cdp) cdp.socket.close();
   if (browser) {
     browser.kill();
-    await new Promise((resolve) => {
-      browser.once('exit', resolve);
-      setTimeout(resolve, 3000);
-    });
+    const stuck = setTimeout(() => browser.kill('SIGKILL'), 15000);
+    await browserClosed;
+    clearTimeout(stuck);
   }
   server.close();
   rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
