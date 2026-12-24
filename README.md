@@ -52,7 +52,7 @@ one wind (left to right) and one light source per scene. Hero animations pause o
 
 The checks need two installs, neither with administrator rights:
 
-- [agent-browser](https://github.com/vercel-labs/agent-browser) on `PATH`, with its Chrome: `npm install -g agent-browser`, then `agent-browser install`.
+- [agent-browser](https://github.com/vercel-labs/agent-browser) on `PATH`, with its Chrome: `npm install -g agent-browser`, then `agent-browser install`. `theme.mjs` does not find that Chrome by itself: set `CHROME` to the browser binary under `~/.agent-browser/browsers/`.
 - Pillow for `python3`: `python3 -m pip install --user Pillow`. `pages.mjs` needs it because it runs `new_case.py --check`.
 
 Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROWSER_SESSION=portfolio-verify` before the first check so this run has its own browser session; the scripts inherit it. Close only that session with `agent-browser close`, never `agent-browser close --all`. Then:
