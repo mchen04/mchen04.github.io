@@ -5,7 +5,7 @@ Every page is plain HTML that works without JavaScript and shares one stylesheet
 
 ## Pages
 
-- [index.html](index.html): home. An illustrated city at golden hour, selected work, the site's sections, experience and awards (`#about`), recent writing and contact (`#contact`).
+- [index.html](index.html): home. An illustrated city at golden hour, a short introduction, four routes into the rest of the site (work, ML, projects, about), recent writing and contact (`#contact`).
 - [work/](work/index.html), [ml/](ml/index.html), [projects/](projects/index.html), [writing/](writing/index.html), [about/](about/index.html), [resume/](resume/index.html): the sections. Each project has its own page under `projects/`; Kestrel and PHiLIP sit under ML & Research by breadcrumb.
 - [404.html](404.html): served for missing addresses.
 

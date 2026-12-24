@@ -97,7 +97,7 @@ Email michaelluochen1@gmail.com, or find him on GitHub at https://github.com/mch
 
 ## Pages
 
-- [Home](https://michaelluochen.com/): Overview, highlights, recent writing, and contact
+- [Home](https://michaelluochen.com/): Introduction, routes into the work, recent writing, and contact
 - [Work](https://michaelluochen.com/work/): Engineering work at Zerg AI, MOBIVOLT, and AI at UCR
 - [ML & Research](https://michaelluochen.com/ml/): Twelve Apple Silicon MLX models, benchmarks, and research prototypes
 - [Projects & Fun](https://michaelluochen.com/projects/): Full catalog of 30 apps, tools, and games
