@@ -25,6 +25,7 @@ const chrome = findChrome();
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+let finishStream = () => {};
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://x');
   let file = join(root, decodeURIComponent(url.pathname));
@@ -37,7 +38,8 @@ const server = createServer((request, response) => {
       const text = data.toString();
       const cut = text.indexOf('<main');
       response.write(text.slice(0, cut));
-      setTimeout(() => response.end(text.slice(cut)), 5000);
+      // The checker ends the page once it has read it: a timer can run out before a busy machine paints.
+      finishStream = () => response.end(text.slice(cut));
     } else response.end(data);
   } catch {
     response.writeHead(404);
@@ -178,11 +180,13 @@ try {
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
 
     await navigate(`${origin}/`);
-    const streamLoaded = cdp.once('Page.loadEventFired', 15000).catch(() => {});
     navigate(`${origin}/?time=night&stream=${width}`, false);
-    const streamReady = await waitFor("document.readyState === 'loading' && document.documentElement.classList.contains('js') && getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() !== '' && performance.getEntriesByType('paint').length > 0", 4500);
+    // A page that has only just replaced the last one has no documentElement yet.
+    const streamReady = await waitFor("document.readyState === 'loading' && document.documentElement?.classList.contains('js') && getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() !== '' && performance.getEntriesByType('paint').length > 0", 30000);
     const stream = await facts();
     check(`stream-first-paint-meta-${width}`, streamReady && stream.state === 'loading' && stream.paints > 0 && stream.night && stream.meta === stream.paper, { ...stream, streamReady });
+    const streamLoaded = cdp.once('Page.loadEventFired');
+    finishStream();
     await streamLoaded;
 
     for (const [query, night] of [['day', false], ['night', true]]) {
