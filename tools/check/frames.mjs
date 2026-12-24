@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { waitReady } from './ready.mjs';
 
 const opts = { base: 'http://127.0.0.1:4173', theme: 'day', motion: 'on', width: 0, paths: null };
@@ -20,7 +21,7 @@ if (!out) throw new Error('usage: node tools/check/frames.mjs <out-dir> [base] [
 if (base) opts.base = base;
 if (!['day', 'night'].includes(opts.theme)) throw new Error('--theme must be day or night');
 mkdirSync(out, { recursive: true });
-const root = new URL('../..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../..', import.meta.url));
 const reduced = opts.motion === 'reduce';
 const suffix = `${opts.theme === 'night' ? '-night' : ''}${reduced ? '-reduced' : ''}`;
 const late = [];

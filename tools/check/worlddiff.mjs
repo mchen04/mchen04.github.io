@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const argv = process.argv.slice(2);
 const extra = [];
@@ -9,7 +10,7 @@ for (let i = 0; i < argv.length; i += 1) {
   if (argv[i] === '--allow') extra.push(new RegExp(argv[++i]));
   else rev = argv[i];
 }
-const root = new URL('../..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../..', import.meta.url));
 const ALLOW = [
   /stroke="#(?:8a6a5a|8d7a9c)" stroke-width="1.4"/,
   /q 12 -6 24 0 v 16 q -12 -6 -24 0 z/,
