@@ -4,7 +4,11 @@ import json
 import re
 import subprocess
 
+# Projects taken off the site; their names must not come back through the table.
+REMOVED = {'creator-harness', 'my-public-ai-skills'}
+
 events = json.loads(subprocess.check_output(['gh', 'api', 'users/mchen04/events/public?per_page=100']))
+events = [e for e in events if e['repo']['name'].split('/')[-1] not in REMOVED]
 hours = collections.defaultdict(collections.Counter)
 for event in events:
     stamp = datetime.datetime.fromisoformat(event['created_at'].replace('Z', '+00:00'))
