@@ -1,10 +1,37 @@
 import { rng, n, rect, circle, fill, skyline, LIGHTS } from './kit.mjs';
 import { cupola, stroke, cut, row } from './cupola.mjs';
+import { act, cue, move, show, turn, walk } from './motion.mjs';
 
 const W = 2400;
 const H = 600;
 const MOON = { x: 1660, y: 132, r: 44 };
 const PEAK = { x: 1200, y: 318 };
+const EYE = { x: 1211, y: 204, rest: 40 };
+const WATCH = 20;
+
+// A comet crosses in one watch. The telescope waits high, holds the comet for
+// as long as the open slit allows, and the find is drawn among the stars.
+const COMET = [[.4, 690, 150], [2.6, 960, 84], [4.4, 1180, 46], [5.6, 1318, 32], [6.4, 1370, 27], [7.2, 1416, 27], [8, 1464, 32], [8.8, 1512, 40], [10.4, 1660, 74], [13, 1960, 170]];
+const aim = ([, x, y]) => EYE.rest - (Math.atan2(EYE.y - y, x - EYE.x) * 180) / Math.PI;
+const held = COMET.filter(([, x]) => x > 1330 && x < 1520);
+const ROAD = walk([[[933, 608], [1002, 571], [1330, 545], [1240, 506]], [[1240, 506], [1150, 467], [1020, 461], [1180, 426]], [[1180, 426], [1340, 391], [1280, 386], [1200, 340]]], 22);
+const lampAt = ([x, y]) => ROAD.reduce((best, p, i) => (Math.hypot(p[0] - x, p[1] - y) < Math.hypot(ROAD[best][0] - x, ROAD[best][1] - y) ? i : best), 0) / (ROAD.length - 1);
+
+export const OBSERVATORY_CUES = turn('scope', WATCH, [[[0, WATCH], 0], [2.4, 0], [4.6, aim(held[0]) - 4], ...held.map((spot) => [spot[0], aim(spot)]), [9.8, aim(held.at(-1)) + 2], [12.6, aim(held.at(-1)) + 1], [17, 0]])
+  + cue('comet', WATCH, [[0, 'opacity:0;transform:translate(640px,172px) rotate(-15deg)'], ...COMET.map(([t, x, y], i) => {
+    const [, x0, y0] = COMET[Math.max(0, i - 1)];
+    const [, x1, y1] = COMET[Math.min(COMET.length - 1, i + 1)];
+    return [t, `opacity:${i && i < COMET.length - 1 ? 1 : 0};transform:translate(${x}px,${y}px) rotate(${n((Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI)}deg)`];
+  }), [WATCH, 'opacity:0;transform:translate(1960px,170px) rotate(17deg)']], 'linear')
+  + cue('glint', WATCH, [[[0, 6.3, 9.8, WATCH], 'opacity:0;transform:scale(.2)'], [7, 'opacity:1;transform:scale(1) rotate(20deg)'], [7.8, 'opacity:.55;transform:scale(.6) rotate(45deg)'], [8.6, 'opacity:1;transform:scale(1.15) rotate(80deg)']])
+  + cue('find', WATCH, [[[0, .8], 'opacity:.85;stroke-dashoffset:0'], [2.2, 'opacity:0;stroke-dashoffset:0'], [9.2, 'opacity:0;stroke-dashoffset:1'], [9.4, 'opacity:.85;stroke-dashoffset:1'], [[14.2, WATCH], 'opacity:.85;stroke-dashoffset:0']])
+  + show('mark', WATCH, [[0, .9], [[2, 9], .4], [9.6, 1], [WATCH, .9]])
+  + cue('climb', WATCH, ROAD.map(([x, y], i) => { const t = i / (ROAD.length - 1); return [t * WATCH, `opacity:${i && i < ROAD.length - 1 ? 1 : 0};transform:translate(${n(x)}px,${n(y)}px) scale(${n((1.3 - .5 * t) * 10) / 10})`]; }), 'linear')
+  + cue('post', WATCH, [[[0, WATCH], 'opacity:.75;transform:scale(1)'], [1.1, 'opacity:1;transform:scale(2.6)'], [3.4, 'opacity:.75;transform:scale(1)']])
+  + move('astronomer', 14, [[0, [-64, 0]], [2.6, [-8, 0]], [[3, 6.6], [2, 0]], [9.4, [66, 0]], [[9.5, 14], [66, 0]]], 'linear')
+  + cue('cups', 1.4, [[[0, 1.4], 'transform:scaleX(1)'], [.7, 'transform:scaleX(-1)']])
+  + cue('flag', 1.3, [[[0, 1.3], 'transform:skewY(-13deg) scaleX(.9)'], [.65, 'transform:skewY(12deg) scaleX(1.08)']])
+  + '.pl-fog{animation-duration:15s}.pl-fog:nth-of-type(2n){animation-duration:21s;animation-direction:alternate-reverse}.flick{animation-duration:9s!important}';
 
 function profile(r, anchors, rough, depth) {
   let list = anchors.map(([x, y]) => [x, y]);
@@ -104,7 +131,26 @@ function sky(r, bleed) {
     + `<radialGradient id="obs-moonface" cx=".7" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f3e6c8"/><stop offset="1" stop-color="#d8c7a6"/></radialGradient></defs>`);
   out.push(circle(x, y, mr, ' fill="#3a3658" opacity=".55"'));
   out.push(`<g mask="url(#obs-crescent)">${circle(x, y, mr, ' fill="url(#obs-moonface)"')}<g fill="#cdbb98" opacity=".45">${circle(x + 26, y - 14, 6)}${circle(x + 30, y + 12, 8)}${circle(x + 18, y + 30, 4)}</g></g>`);
+  const flare = 'M0-9L1.3-1.3 9 0 1.3 1.3 0 9-1.3 1.3-9 0-1.3-1.3Z';
+  out.push(`<g fill="#fff6e0">${[[652, 96, 1], [812, 40, .8], [1040, 168, .7], [1118, 74, 1], [1548, 150, .8], [1764, 66, 1], [1790, 196, .7], [430, 120, 1], [2010, 88, .9], [2240, 150, .8]].map(([sx, sy, k], i) => `<g transform="translate(${sx} ${sy}) scale(${k})"><path class="pl-twinkle" style="animation-delay:-${n(i * .7)}s;animation-duration:${n(1.6 + (i % 4) * .6)}s" d="${flare}"/></g>`).join('')}</g>`);
+  // A kestrel on the wing, strung from seven stars west of the dome.
+  const kestrel = [[706, 58], [778, 92], [846, 82], [880, 118], [862, 158], [906, 160], [880, 118], [846, 82], [902, 66], [980, 30]];
+  out.push(stroke(`M${kestrel.map(([kx, ky]) => `${kx} ${ky}`).join('L')}`, '#f1d1ba', 1.8, ' class="pl-find" pathLength="1" stroke-dasharray="1" opacity=".7"'),
+    `<g class="pl-mark" fill="#fff6e0">${kestrel.filter((_, i) => i < 6 || i > 7).map(([kx, ky], i) => circle(kx, ky, i % 3 ? 2.6 : 3.6)).join('')}</g>`);
   return out.join('');
+}
+
+// The head leads and the tail streams behind it on the same line.
+function comet() {
+  return `<defs><linearGradient id="obs-tail" x1="1" x2="0"><stop offset="0" stop-color="#fff6e0" stop-opacity=".95"/><stop offset=".3" stop-color="#f4c678" stop-opacity=".5"/><stop offset="1" stop-color="#f4c678" stop-opacity="0"/></linearGradient></defs>`
+    + act('comet', cut('M0-7Q-60-13-186-3Q-60 11 0 7Z', 'url(#obs-tail)') + cut('M0-3Q-50-9-128-19Q-52 1 0 3Z', 'url(#obs-tail)', ' opacity=".7"')
+      + circle(0, 0, 15, ' fill="#ffe4a5" opacity=".28"') + circle(0, 0, 7, ' fill="#fff6e0"') + stroke('M0-20V20M-6 0H22', '#fff6e0', 1.4, ' opacity=".8"'), { rest: 'translate(1452 30) rotate(4)' });
+}
+
+function climber() {
+  return act('climb', circle(9, -15, 19, ' fill="#ffcf7e" opacity=".2"') + circle(9, -15, 9, ' fill="#ffcf7e" opacity=".45"')
+    + cut('M-4-21H4L7-3H-7Z', '#0f0d18') + circle(0, -25, 4.5, fill('#0f0d18')) + stroke('M-3-4V2M3-4V1M2-18L9-20V-16', '#0f0d18', 2.6)
+    + cut('M5-17H13L12-9H6Z', '#ffe4a5'), { rest: 'translate(1107 471)' });
 }
 
 function conifer(x, base, h, color) {
@@ -132,8 +178,9 @@ function summit(r) {
   const lamps = [[1255, 522], [1107, 452], [1271, 396], [1200, 348]];
   for (const [x, y] of lamps) out.push(`<g transform="translate(${x} ${y})">`,
     stroke('M0 0V-21', '#19162a', 3), circle(0, -18, 8, ' fill="#ffcf7e" opacity=".22"'),
+    `<g transform="translate(0 -18)">${act('post', circle(0, 0, 9, ' fill="#ffcf7e" opacity=".34"'), { delay: lampAt([x, y]) * WATCH - WATCH - 1 })}</g>`,
     cut('M-4-21H4L3-14H-3Z', '#ffe4a5'), cut('M-6-21L0-27 6-21Z', '#19162a'), '</g>');
-  out.push(rect(0, 520, W, 84, ' fill="url(#obs-hill-fade)"'));
+  out.push(climber(), rect(0, 520, W, 84, ' fill="url(#obs-hill-fade)"'));
   out.push('</g>');
   out.push(`<path d="${moonlit(outline)}" fill="none" stroke="#a594c6" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`);
   const trees = [];
@@ -171,7 +218,12 @@ function building() {
       `<g transform="translate(92 -7)">${cut(row(4, 17, 'v-18a4 4 0 0 1 8 0v18z'), '#ffd994')}</g>`,
       stroke('M82-19H158M115-31H160', ink, 2), '</g>');
   }
-  out.push(cupola(0, -83, 1.26, { wall, shadow: '#241e36', rim }),
+  const watcher = `<defs><clipPath id="obs-panes"><path d="${row(5, 21, 'v-22a5 5 0 0 1 10 0v22z')}"/></clipPath></defs><g clip-path="url(#obs-panes)"><g transform="translate(46 0)">`
+    + act('astronomer', cut('M-7 2Q-8-13-3-15Q-7-24 0-25T4-15Q9-12 7 2Z', ink) + stroke('M5-12L13-16', ink, 2.6), { rest: 'translate(-2 0)' }) + '</g></g>';
+  for (const side of [-1, 1]) out.push(`<g transform="translate(${138 * side} -133)">`, stroke('M0 4V-22', ink, 2.4),
+    act('flag', cut('M0-22Q16-17 31-23L23-15 31-8Q15-4 0-9Z', '#a8574a'), { delay: side * .3 - .4, hub: [0, -16] }),
+    `<g transform="translate(0 -25)">${act('cups', stroke('M-9 0H9', rim, 2) + cut('M-13-3V3L-7 0ZM7 0L13-3V3Z', rim))}</g></g>`);
+  out.push(cupola(0, -83, 1.26, { wall, shadow: '#241e36', rim, scope: 'pl-scope', glint: 'pl-glint', inside: watcher }),
     `<g transform="translate(-170 0)">${stroke('M0-16H340M0-7H340' + row(35, 10, 'v-17'), ink, 2)}</g>`,
     cut('M-178-3H178L166 10H-166Z', ink), stroke('M-176-3H176M-167 7H167', rim, 2),
     stroke('M-168-3V-31M168-3V-31', ink, 4), circle(-168, -32, 5, fill('#ffd994')), circle(168, -32, 5, fill('#ffd994')), '</g>');
@@ -215,7 +267,7 @@ function foothills(r) {
 export function observatory(bleed) {
   const r = rng(202);
   const out = [];
-  out.push(sky(r, bleed),
+  out.push(sky(r, bleed), comet(),
     cut('M200 258Q312 234 402 246L511 248 418 257 261 256ZM1702 226Q1818 227 1946 212L2240 221 2012 226 2101 230 1910 234Z', '#a58db9', ' opacity=".23"'),
     stroke('M113 268H347M1868 242h242M1909 249h108M523 252h129', '#f1d1ba', 1.6, ' opacity=".3"'));
   out.push(range(r, 'obs-r1', {

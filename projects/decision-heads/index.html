@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Decision heads on a small local model · Michael Chen</title><meta name="description" content="An experiment with classification heads on frozen Qwen2.5 models. Gains on trained tasks did not carry over to unseen task families."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
+<title>Decision heads on a small local model · Michael Chen</title><meta name="description" content="I tried to get a small local model to read decisions out of documents. It improved on tasks it trained on and got worse on new ones."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
 <link rel="canonical" href="https://michaelluochen.com/projects/decision-heads/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:url" content="https://michaelluochen.com/projects/decision-heads/">
 <meta property="og:title" content="Decision heads on a small local model">
-<meta property="og:description" content="An experiment with classification heads on frozen Qwen2.5 models. Gains on trained tasks did not carry over to unseen task families.">
-<meta property="og:image" content="https://michaelluochen.com/images/social/decision-heads.png?v=00af2c6c62">
+<meta property="og:description" content="I tried to get a small local model to read decisions out of documents. It improved on tasks it trained on and got worse on new ones.">
+<meta property="og:image" content="https://michaelluochen.com/images/social/decision-heads.jpg?v=28b4f4ab46">
 <meta property="og:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled Decision heads on a small local model.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Decision heads on a small local model">
-<meta name="twitter:description" content="An experiment with classification heads on frozen Qwen2.5 models. Gains on trained tasks did not carry over to unseen task families.">
-<meta name="twitter:image" content="https://michaelluochen.com/images/social/decision-heads.png?v=00af2c6c62">
+<meta name="twitter:description" content="I tried to get a small local model to read decisions out of documents. It improved on tasks it trained on and got worse on new ones.">
+<meta name="twitter:image" content="https://michaelluochen.com/images/social/decision-heads.jpg?v=28b4f4ab46">
 <meta name="twitter:image:alt" content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled Decision heads on a small local model.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/portfolio.css"><script src="/portfolio.js"></script>
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://michaelluochen.com/projects/decision-heads/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"},{"@type":"ListItem","position":3,"name":"Decision heads on a small local model","item":"https://michaelluochen.com/projects/decision-heads/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/decision-heads/#work","name":"Decision heads on a small local model","description":"An experiment with classification heads on frozen Qwen2.5 models. Gains on trained tasks did not carry over to unseen task families.","url":"https://michaelluochen.com/projects/decision-heads/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://huggingface.co/mchen04/jev-local-lab-decision-heads","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/decision-heads/#work","name":"Decision heads on a small local model","description":"I tried to get a small local model to read decisions out of documents. It improved on tasks it trained on and got worse on new ones.","url":"https://michaelluochen.com/projects/decision-heads/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://huggingface.co/mchen04/jev-local-lab-decision-heads","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
 </script>
 <style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style></head>
 <body><a class="skip" href="#top">Skip to content</a><header class="masthead" aria-label="Site header"><div class="shell">
@@ -37,21 +37,21 @@
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
 <li><a href="/resume/">Resume</a></li></ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">Decision heads on a small local model</span></li></ol></nav><h1>Decision heads on a small local model</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
+<div class="entry-body">
+
+<p>I wanted to know how well a small model on my Mac could read decisions out of documents. Over four days in September 2026, I left Qwen2.5 as it was and trained tiny classifiers on top of it.</p>
+<p>On the kinds of tasks they trained on, they beat the model’s own answers by 14.8 points. On six kinds they hadn’t seen, they did worse. That second number is the one that matters, so I count this as a failure.</p>
+<dl class="readout">
+<div class="off"><dt>six kinds of task it hadn’t seen</dt><dd>−3.25<span class="u"> pts</span></dd></div>
+<div class="off"><dt>workflow tasks, 0.650 without the heads</dt><dd>0.582</dd></div>
+<div><dt>time saved by stopping at layer 20 of 28</dt><dd>28<span class="u">%</span></dd></div>
+</dl>
+<p class="limits"><b>Limits.</b> Don’t use these for real decisions. I never tested them for safety, robustness or calibration. When I left out the two task families with the most labels, 150 and 100, accuracy on them fell to 0.0063. With two small families left out, it was 0.594. I compared against a commercial system using its published numbers, which I couldn’t run on my own machine, and these don’t match it.</p>
+<p class="src"><a href="https://huggingface.co/mchen04/jev-local-lab-decision-heads" rel="noopener">phase 3 card</a> · <a href="https://huggingface.co/mchen04/jevlite-decision-heads" rel="noopener">phases 1 and 2 card</a></p>
+</div>
 <dl class="entry-meta">
 <div><dt>status</dt><dd>negative result, side project</dd></div>
 <div><dt>machine</dt><dd>M4 Mac mini, 24 GB</dd></div>
 <div><dt>licence</dt><dd>none chosen, all rights reserved</dd></div>
 <div><dt>base</dt><dd>frozen Qwen2.5 Instruct, 4-bit</dd></div>
-</dl>
-<div class="entry-body">
-
-<p>Over four days in September 2026 I trained tiny classification heads on top of frozen, 4-bit Qwen2.5 models, to see how well a small local model could read decisions out of documents. Two public repositories hold phases one and two (depth and distillation sweeps) and phase three. On the task families they were trained on, the heads beat the backbone's own zero-shot read-out by 14.8 points. On the six unseen task families I tested, they lost.</p>
-<dl class="readout">
-<div class="off"><dt>six unseen task families, vs zero-shot</dt><dd>−3.25<span class="u"> pts</span></dd></div>
-<div class="off"><dt>workflow suite, zero-shot 0.650</dt><dd>0.582</dd></div>
-<div><dt>20 of 28 layers, latency saved</dt><dd>28<span class="u">%</span></dd></div>
-</dl>
-<p class="limits"><b>Limits.</b> These heads are not production-ready and do not reproduce or match the commercial system I compared against; its published numbers were never run on my hardware. In held-out-task probes, accuracy on the held-out families fell to 0.0063 when two large-label families (150 and 100 labels) were left out, and to 0.594 when two small-label families were. No safety, robustness or calibration testing was done.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/jev-local-lab-decision-heads" rel="noopener">phase 3 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/jevlite-decision-heads" rel="noopener">phases 1 and 2 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
+</dl></div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>

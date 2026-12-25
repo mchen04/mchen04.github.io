@@ -125,10 +125,12 @@ for (const span of readFileSync(join(root, 'README.md'), 'utf8').matchAll(/`([^`
     if (!existsSync(join(root, match[1]))) failures.push(`README documents missing ${match[1]}`);
   }
 }
-try {
-  execFileSync('python3', [join(root, 'tools/site/new_case.py'), '--check'], { encoding: 'utf8' });
-} catch (error) {
-  failures.push(`new_case check failed: ${error.stderr || error.message}`);
+for (const [helper, flag] of [['new_case', '--check'], ['posts', 'check']]) {
+  try {
+    execFileSync('python3', [join(root, `tools/site/${helper}.py`), flag], { encoding: 'utf8' });
+  } catch (error) {
+    failures.push(`${helper} check failed: ${error.stderr || error.message}`);
+  }
 }
 const sizes = (process.env.WIDTHS || '1440x900,390x844').split(',').map((size) => size.split('x').map(Number));
 for (const [w, h] of sizes) {

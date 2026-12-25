@@ -5,8 +5,9 @@ Every page is plain HTML that works without JavaScript and shares one stylesheet
 
 ## Pages
 
-- [index.html](index.html): home. An illustrated city at golden hour, selected work, the site's sections, experience and awards (`#about`), recent writing and contact (`#contact`).
+- [index.html](index.html): home. An illustrated city at golden hour, a short introduction, four routes into the rest of the site (work, ML, projects, about), recent writing and contact (`#contact`).
 - [work/](work/index.html), [ml/](ml/index.html), [projects/](projects/index.html), [writing/](writing/index.html), [about/](about/index.html), [resume/](resume/index.html): the sections. Each project has its own page under `projects/`; Kestrel and PHiLIP sit under ML & Research by breadcrumb.
+- [lm.txt](lm.txt) lists the seven sections. [llms.txt](llms.txt) adds answers, projects and the writing archive.
 - [404.html](404.html): served for missing addresses.
 
 Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`) still resolve.
@@ -14,8 +15,8 @@ Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`)
 ## Shared files
 
 - [portfolio.css](portfolio.css): all styles. Colours are tokens on `:root`; `.night` on `<html>` swaps them for the dark theme. Each page's `<main>` class (`home`, `page-work`, `page-case`, …) picks its section banner; project and article pages pick theirs from the breadcrumb.
-- [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, and the activity chart.
-- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Newsreader has no arrows or Greek letters, so those always come from a device font. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. [images/](images/) holds photos and app captures.
+- [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, the activity chart, and holding the footer's picture back until the first view has painted.
+- [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Newsreader has no arrows or Greek letters, so those always come from a device font. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. Until Newsreader arrives, `portfolio.css` shows Georgia scaled to the same widths, so lines keep their breaks when the face changes; measure the scale again if either font is replaced. [images/](images/) holds photos and app captures.
 
 ## Writing
 
@@ -23,6 +24,35 @@ The publishing helper owns two marked blocks: `<!-- pwe:archive -->` in `writing
 `<!-- pwe:recent-writing -->` in `index.html`. Keep the markers and their markup as it writes them.
 Topics: Books & Web Fiction, Tech & Building, Fantasy Sports, Miscellaneous. The bold label in an
 archive entry is the primary topic; extra topics go in the `writing-topics` JSON under the archive.
+
+To add a post by hand, write one draft anywhere outside the site's folder:
+
+```markdown
+---
+title: A title of 65 characters or fewer
+topic: Tech & Building
+description: One plain sentence for search results, share cards, the feed and the lists.
+---
+The first paragraph. Links look [like this](/projects/hark/).
+
+## A heading
+
+## Sources
+
+- [Where it came from](https://example.com/)
+```
+
+1. Run `python3 tools/site/posts.py new draft.md`. It writes the page and its share picture, then adds the post to the archive, recent writing, `feed.xml`, `llms.txt` and `sitemap.xml`.
+2. Read the page in a browser, then commit everything it wrote.
+
+`date` (YYYY-MM-DD), `slug`, `also` (extra topics), `teaser` and `keywords` are optional lines in the draft's heading.
+If the title would reuse a project or section's share picture, set a different `slug`, such as `hark-on-my-phone`.
+
+To change a post, edit its page: the `<title>`, the description, or anything in the article. Then run
+`python3 tools/site/posts.py sync`, which copies the change everywhere it is repeated and sets the
+modified date. A teaser or `llms.txt` line that was written by hand stays as it is, and `sync` says so.
+Run `sync` after the publishing helper too; it fills in what the helper leaves out, such as the
+sitemap's `lastmod`. `python3 tools/site/posts.py check` changes nothing and fails if a list is out of step.
 
 ## The illustrated world
 
@@ -32,17 +62,39 @@ changing it; output is seeded, so a rebuild is byte-identical.
 - `kit.mjs`: palettes and building blocks (buildings, skylines, clouds, the clock tower, ornaments).
 - `hero.mjs`: the home scene, written into the `<!-- world:hero -->` block of `index.html`.
 - `plates.mjs`: one animated banner per section, written to [world/](world/).
-- `night.mjs`: the night palette. The build writes night banners and the hero's night colours (`/* world:night */` in `portfolio.css`).
+- `cupola.mjs`, `observatory.mjs`: the hilltop observatory and its night, drawn apart because both are intricate.
+- `motion.mjs`: how things move. `turn`, `show` and `move` take a list of `[second, pose]` on one clock.
+- `night.mjs`: the night palette. The build writes night banners and the hero's night colours.
 
 The build also writes a `-still.svg` copy of every banner and swaps them in under reduced motion
 (`/* world:still */`), because browsers do not pass that setting into background images. Motion follows
 one wind (left to right) and one light source per scene. Hero animations pause off screen.
 
+Motion tells a short story, a different one in each place:
+
+- One clock per place. Every gesture in a chain is timed on it, so a cause always comes just before its answer.
+- Home: the bells strike, rings cross the water, boats rock and birds lift, a lamp flashes back, the
+  telescope catches it and passes a spark along. In Blueprint a drafting line sweeps once and the gear train shows.
+- Works: the passing train drives the signal and the smithy. Observatory: the telescope follows a comet.
+  Market: one gust crosses the stalls in order. Library: a page drifts from the shelf down to a boat.
+  About and Resume: bells, water rings and a lamp answered from a boat. 404: a crane tries the clock in its socket.
+  Dusk, at the foot of every page: a traveller trims the terrace lamps, the last one rings the tower bell, and
+  the telescope finds the evening star.
+- Put the main gesture where a 390px screen looks, not at the far edges, and keep headings and text still.
+- The undrawn state is the picture: a part that exists only while moving starts at `opacity="0"`, and
+  everything else rests in a pose that looks finished, since the still copy drops the timing.
+- The controls belong to the same city: the header mark carries a planet at the reader's hour, the day and night
+  dial turns the coming sky into place, and a change of light spreads from it. Words never move, and a response
+  only draws a line, turns a star or passes an arrow through its window.
+- Hero timing and night colours are written to the `<!-- world:style -->` block of `index.html`, since only home
+  draws them. Its keyframe names must not repeat any in `portfolio.css`. Banner names stay inside their own file.
+
 ## Helpers
 
 - `python3 tools/site/new_case.py <spec.json>` writes short project pages from `{slug, title, description, body_html, action?}` and their share picture; add each to `projects/index.html` and `sitemap.xml` with a `lastmod`.
-- `python3 tools/site/social.py` redraws every page's share picture from its banner and the current title.
-- `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`.
+- `python3 tools/site/posts.py new|sync|check` adds a post or brings every list of posts back in step (see Writing).
+- `python3 tools/site/social.py` redraws the home share picture from its introduction and every other page’s picture from its banner and title. Run `python3 tools/site/posts.py sync` afterward to refresh article image addresses in structured data. Drawing needs Pillow and Chrome's headless shell (set `CHROME` to choose the file).
+- `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`, leaving out its `fine` engraving below 40px. It needs `rsvg-convert`.
 - `python3 tools/site/refresh_activity.py` refreshes the Projects activity chart from public GitHub events (needs `gh`).
 - `uv run tools/site/fonts.py` cuts both Newsreader files again from the pinned original; add a new character to its `CHARACTERS` first. `--check` fails if any page uses a character those files lack.
 - `python3 tools/site/prune_css.py` removes styles no page uses; `--check` fails if any remain.
@@ -50,14 +102,13 @@ one wind (left to right) and one light source per scene. Hero animations pause o
 
 ## Checks
 
-The checks need two installs, neither with administrator rights:
+Browser checks need [agent-browser](https://github.com/vercel-labs/agent-browser) on `PATH`, with its Chrome: `npm install -g agent-browser`, then `agent-browser install`. `theme.mjs` does not find that Chrome by itself: set `CHROME` to the browser binary under `~/.agent-browser/browsers/`.
 
-- [agent-browser](https://github.com/vercel-labs/agent-browser) on `PATH`, with its Chrome: `npm install -g agent-browser`, then `agent-browser install`. `theme.mjs` does not find that Chrome by itself: set `CHROME` to the browser binary under `~/.agent-browser/browsers/`.
-- Pillow for `python3`: `python3 -m pip install --user Pillow`. `pages.mjs` needs it because it runs `new_case.py --check`.
+Only drawing new share pictures needs Pillow (`python3 -m pip install --user Pillow`).
 
 Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROWSER_SESSION=portfolio-verify` before the first check so this run has its own browser session; the scripts inherit it. Close only that session with `agent-browser close`, never `agent-browser close --all`. Then:
 
-- `node tools/check/pages.mjs`: every page at desktop and phone width; fails on script errors, failed loads, sideways overflow, images without alt text or dimensions, a page without exactly one `h1`, a headline over 65 characters, a description outside 50–170 characters, a canonical or `og:url` that does not match the page, a missing share image or its dimensions and alt, unparseable JSON-LD, an article `BlogPosting` without its required fields, a broken static reference, or a sitemap that misses a page, repeats one, lacks a `lastmod`, or lists a URL with no page.
+- `node tools/check/pages.mjs`: every page at desktop and phone width; fails on script errors, failed loads, sideways overflow, images without alt text or dimensions, a page without exactly one `h1`, a headline over 65 characters, a description outside 50–170 characters, a canonical or `og:url` that does not match the page, a missing share image or its dimensions and alt, unparseable JSON-LD, an article `BlogPosting` without its required fields, a post its lists disagree with, a broken static reference, or a sitemap that misses a page, repeats one, lacks a `lastmod`, or lists a URL with no page.
 - `node tools/check/a11y.mjs`: axe-core (WCAG 2.1 AA) on the main pages, day and night, at both widths.
 - `node tools/check/theme.mjs [--root <dir>]`: launches its own cacheable server and Chrome for Testing (set `CHROME` to override), then proves at 390 and 1440 px that `theme-color` equals the computed `--paper` in day and night, during a streamed first paint, for OS dark with nothing stored, for the 21:00 and 12:00 clock, on a live OS change, after a reload, and after Back restores a bfcache page with the saved choice.
 - `node tools/check/frames.mjs <out-dir> [base] [--theme day|night] [--reduced] [--width 1440] [--paths /a,/b]`: screenshots of every page's top and bottom, waiting for fonts and finite animations to settle.

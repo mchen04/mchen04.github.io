@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forward-deployed engineering · Michael Chen</title><meta name="description" content="Michael Chen&#x27;s customer engineering work at Zerg AI: validation harnesses, invoice extraction, and procurement approvals."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
+<title>Forward-deployed engineering · Michael Chen</title><meta name="description" content="I build AI tools directly with two Zerg AI customers: checks and invoice reading for one, and a purchasing portal for the other."><meta name="theme-color" content="#f6efe2"><meta name="author" content="Michael Chen">
 <link rel="canonical" href="https://michaelluochen.com/projects/forward-deployed-engineering/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:url" content="https://michaelluochen.com/projects/forward-deployed-engineering/">
 <meta property="og:title" content="Forward-deployed engineering">
-<meta property="og:description" content="Michael Chen&#x27;s customer engineering work at Zerg AI: validation harnesses, invoice extraction, and procurement approvals.">
-<meta property="og:image" content="https://michaelluochen.com/images/social/forward-deployed-engineering.jpg?v=f0b6a0baac">
+<meta property="og:description" content="I build AI tools directly with two Zerg AI customers: checks and invoice reading for one, and a purchasing portal for the other.">
+<meta property="og:image" content="https://michaelluochen.com/images/social/forward-deployed-engineering.jpg?v=6ad4282cbb">
 <meta property="og:image:alt" content="An illustrated workshop scene with a large gear and a train from Michael Chen’s portfolio, titled Forward-deployed engineering.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Forward-deployed engineering">
-<meta name="twitter:description" content="Michael Chen&#x27;s customer engineering work at Zerg AI: validation harnesses, invoice extraction, and procurement approvals.">
-<meta name="twitter:image" content="https://michaelluochen.com/images/social/forward-deployed-engineering.jpg?v=f0b6a0baac">
+<meta name="twitter:description" content="I build AI tools directly with two Zerg AI customers: checks and invoice reading for one, and a purchasing portal for the other.">
+<meta name="twitter:image" content="https://michaelluochen.com/images/social/forward-deployed-engineering.jpg?v=6ad4282cbb">
 <meta name="twitter:image:alt" content="An illustrated workshop scene with a large gear and a train from Michael Chen’s portfolio, titled Forward-deployed engineering.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/portfolio.css"><script src="/portfolio.js"></script>
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://michaelluochen.com/projects/forward-deployed-engineering/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://michaelluochen.com/work/"},{"@type":"ListItem","position":3,"name":"Forward-deployed engineering","item":"https://michaelluochen.com/projects/forward-deployed-engineering/"}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://michaelluochen.com/projects/forward-deployed-engineering/#work", "name": "Forward-deployed engineering", "description": "Michael Chen's customer engineering work at Zerg AI: validation harnesses, invoice extraction, and procurement approvals.", "url": "https://michaelluochen.com/projects/forward-deployed-engineering/", "contributor": {"@type": "Person", "@id": "https://michaelluochen.com/#person", "name": "Michael Chen", "url": "https://michaelluochen.com/about/"}}
+{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://michaelluochen.com/projects/forward-deployed-engineering/#work", "name": "Forward-deployed engineering", "description": "I build AI tools directly with two Zerg AI customers: checks and invoice reading for one, and a purchasing portal for the other.", "url": "https://michaelluochen.com/projects/forward-deployed-engineering/", "contributor": {"@type": "Person", "@id": "https://michaelluochen.com/#person", "name": "Michael Chen", "url": "https://michaelluochen.com/about/"}}
 </script>
 </head>
 <body><a class="skip" href="#top">Skip to content</a><header class="masthead" aria-label="Site header"><div class="shell">
@@ -39,16 +39,9 @@
 <li><a href="/resume/">Resume</a></li></ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li><span aria-current="page">Forward-deployed engineering</span></li></ol></nav><h1>Forward-deployed engineering</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
 <p class="when">2025 to now</p>
 <div>
-
-<p>I work with two customers whose names are private. For an aerospace company's
-              organization-management and resource-planning platform, I built continual-validation harnesses
-              that score agent output against deterministic checks of state, tools, artifacts, browser
-              behavior and visual output. These checks catch regressions before changes are accepted. I also
-              built an LLM and OCR invoice-extraction pipeline with no regressions across 22,643 documents,
-              load-tested the platform to 1,000 concurrent users at about 100ms p95, and fixed 190+ defects.
-              The other is an AI procurement intake
-              and approval portal with grounded vendor research, approvals that stay owned by a
-              human, and RBAC with separation-of-duties controls.</p>
+<p>I work directly with two of Zerg AI’s customers. Their names are private.</p>
+<p>The first is an aerospace company with a platform for managing its organization and planning resources. Agents do some of the work there, so I built checks that score what they produce: the saved data, the tools they used, the files they made and how it all looks in the browser. A change that makes any of that worse gets caught before it’s accepted.</p>
+<p>I also built them a tool that reads invoices, which had no regressions across 22,643 documents. I load-tested the platform to 1,000 users at once, where 95% of requests took about 100 ms or less, and fixed more than 190 defects.</p>
+<p>The second needed a better way to ask for a purchase and get it approved. I built a portal where AI researches the vendors from real sources, a person owns every approval, and roles keep the asking and the approving in different hands.</p>
 </div>
-<p class="built">Zerg AI · customer names withheld, no public artifact</p>
-</div><p class="more"><a href="/work/">Back to Work</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
+<p class="built">Zerg AI · customer names withheld, so there’s nothing public to link</p></div><p class="more"><a href="/work/">Back to Work</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>

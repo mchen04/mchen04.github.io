@@ -6,7 +6,7 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#f6efe2" name="theme-color"/>
 <title>ML &amp; Research · Michael Chen</title>
-<meta content="My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments." name="description"/>
+<meta content="Model experiments on my own Macs: large models like Qwen4-35B-A3B cut down to fit 24 GB, speech models and MLX ports, with what I measured and what got worse." name="description"/>
 <meta content="Michael Chen" name="author"/>
 <meta content="index,follow" name="robots"/>
 <link href="https://michaelluochen.com/ml/" rel="canonical"/>
@@ -15,16 +15,16 @@
 <meta content="en_US" property="og:locale"/>
 <meta content="https://michaelluochen.com/ml/" property="og:url"/>
 <meta content="ML &amp; Research · Michael Chen" property="og:title"/>
-<meta content="My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments." property="og:description"/>
-<meta content="https://michaelluochen.com/images/social/ml.png?v=db6ec0b3c0" property="og:image"/>
+<meta content="Model experiments on my own Macs: large models like Qwen4-35B-A3B cut down to fit 24 GB, speech models and MLX ports, with what I measured and what got worse." property="og:description"/>
+<meta content="https://michaelluochen.com/images/social/ml.jpg?v=a9477eb7f1" property="og:image"/>
 <meta content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled ML &amp; Research." property="og:image:alt"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
-<meta content="image/png" property="og:image:type"/>
+<meta content="image/jpeg" property="og:image:type"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="ML &amp; Research · Michael Chen" name="twitter:title"/>
-<meta content="My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments." name="twitter:description"/>
-<meta content="https://michaelluochen.com/images/social/ml.png?v=db6ec0b3c0" name="twitter:image"/>
+<meta content="Model experiments on my own Macs: large models like Qwen4-35B-A3B cut down to fit 24 GB, speech models and MLX ports, with what I measured and what got worse." name="twitter:description"/>
+<meta content="https://michaelluochen.com/images/social/ml.jpg?v=a9477eb7f1" name="twitter:image"/>
 <meta content="An illustrated observatory scene with a brass telescope under a dome from Michael Chen’s portfolio, titled ML &amp; Research." name="twitter:image:alt"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/favicon.ico" rel="icon" sizes="32x32"/>
@@ -33,7 +33,7 @@
 <link href="/portfolio.css" rel="stylesheet"/>
 <script src="/portfolio.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"CollectionPage","@id":"https://michaelluochen.com/ml/#page","url":"https://michaelluochen.com/ml/","name":"ML & Research","description":"My ML experiments on Apple Silicon: Qwen4-35B-A3B MLX builds, speech-model delegation, distilled and compressed speech models, and decision-head experiments.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en","mainEntity":{"@id":"https://michaelluochen.com/ml/#list"},"breadcrumb":{"@id":"https://michaelluochen.com/ml/#breadcrumb"}},{"@type":"ItemList","@id":"https://michaelluochen.com/ml/#list","itemListElement":[{"@type":"ListItem","name":"LFM2.5-Audio Delegate","url":"https://michaelluochen.com/projects/lfm25-delegate/","position":1},{"@type":"ListItem","position":2,"name":"Kestrel","url":"https://michaelluochen.com/projects/kestrel-tts/"},{"@type":"ListItem","position":3,"name":"mlx-audio decoder fix","url":"https://michaelluochen.com/projects/mlx-audio/"},{"@type":"ListItem","position":4,"name":"Nemotron 3.5 Transcribe, REAP-64, mixed 4-bit","url":"https://michaelluochen.com/ml/#nemotron"},{"@type":"ListItem","position":5,"name":"Vireo TTS 3B for Apple Silicon","url":"https://michaelluochen.com/projects/vireo-tts/"},{"@type":"ListItem","position":6,"name":"Qwen4-35B-A3B for MLX","url":"https://michaelluochen.com/projects/qwen4-mlx/"},{"@type":"ListItem","position":7,"name":"LFM3 1.7B Heretic for MLX","url":"https://michaelluochen.com/ml/#lfm3"},{"@type":"ListItem","position":8,"name":"LFM3 1.7B Uncensored for MLX","url":"https://michaelluochen.com/ml/#lfm3-uncensored"},{"@type":"ListItem","position":9,"name":"Ornith-1.5-35B-A3B REAP-192 mxfp4 build","url":"https://michaelluochen.com/projects/ornith-reap/"},{"@type":"ListItem","position":10,"name":"Ripple-65B Preview, 4-bit, streamed from disk","url":"https://michaelluochen.com/ml/#ripple"},{"@type":"ListItem","position":11,"name":"Decision-head experiment","url":"https://michaelluochen.com/projects/decision-heads/"},{"@type":"ListItem","position":12,"name":"PHiLIP","url":"https://michaelluochen.com/projects/philip/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"}],"@id":"https://michaelluochen.com/ml/#breadcrumb"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"CollectionPage","@id":"https://michaelluochen.com/ml/#page","url":"https://michaelluochen.com/ml/","name":"ML & Research","description":"Model experiments on my own Macs: large models like Qwen4-35B-A3B cut down to fit 24 GB, speech models and MLX ports, with what I measured and what got worse.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en","mainEntity":{"@id":"https://michaelluochen.com/ml/#list"},"breadcrumb":{"@id":"https://michaelluochen.com/ml/#breadcrumb"}},{"@type":"ItemList","@id":"https://michaelluochen.com/ml/#list","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"name":"Qwen4-35B-A3B for MLX","url":"https://michaelluochen.com/projects/qwen4-mlx/"},{"@type":"ListItem","position":2,"name":"Ornith-1.5-35B-A3B REAP-192 mxfp4 build","url":"https://michaelluochen.com/projects/ornith-reap/"},{"@type":"ListItem","position":3,"name":"Nemotron 3.5 Transcribe, REAP-64, mixed 4-bit","url":"https://michaelluochen.com/ml/#nemotron"},{"@type":"ListItem","position":4,"name":"Ripple-65B Preview, 4-bit, streamed from disk","url":"https://michaelluochen.com/ml/#ripple"},{"@type":"ListItem","position":5,"name":"Kestrel","url":"https://michaelluochen.com/projects/kestrel-tts/"},{"@type":"ListItem","position":6,"name":"mlx-audio decoder fix","url":"https://michaelluochen.com/projects/mlx-audio/"},{"@type":"ListItem","position":7,"name":"LFM2.5-Audio Delegate","url":"https://michaelluochen.com/projects/lfm25-delegate/"},{"@type":"ListItem","position":8,"name":"Vireo TTS 3B for Apple Silicon","url":"https://michaelluochen.com/projects/vireo-tts/"},{"@type":"ListItem","position":9,"name":"LFM3 1.7B Heretic for MLX","url":"https://michaelluochen.com/ml/#lfm3"},{"@type":"ListItem","position":10,"name":"LFM3 1.7B Uncensored for MLX","url":"https://michaelluochen.com/ml/#lfm3-uncensored"},{"@type":"ListItem","position":11,"name":"Decision-head experiment","url":"https://michaelluochen.com/projects/decision-heads/"},{"@type":"ListItem","position":12,"name":"PHiLIP","url":"https://michaelluochen.com/projects/philip/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"}],"@id":"https://michaelluochen.com/ml/#breadcrumb"}]}
 </script>
 <style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style></head>
 <body>
@@ -53,176 +53,107 @@
 <div class="shell">
 <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href="/">Home</a></li><li><span aria-current="page">ML &amp; Research</span></li></ol></nav>
 <h1>ML &amp; Research</h1>
-<p class="said">Experiments I ran on my own Macs, mostly speech models and model compression. Each entry says what I measured, on which machine, under which licence, and where it fell short.</p>
+<p class="said">Experiments I run on my own Macs. Mostly I take someone else’s model, make it small enough to use, and write down what got worse.</p>
 <ul class="ml-index" role="list">
-<li><a href="#lfm25-delegate">LFM2.5-Audio Delegate</a></li>
-<li><a href="#kestrel">Kestrel</a></li>
-<li><a href="#mlx-audio">mlx-audio fix</a></li>
-<li><a href="#nemotron">Nemotron Transcribe</a></li>
-<li><a href="#vireo">Vireo TTS</a></li>
-<li><a href="#qwen4">Qwen4-35B-A3B</a></li>
-<li><a href="#lfm3">LFM3 Heretic</a></li>
-<li><a href="#lfm3-uncensored">LFM3 Uncensored</a></li>
-<li><a href="#ornith">Ornith REAP-192</a></li>
-<li><a href="#ripple">Ripple-65B</a></li>
-<li><a href="#decision-heads">Decision heads</a></li>
-<li><a href="#philip">PHiLIP</a></li>
+<li><a href="#fitting">Making big models fit</a></li>
+<li><a href="#speech">Speech</a></li>
+<li><a href="#ports">Getting models to run at all</a></li>
+<li><a href="#other">Two other experiments</a></li>
 </ul>
 </div>
 </div>
-<section aria-labelledby="h-speech" class="shelf">
+<div class="shelf">
 <div class="shell">
-<div class="shelf-head wide">
-<h2 id="h-speech">Speech</h2>
-<p class="said">Speech models on Apple Silicon. Kestrel and the mlx-audio fix came out of <a href="/projects/audiobook-stack/">my audiobook setup</a>.</p>
+<section aria-labelledby="h-llm" class="group" id="fitting">
+<div class="group-head">
+<h2 id="h-llm">Making big models fit</h2>
+<p>Usually I prune the parts a model uses least and store the rest in fewer bits, until it runs on my 24 GB Mac mini.</p>
 </div>
-<ol class="log" role="list">
-<li><article aria-labelledby="h-lfm25-delegate" class="entry" id="lfm25-delegate">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>experimental, half-duplex</dd></div>
-<div><dt>machine</dt><dd>M4 Mac mini, 24 GB</dd></div>
-<div><dt>base</dt><dd>Liquid AI LFM2.5-Audio-1.5B</dd></div>
-<div><dt>licence</dt><dd>LFM Open License v1.0; commercial-use restrictions apply</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-lfm25-delegate"><a href="/projects/lfm25-delegate/">LFM2.5-Audio Delegate</a></h3>
-<p>My project adds learned delegation to Liquid AI's pretrained speech model on a 24 GB M4 Mac mini. A small adapter trained in the shared core teaches it to answer locally or request a stronger text model. Its existing audio head speaks both kinds of replies, including delegated answers that are still arriving.</p>
-<p>The release includes the adapter, runtime, configuration and recorded evaluations. A four-turn check used prerecorded input, real external-model responses and device playback. It doesn't establish live-human reliability.</p>
-<p>This is experimental half-duplex software with typed cancellation. Factual answers and room-microphone routing remain weak. Recent-answer context estimates what was spoken, and there is no live-human or human voice-quality validation. Audio processing is local, but delegation sends query and context text externally. It isn't production-ready.</p>
-<p>Built on pretrained weights, not trained from scratch. License restrictions and reproduction limits apply.</p>
-<p class="src"><a href="/writing/local-speech-model-delegation/">What worked, what failed and how it was tested</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate">Model card</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/tree/v0.9.1">Pinned release files</a><br>Sources: <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/raw/59c0adf14b0a448d69c8905a9f1df5fa7af14bfb/README.md" rel="noopener">model card (commit 59c0adf)</a> · <a href="https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B" rel="noopener">base model</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/blob/v0.9.1/configs/E1.json" rel="noopener">E1 training config</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/blob/v0.9.1/benchmarks/r3_report.json" rel="noopener">four-turn playback report</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/tree/v0.9.1" rel="noopener">release v0.9.1</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/blob/v0.9.1/ACCEPTANCE.md" rel="noopener">acceptance criteria and failures</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/blob/v0.9.1/docs/RUNTIME.md" rel="noopener">runtime docs</a> · <a href="https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate/blob/v0.9.1/LICENSE-LFM" rel="noopener">licence</a></p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-kestrel" class="entry" id="kestrel">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>closed after 113 cycles</dd></div>
-<div><dt>machine</dt><dd>M2 MacBook, 16 GB</dd></div>
-<div><dt>licence</dt><dd>Apache-2.0</dd></div>
-<div><dt>base</dt><dd>Kokoro-82M, distilled</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-kestrel"><a href="/projects/kestrel-tts/">Kestrel</a></h3>
-<p>I distilled Kokoro-82M into a single-voice audiobook engine for MLX with about 10M active parameters. It renders speech quickly and stays intelligible, but it sounds less clear than Kokoro and misses both of its quality gates.</p>
-<dl class="readout">
-<div><dt>times real time</dt><dd>×622</dd></div>
-<div><dt>WER, teacher 5.65%</dt><dd>5.46<span class="u">%</span></dd></div>
-<div class="off"><dt>MCD<small>pass bar 3.98 · target not met</small></dt><dd>13.89</dd></div>
-</dl>
-<p class="src"><a href="/projects/kestrel-tts/">Measurements, audit and limits</a> · <a href="https://huggingface.co/mchen04/kestrel-tts" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://github.com/mchen04/kestrel-tts" rel="noopener">code <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-mlx-audio" class="entry" id="mlx-audio">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>merged 5 August 2026</dd></div>
-<div><dt>where</dt><dd>Blaizzy/mlx-audio</dd></div>
-<div><dt>check</dt><dd>55 utterances, fp32 reference</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-mlx-audio"><a href="/projects/mlx-audio/" rel="noopener">mlx-audio decoder fix </a></h3>
-<p>I found five differences between the MLX iSTFTNet decoders (Kokoro, KittenTTS) and their PyTorch reference. I compared intermediate tensors layer by layer using identical phoneme and style inputs. The fixes merged upstream.</p>
-<p>Two differences affected the audio. Every Kokoro render was
-              <span class="num">2.5 dB</span> quiet, because MLX's <span class="num">istft</span>
-              divides the overlap-add by <span class="num">Σw</span> and
-              <span class="num">torch.istft</span> divides by <span class="num">Σw²</span>. And the
-              upsample path in the pitch and energy predictor was misaligned by one frame against its
-              own shortcut: F0 relative RMSE <span class="num">0.134 → 0.0000</span>.</p>
-<dl class="readout">
-<div><dt>MCD</dt><dd>7.29 → 4.09<span class="u"> dB</span></dd></div>
-<div><dt>F0 RMSE</dt><dd>11.5 → 5.1<span class="u"> Hz</span></dd></div>
-</dl>
-<p class="why">Checked against frozen fp32 reference audio over 55 utterances, with the
-              thresholds calibrated to the reference model's own render-to-render noise floor, since
-              the decoder is stochastic. I hit this while building Kestrel.</p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-nemotron" class="entry" id="nemotron">
-<dl class="entry-meta">
+<ul class="items" role="list">
+<li id="qwen4"><h3 id="h-qwen4"><a href="/projects/qwen4-mlx/">Qwen4-35B-A3B</a></h3>
+<p class="by">Base model by Qwen</p>
+<p>I got it running on a 24&nbsp;GB Mac. In my test, every version I pruned called a blue circle an oval.</p>
+<p class="start"><a href="/writing/qwen4-35b-mlx-24gb-mac/">How I did it</a></p></li>
+<li id="ornith"><h3 id="h-ornith"><a href="/projects/ornith-reap/">Ornith-1.5-35B-A3B</a></h3>
+<p class="by">Base model by the Ornith Team</p>
+<p>Cut to 14.2&nbsp;GB, and it writes 49.8&nbsp;tokens a second. It scored 0.981 on my 42 tasks, all in English. I couldn’t run the original to compare.</p></li>
+<li id="nemotron"><h3 id="h-nemotron"><a href="https://huggingface.co/mchen04/Nemotron-3.5-Transcribe-30B-A4B-REAP64-mixed4bit-MLX" rel="noopener">Nemotron 3.5 Transcribe</a></h3>
+<p class="by">Base model by NVIDIA</p>
+<p>Speech recognition, cut from 67.5&nbsp;GB to 12.07&nbsp;GB. It runs more than five times faster than real time, but it now gets 7.95% of English words wrong instead of 6.74%.</p>
+<details class="fold"><summary>Measurements, limits and sources</summary>
+<div><dl class="entry-meta">
 <div><dt>status</dt><dd>public build</dd></div><div><dt>machine</dt><dd>base M4 Mac mini, 24 GB</dd></div><div><dt>licence</dt><dd>OpenMDW 1.1, inherited</dd></div><div><dt>base</dt><dd>NVIDIA Nemotron 3.5 Transcribe 30B-A4B</dd></div>
 </dl>
-<div class="entry-body">
-<h3 id="h-nemotron"><a href="https://huggingface.co/mchen04/Nemotron-3.5-Transcribe-30B-A4B-REAP64-mixed4bit-MLX" rel="noopener">Nemotron 3.5 Transcribe, REAP-64, mixed 4-bit</a></h3>
 <p>The model is NVIDIA’s, not mine. At 67.5 GB, the original speech-recognition model does not fit in a 24 GB Mac. I rewrote it in MLX, pruned each mixture-of-experts layer from 128 to 64 experts with REAP, and quantized the experts to 4 bits with most other weights at 8 bits, so it runs fully in memory.</p>
 <dl class="readout">
 <div><dt>weights, from 67.5 GB</dt><dd>12.07<span class="u"> GB</span></dd></div><div><dt>real-time factor</dt><dd>5.6–5.9×</dd></div><div><dt>held-out WER, original 6.74%</dt><dd>7.95<span class="u"> %</span></dd></div>
 </dl>
 <p class="limits"><b>Limits.</b> Accuracy drops: macro word error rate over five held-out English test sets rose by 1.21 points. I measured English only, on one machine.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/Nemotron-3.5-Transcribe-30B-A4B-REAP64-mixed4bit-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-vireo" class="entry" id="vireo">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>two public builds</dd></div>
-<div><dt>machine</dt><dd>M2 MacBook Pro, 16 GB</dd></div>
-<div><dt>licence</dt><dd>research and non-commercial only (weights), not open source</dd></div>
-<div><dt>base</dt><dd>Breeze TTS 2 by BreezeBlue</dd></div>
+<p class="src"><a href="https://huggingface.co/mchen04/Nemotron-3.5-Transcribe-30B-A4B-REAP64-mixed4bit-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p></div></details></li>
+<li id="ripple"><h3 id="h-ripple"><a href="https://huggingface.co/mchen04/Ripple-65B-Preview-4bit-MLX" rel="noopener">Ripple-65B Preview</a></h3>
+<p class="by">Base model by Ricursive Intelligence</p>
+<p>A 65B model in 3&nbsp;GiB of memory, streamed from disk. It’s so slow that a short answer can take many minutes.</p>
+<details class="fold"><summary>Measurements, limits and sources</summary>
+<div><dl class="entry-meta">
+<div><dt>status</dt><dd>public build, experimental</dd></div><div><dt>machine</dt><dd>base M4 Mac mini, 24 GB</dd></div><div><dt>licence</dt><dd>Apache-2.0, inherited</dd></div><div><dt>base</dt><dd>Ripple-65B Preview by Ricursive Intelligence</dd></div>
 </dl>
-<div class="entry-body">
-<h3 id="h-vireo"><a href="/projects/vireo-tts/">Vireo TTS 3B for Apple Silicon</a></h3>
-<p>Vireo is my unofficial MLX build of Breeze TTS 2, a 3B speech model by BreezeBlue. BreezeBlue has not reviewed or endorsed it. It comes in two builds. The bfloat16 build converts the released checkpoint to MLX at unchanged precision, as the quality reference. The mixed 4-bit build adds activation-calibrated pruning and per-stage low-bit quantization, and it is the one I optimised and measured end to end.</p>
+<p>The model is Ricursive Intelligence’s. I wrote the MLX port, the 4-bit conversion and a runtime that streams layers from disk, so a 65B model runs inside a 3 GiB memory budget on a 24 GB Mac.</p>
 <dl class="readout">
-<div><dt>mixed 4-bit, real time</dt><dd>1.15×</dd></div>
-<div><dt>bf16 reference, real time</dt><dd>0.41×</dd></div>
-<div><dt>peak GPU memory</dt><dd>3.0 / 7.0<span class="u"> GB</span></dd></div>
-<div><dt>warm first audio</dt><dd>285–322<span class="u"> ms</span></dd></div>
+<div><dt>decode</dt><dd>0.057<span class="u"> tok/s</span></dd></div><div><dt>prefill</dt><dd>13.2<span class="u"> tok/s</span></dd></div><div><dt>resident memory</dt><dd>3<span class="u"> GiB</span></dd></div>
 </dl>
-<p class="limits"><b>Limits.</b> Speed is the best of three runs on one M2 and does not transfer to other machines. I picked the 4-bit build from more than sixty candidates against one probe set: its development word error rate is 0.0093, but 0.0368 on held-out text. Its worst speaker similarity, 0.856, is below the bf16 build's 0.903. The two builds are close on quality and far apart on cost; the compressed one is not uniformly better. The calibration clip is private, so nobody else can rebuild the 4-bit weights bit for bit.</p>
-<p class="src">Weights: BreezeBlue Research and Non-Commercial License, gated, no commercial use. Runtime code: Apache-2.0.
-              <a href="https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-mixed4bit" rel="noopener">mixed 4-bit card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-bf16" rel="noopener">bf16 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/BreezeBlue/Breeze-TTS-2" rel="noopener">upstream Breeze TTS 2 <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-</ol>
-</div>
+<p class="limits"><b>Limits.</b> It is very slow: a short answer can take many minutes. On a Mac shared with other memory-heavy work, long prompts can reach the memory guard. It suits only experiments that accept slow generation.</p>
+<p class="src"><a href="https://huggingface.co/mchen04/Ripple-65B-Preview-4bit-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/ricursiveAI/Ripple-65B-Preview" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p></div></details></li>
+</ul>
 </section>
-<section aria-labelledby="h-llm" class="shelf">
-<div class="shell">
-<div class="shelf-head wide">
-<h2 id="h-llm">Language models</h2>
-<p class="said">Ports and compressed builds of other people's models, and an experiment whose main result is negative.</p>
+<section aria-labelledby="h-speech" class="group" id="speech">
+<div class="group-head">
+<h2 id="h-speech">Speech</h2>
+<p>This started with <a href="/projects/audiobook-stack/">my audiobook setup</a>. Narrating a 600-chapter book took hours, and I wanted it faster.</p>
 </div>
-<ol class="log" role="list">
-<li><article aria-labelledby="h-qwen4" class="entry" id="qwen4">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>9 public builds (7 verified, 2 experimental)</dd></div>
-<div><dt>machine</dt><dd>base M4 Mac mini, 24 GiB</dd></div>
-<div><dt>licence</dt><dd>Apache-2.0, inherited</dd></div>
-<div><dt>base</dt><dd>Qwen/Qwen4-35B-A3B</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-qwen4"><a href="/projects/qwen4-mlx/">Qwen4-35B-A3B for MLX (9-build family)</a></h3>
-<p>The base model is Qwen’s, not mine. I built a nine-checkpoint MLX release family for Apple Silicon (4,579 Hugging Face downloads), from lossless 105.84 GiB BF16 down to REAP-pruned 4-bit builds. For 24 GiB Macs, the REAP-192 4-bit build keeps 14.96 GiB of weights resident and moves the 11.92 GiB n-gram PLE table into an external mmap store (<code>ple-store.json</code>) outside wired GPU memory. The lossless BF16 build also runs on a 24 GiB Mac by streaming shards on demand over HTTP Range in 14.03 GiB peak MLX RAM.</p>
-<dl class="readout">
-<div><dt>REAP-192 4-bit decode</dt><dd>38.7<span class="u"> tok/s</span></dd></div>
-<div><dt>prompt, 1024-tok</dt><dd>344<span class="u"> tok/s</span></dd></div>
-<div><dt>resident / external PLE</dt><dd>14.96 / 11.92<span class="u"> GiB</span></dd></div>
-<div><dt>held-out QA · PPL</dt><dd>9/10 text · 4/4 vision · 3.690</dd></div>
-</dl>
-<p class="limits"><b>Limits.</b> On the synthetic shape fixture (red square + blue circle), every REAP-pruned build reports <code>blue oval</code> instead of <code>blue circle</code>, while unpruned builds report <code>blue circle</code>. The REAP-128 6-bit and 4-bit builds remain experimental; REAP-128 8-bit failed unseen factual QA, uniform 2-bit RTN collapsed (PPL ~1000, 0/10 text QA), and 1-bit was unsupported in <code>mlx-vlm</code>, so those three were not published.</p>
-<p class="src"><a href="/projects/qwen4-mlx/">Full 9-build table and benchmarks</a> · <a href="https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79" rel="noopener">HF collection <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">BF16 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
+<ul class="items" role="list">
+<li id="kestrel"><h3 id="h-kestrel"><a href="/projects/kestrel-tts/">Kestrel</a></h3>
+<p class="by">Distilled from Kokoro-82M</p>
+<p>An audiobook voice with about 10M active parameters. It runs 622 times faster than real time and stays easy to understand, but it sounds less clear than Kokoro and missed both of my quality targets.</p></li>
+<li id="mlx-audio"><h3 id="h-mlx-audio"><a href="/projects/mlx-audio/">A fix for mlx-audio</a></h3>
+<p>Kokoro came out 2.5&nbsp;dB too quiet in MLX. I compared it with the original layer by layer and found five differences. The fixes were merged.</p></li>
+<li id="lfm25-delegate"><h3 id="h-lfm25-delegate"><a href="/projects/lfm25-delegate/">LFM2.5-Audio Delegate</a></h3>
+<p class="by">Base model by Liquid AI</p>
+<p>I taught a local speech model when to answer and when to ask a stronger one. It still gets facts wrong, hasn’t been tested in live conversation, and sends the questions it passes on off my Mac as text.</p>
+<p class="start"><a href="/writing/local-speech-model-delegation/">What worked and what failed</a></p></li>
+<li id="vireo"><h3 id="h-vireo"><a href="/projects/vireo-tts/">Vireo TTS 3B</a></h3>
+<p class="by">Base model by BreezeBlue</p>
+<p>My unofficial build of Breeze TTS 2. The smaller version keeps up with real time on an M2 laptop, and the full one doesn’t. Non-commercial use only.</p></li>
+</ul>
+</section>
+<section aria-labelledby="h-ports" class="group" id="ports">
+<div class="group-head">
+<h2 id="h-ports">Getting models to run at all</h2>
+<p>mlx-lm, which runs language models on Apple chips, didn’t support Liquid AI’s LFM3. I wrote a port.</p>
 </div>
-</article></li>
-<li><article aria-labelledby="h-lfm3" class="entry" id="lfm3">
-<dl class="entry-meta">
+<ul class="items" role="list">
+<li id="lfm3"><h3 id="h-lfm3"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Heretic-Abliterated-MLX-bf16" rel="noopener">LFM3 1.7B Heretic</a></h3>
+<p class="by">Base model by Vortecks, from Liquid AI</p>
+<p>The weights are unchanged, and it writes 29&nbsp;tokens a second. The original had its refusals removed, so it answers things other models won’t.</p>
+<details class="fold"><summary>Measurements, limits and sources</summary>
+<div><dl class="entry-meta">
 <div><dt>status</dt><dd>public build</dd></div><div><dt>machine</dt><dd>base M4 Mac mini, 24 GB</dd></div><div><dt>licence</dt><dd>LFM Open License v1.0, inherited</dd></div><div><dt>base</dt><dd>LFM3-1.7B Heretic Abliterated by Vortecks, from Liquid AI’s LFM3-1.7B</dd></div>
 </dl>
-<div class="entry-body">
-<h3 id="h-lfm3"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Heretic-Abliterated-MLX-bf16" rel="noopener">LFM3 1.7B Heretic for MLX</a></h3>
 <p>The weights are not mine. mlx-lm had no LFM3 architecture, so I implemented its convolution-and-attention layers in MLX and ported the upstream Heretic-abliterated 1.7B model for local chat and tool use on Apple Silicon. The bfloat16 weights are unchanged: all 286 tensors match the source exactly.</p>
 <dl class="readout">
 <div><dt>generation</dt><dd>29<span class="u"> tok/s</span></dd></div><div><dt>peak memory, 128 to 16K prompt</dt><dd>3.7–4.6<span class="u"> GB</span></dd></div><div><dt>warm first token</dt><dd>0.11<span class="u"> s</span></dd></div>
 </dl>
 <p class="limits"><b>Limits.</b> This is the unquantized bfloat16 model, so a quantized build would be faster. Speed is the mean of five runs on one M4 Mac mini. The upstream model has its refusals removed, so it answers requests that other models decline.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Heretic-Abliterated-MLX-bf16" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated" rel="noopener">upstream model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-lfm3-uncensored" class="entry" id="lfm3-uncensored">
-<dl class="entry-meta">
+<p class="src"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Heretic-Abliterated-MLX-bf16" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/Vortecks/LFM3-1.7B-Heretic-Abliterated" rel="noopener">upstream model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p></div></details></li>
+<li id="lfm3-uncensored"><h3 id="h-lfm3-uncensored"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Uncensored-MLX" rel="noopener">LFM3 1.7B Uncensored</a></h3>
+<p class="by">Base model by AtomicChat, from Liquid AI</p>
+<p>This was only published for llama.cpp. Mine gave the same answers on every prompt I tested, but four to five times slower. It has no safety filter.</p>
+<details class="fold"><summary>Measurements, limits and sources</summary>
+<div><dl class="entry-meta">
 <div><dt>status</dt><dd>public build, adult content</dd></div>
 <div><dt>machine</dt><dd>base M4 Mac mini, 24 GB</dd></div>
 <div><dt>licence</dt><dd>LFM Open License v1.0, inherited</dd></div>
 <div><dt>base</dt><dd>LFM3-1.7B Uncensored by AtomicChat, from Liquid AI’s LFM3-1.7B</dd></div>
 </dl>
-<div class="entry-body">
-<h3 id="h-lfm3-uncensored"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Uncensored-MLX" rel="noopener">LFM3 1.7B Uncensored for MLX</a></h3>
 <p>AtomicChat publishes this model only as quantized GGUF files. I dequantized its Q6_K file to float32 and ran it on the same MLX port of the LFM3 architecture, so the model now works in MLX. All 286 tensors are bit-identical to ggml’s own dequantization. Greedy output matched llama.cpp on every prompt I tested, up to the full 262,144-token context.</p>
 <dl class="readout">
 <div><dt>decode, 128-token prompt</dt><dd>14.5<span class="u"> tok/s</span></dd></div>
@@ -230,85 +161,25 @@
 <div><dt>downloads</dt><dd>560+</dd></div>
 </dl>
 <p class="limits"><b>Limits.</b> Dequantizing adds no precision: these are the quantized values stored as float32. The port is 4.4 times the size of the GGUF and decodes 4 to 5 times slower than llama.cpp, so use it only when you need MLX. AtomicChat removed the model’s safety refusals and adds no filtering, so it is not for all audiences.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Uncensored-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF" rel="noopener">upstream GGUF <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-ornith" class="entry" id="ornith">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>public build</dd></div>
-<div><dt>machine</dt><dd>base M4 Mac mini, 24 GB</dd></div>
-<div><dt>licence</dt><dd>MIT, inherited</dd></div>
-<div><dt>base</dt><dd>Ornith-1.5-35B-A3B by the Ornith Team</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-ornith"><a href="/projects/ornith-reap/">Ornith-1.5-35B-A3B, REAP-192, mxfp4</a></h3>
-<p>The base model is the Ornith Team's, not mine. My work was compressing it to run on a 24 GB Mac mini, where the plain 4-bit conversion does not fit. I pruned each layer from 256 to 192 experts with REAP, quantised to mxfp4 while keeping the shared expert and router at 8 bits, and lowered the active experts per token from 8 to 7. There was no fine-tuning.</p>
-<dl class="readout">
-<div><dt>decode</dt><dd>49.8<span class="u"> tok/s</span></dd></div>
-<div><dt>weights</dt><dd>14.2<span class="u"> GB</span></dd></div>
-<div><dt>42-task suite, unpruned 3-bit 0.954</dt><dd>0.981</dd></div>
-</dl>
-<p class="limits"><b>Limits.</b> The task suite is finite and English only: coding, math, tool calls, structured output and format checks. Expect some loss on knowledge-heavy tasks. I could not run the bf16 original on any hardware I had, so there is no direct comparison with it. The build is tuned for one user at a time.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/Ornith-1.5-35B-A3B-REAP192-mxfp4-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://arxiv.org/abs/2510.13999" rel="noopener">REAP paper <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-ripple" class="entry" id="ripple">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>public build, experimental</dd></div><div><dt>machine</dt><dd>base M4 Mac mini, 24 GB</dd></div><div><dt>licence</dt><dd>Apache-2.0, inherited</dd></div><div><dt>base</dt><dd>Ripple-65B Preview by Ricursive Intelligence</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-ripple"><a href="https://huggingface.co/mchen04/Ripple-65B-Preview-4bit-MLX" rel="noopener">Ripple-65B Preview, 4-bit, streamed from disk</a></h3>
-<p>The model is Ricursive Intelligence’s. I wrote the MLX port, the 4-bit conversion and a runtime that streams layers from disk, so a 65B model runs inside a 3 GiB memory budget on a 24 GB Mac.</p>
-<dl class="readout">
-<div><dt>decode</dt><dd>0.057<span class="u"> tok/s</span></dd></div><div><dt>prefill</dt><dd>13.2<span class="u"> tok/s</span></dd></div><div><dt>resident memory</dt><dd>3<span class="u"> GiB</span></dd></div>
-</dl>
-<p class="limits"><b>Limits.</b> It is very slow: a short answer can take many minutes. On a Mac shared with other memory-heavy work, long prompts can reach the memory guard. It suits only experiments that accept slow generation.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/Ripple-65B-Preview-4bit-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/ricursiveAI/Ripple-65B-Preview" rel="noopener">original model <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-<li><article aria-labelledby="h-heads" class="entry negative" id="decision-heads">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>negative result, side project</dd></div>
-<div><dt>machine</dt><dd>M4 Mac mini, 24 GB</dd></div>
-<div><dt>licence</dt><dd>none chosen, all rights reserved</dd></div>
-<div><dt>base</dt><dd>frozen Qwen2.5 Instruct, 4-bit</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-heads"><a href="/projects/decision-heads/">Decision heads on a small local model</a></h3>
-<p>Over four days in September 2026 I trained tiny classification heads on top of frozen, 4-bit Qwen2.5 models, to see how well a small local model could read decisions out of documents. Two public repositories hold phases one and two (depth and distillation sweeps) and phase three. On the task families they were trained on, the heads beat the backbone's own zero-shot read-out by 14.8 points. On the six unseen task families I tested, they lost.</p>
-<dl class="readout">
-<div class="off"><dt>six unseen task families, vs zero-shot</dt><dd>−3.25<span class="u"> pts</span></dd></div>
-<div class="off"><dt>workflow suite, zero-shot 0.650</dt><dd>0.582</dd></div>
-<div><dt>20 of 28 layers, latency saved</dt><dd>28<span class="u">%</span></dd></div>
-</dl>
-<p class="limits"><b>Limits.</b> These heads are not production-ready and do not reproduce or match the commercial system I compared against; its published numbers were never run on my hardware. In held-out-task probes, accuracy on the held-out families fell to 0.0063 when two large-label families (150 and 100 labels) were left out, and to 0.594 when two small-label families were. No safety, robustness or calibration testing was done.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/jev-local-lab-decision-heads" rel="noopener">phase 3 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/mchen04/jevlite-decision-heads" rel="noopener">phases 1 and 2 card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-</ol>
-</div>
+<p class="src"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Uncensored-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF" rel="noopener">upstream GGUF <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p></div></details></li>
+</ul>
 </section>
-<section aria-labelledby="h-vision" class="shelf">
-<div class="shell">
-<div class="shelf-head wide">
-<h2 id="h-vision">Image generation</h2>
+<section aria-labelledby="h-other" class="group" id="other">
+<div class="group-head">
+<h2 id="h-other">Two other experiments</h2>
+<p>One didn’t work. The other won an award.</p>
 </div>
-<ol class="log" role="list">
-<li><article aria-labelledby="h-philip" class="entry" id="philip">
-<dl class="entry-meta">
-<div><dt>status</dt><dd>team prototype, 2024</dd></div>
-<div><dt>hardware</dt><dd>AMD ROCm</dd></div>
-<div><dt>award</dt><dd>AMD University Program Award</dd></div>
-</dl>
-<div class="entry-body">
-<h3 id="h-philip"><a href="/projects/philip/">PHiLIP</a></h3>
-<p>Our PHiLIP prototype combines human feedback with image generation using AMD ROCm and PixArt-alpha. It won the AMD University Program Award in the AMD Pervasive AI Developer Contest. The current code has integration limits, which the project page describes.</p>
-<p class="src"><a href="/projects/philip/">Prototype details and sources</a> · <a href="https://www.hackster.io/contests/amd2023#category-1092" rel="noopener">official results <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p>
-</div>
-</article></li>
-</ol>
-</div>
+<ul class="items" role="list">
+<li id="decision-heads"><h3 id="h-heads"><a href="/projects/decision-heads/">Decision heads</a></h3>
+<p class="by">Built on Qwen2.5</p>
+<p>I tried to get a small model to read decisions out of documents. It got better at the kinds of tasks it trained on, and 3.25 points worse on six kinds it hadn’t seen.</p></li>
+<li id="philip"><h3 id="h-philip"><a href="/projects/philip/">PHiLIP</a></h3>
+<p class="by"><a href="https://www.hackster.io/contests/amd2023#category-1092" rel="noopener">AMD University Program Award</a></p>
+<p>A 2024 team prototype that let a person’s feedback steer the images it made. Its page lists the code’s known problems.</p></li>
+</ul>
 </section>
+</div>
+</div>
 </main>
 <footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 </body>

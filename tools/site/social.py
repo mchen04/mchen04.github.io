@@ -2,11 +2,10 @@ import glob
 import hashlib
 import html
 import os
+from pathlib import Path
 import re
 import subprocess
 import tempfile
-
-from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'images', 'social')
@@ -27,9 +26,11 @@ LABELS = {'work': 'Work', 'ml': 'ML & Research', 'projects': 'Projects & Fun', '
 
 
 def shell():
+    if os.environ.get('CHROME'):
+        return os.environ['CHROME']
     paths = glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell'))
     if not paths:
-        raise SystemExit('no headless shell found')
+        raise SystemExit('no headless shell found; set CHROME to a Chrome binary')
     return sorted(paths)[-1]
 
 
@@ -78,9 +79,10 @@ def nb_title(t):
 
 def card_html(title, label, district):
     plate, _, scene, panel, scale, x0, y0 = DISTRICTS[district]
-    font = 'file://' + os.path.join(ROOT, 'fonts', 'cormorant.woff2')
-    art = 'file://' + os.path.join(ROOT, 'world', plate)
-    size = 2400 * scale
+    font = Path(ROOT, 'fonts', 'cormorant.woff2').as_uri()
+    art = Path(ROOT, 'world', plate).as_uri()
+    # The crops are in the middle 2400 units of a 4320-unit banner.
+    size, x0 = 4320 * scale, x0 + 960 * scale
     fs = 200
     kicker = html.escape(f'Michael Chen · {label}')
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -97,32 +99,55 @@ h1{{font:600 {fs}px/1 Cormorant,Georgia,serif;margin:22px 0 0;letter-spacing:-.0
 </style></head><body><div class="card"><div class="bg"></div><div class="panel"></div><div class="copy"><div class="kicker">{kicker}</div><h1>{nb_title(title)}</h1><div class="rule"></div></div><div class="site">michaelluochen.com</div></div><script>document.fonts.ready.then(()=>{{const h=document.querySelector('h1');const s=document.querySelector('.site');let z=parseFloat(getComputedStyle(h).fontSize);const w=()=>{{const r=document.createRange();r.selectNodeContents(h);let m=0;for(const q of r.getClientRects())m=Math.max(m,q.width);return m;}};const fit=()=>{{let z=200;h.style.fontSize=z+'px';while(z>40&&(w()>h.clientWidth||h.getBoundingClientRect().bottom>s.getBoundingClientRect().top-62)){{z-=2;h.style.fontSize=z+'px';}}return z;}};const keep=fit();z=keep;if(h.querySelector('.nb')){{h.classList.add('free');const free=fit();if(keep<free*0.9){{z=free;}}else{{h.classList.remove('free');z=fit();}}}}const lines=()=>{{const r=document.createRange();r.selectNodeContents(h);return new Set([...r.getClientRects()].map(q=>Math.round(q.top))).size;}};const L=lines();if(L>1){{let y=z;while(y>40&&lines()>=L){{y-=2;h.style.fontSize=y+'px';}}if(y>=z*0.88){{z=y;}}else{{h.style.fontSize=z+'px';}}}}h.dataset.fs=z;h.dataset.wide=w().toFixed(1);h.dataset.copy=h.clientWidth;}});</script></body></html>'''
 
 
+def capture(markup):
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, 'preview.html')
+        png = os.path.join(folder, 'preview.png')
+        with open(path, 'w', encoding='utf-8') as handle:
+            handle.write(markup)
+        res = subprocess.run([shell(), '--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630',
+                              '--virtual-time-budget=3000', f'--screenshot={png}', '--dump-dom', Path(path).as_uri()],
+                             check=True, capture_output=True, text=True)
+        with open(png, 'rb') as handle:
+            return handle.read(), res.stdout
+
+
+def render_home():
+    # Home has no separate banner. Use the actual hero, without controls or a time-dependent animation frame.
+    path = os.path.join(ROOT, 'index.html')
+    with open(path, encoding='utf-8') as handle:
+        src = handle.read()
+    with open(os.path.join(ROOT, 'portfolio.css'), encoding='utf-8') as handle:
+        css = handle.read().replace("url('/fonts/", "url('" + Path(ROOT, 'fonts').as_uri() + '/')
+    hero = re.search(r'<section class="hero".*?</section>', src, re.S).group()
+    picture, _ = capture(f'''<!doctype html><meta charset="utf-8"><style>{css}
+        *,*::before,*::after{{animation:none!important;transition:none!important}}
+        .hero{{height:630px}}.hero-copy{{top:16%}}.hero-actions,.grain{{display:none}}
+        </style><main>{hero}</main>''')
+    with open(os.path.join(ROOT, 'og.png'), 'wb') as handle:
+        handle.write(picture)
+    image = f'{SITE}/og.png?v={hashlib.sha256(picture).hexdigest()[:10]}'
+    for key in ('og:image', 'twitter:image'):
+        src = set_meta(src, key, image)
+    with open(path, 'w', encoding='utf-8') as handle:
+        handle.write(src)
+
+
 def render_card(title, label, district):
-    markup = card_html(title, label, district)
-    with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False, encoding='utf-8') as handle:
-        handle.write(markup)
-        path = handle.name
-    with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as handle:
-        png = handle.name
-    res = subprocess.run([shell(), '--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--virtual-time-budget=3000', f'--screenshot={png}', '--dump-dom', 'file://' + path], check=True, capture_output=True, text=True)
-    m = re.search(r'data-fs="([0-9.]+)" data-wide="([0-9.]+)" data-copy="([0-9.]+)"', res.stdout)
-    fs, wide, copy = float(m.group(1)), float(m.group(2)), float(m.group(3))
-    os.unlink(path)
-    with open(png, 'rb') as handle:
-        data = handle.read()
+    from io import BytesIO
+    from PIL import Image
+    data, dom = capture(card_html(title, label, district))
+    m = re.search(r'data-fs="([0-9.]+)" data-wide="([0-9.]+)" data-copy="([0-9.]+)"', dom)
+    fs, wide, copy = map(float, m.groups())
     if len(data) <= MAX_BYTES:
-        os.unlink(png)
         return data, 'png', fs, wide, copy
-    for quality in (92, 86, 80, 74):
-        with tempfile.NamedTemporaryFile(suffix='.jpg', delete=False) as handle:
-            jpg = handle.name
-        Image.open(png).convert('RGB').save(jpg, 'JPEG', quality=quality, optimize=True)
-        with open(jpg, 'rb') as handle:
-            data = handle.read()
-        os.unlink(jpg)
+    image = Image.open(BytesIO(data)).convert('RGB')
+    for quality in (92, 86, 80, 74, 68):
+        jpeg = BytesIO()
+        image.save(jpeg, 'JPEG', quality=quality, optimize=True)
+        data = jpeg.getvalue()
         if len(data) <= MAX_BYTES:
             break
-    os.unlink(png)
     return data, 'jpg', fs, wide, copy
 
 
@@ -180,6 +205,9 @@ def render_page(path):
     filename = f'{slug}.{ext}'
     with open(os.path.join(OUT, filename), 'wb') as handle:
         handle.write(data)
+    other = os.path.join(OUT, f'{slug}.{"jpg" if ext == "png" else "png"}')
+    if os.path.exists(other):
+        os.unlink(other)
     digest = hashlib.sha256(data).hexdigest()[:10]
     image = f'{SITE}/images/social/{filename}?v={digest}'
     scene = DISTRICTS[district][2]
@@ -198,6 +226,7 @@ def render_page(path):
 
 
 def main():
+    render_home()
     os.makedirs(OUT, exist_ok=True)
     keep = set()
     sizes = []

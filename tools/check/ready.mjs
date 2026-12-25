@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
 
 const script = (timeout) => `(async () => {
-  const finite = (a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().endTime !== Infinity;
+  // One tied to the scroll position never ends by itself, and holds still while the page does.
+  const finite = (a) => a.playState === 'running' && a.timeline === document.timeline && a.effect && a.effect.getComputedTiming().endTime !== Infinity;
   const pending = () => document.getAnimations().filter(finite).length;
   if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

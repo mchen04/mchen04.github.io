@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6efe2">
-<title>Why I rebuilt my audiobook PWA as a native iPhone app · Michael Chen</title>
-<meta name="description" content="iOS browser background limits pushed me from Hark PWA to Ollo, a free offline Swift 6 iPhone TTS reader with on-device Core ML voices and sub-8 ms UI.">
+<title>I just wanted to lock my phone · Michael Chen</title>
+<meta name="description" content="My audiobook player only worked if I kept it open. This is what I tried, why I started over with an iPhone app called Ollo, and what I gave up.">
 <meta name="author" content="Michael Chen">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/">
@@ -17,18 +17,18 @@
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/">
-<meta property="og:title" content="Why I rebuilt my audiobook PWA as a native iPhone app">
-<meta property="og:description" content="iOS browser background limits pushed me from Hark PWA to Ollo, a free offline Swift 6 iPhone TTS reader with on-device Core ML voices and sub-8 ms UI.">
-<meta property="og:image" content="https://michaelluochen.com/images/social/from-hark-to-ollo-iphone-tts.jpg?v=97e0f38b5b">
-<meta property="og:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled Why I rebuilt my audiobook PWA as a native iPhone app.">
+<meta property="og:title" content="I just wanted to lock my phone">
+<meta property="og:description" content="My audiobook player only worked if I kept it open. This is what I tried, why I started over with an iPhone app called Ollo, and what I gave up.">
+<meta property="og:image" content="https://michaelluochen.com/images/social/from-hark-to-ollo-iphone-tts.jpg?v=5d6204028f">
+<meta property="og:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled I just wanted to lock my phone.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Why I rebuilt my audiobook PWA as a native iPhone app">
-<meta name="twitter:description" content="iOS browser background limits pushed me from Hark PWA to Ollo, a free offline Swift 6 iPhone TTS reader with on-device Core ML voices and sub-8 ms UI.">
-<meta name="twitter:image" content="https://michaelluochen.com/images/social/from-hark-to-ollo-iphone-tts.jpg?v=97e0f38b5b">
-<meta name="twitter:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled Why I rebuilt my audiobook PWA as a native iPhone app.">
+<meta name="twitter:title" content="I just wanted to lock my phone">
+<meta name="twitter:description" content="My audiobook player only worked if I kept it open. This is what I tried, why I started over with an iPhone app called Ollo, and what I gave up.">
+<meta name="twitter:image" content="https://michaelluochen.com/images/social/from-hark-to-ollo-iphone-tts.jpg?v=5d6204028f">
+<meta name="twitter:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled I just wanted to lock my phone.">
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -40,9 +40,8 @@
 <script src="/portfolio.js"></script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#page","url":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/","name":"Why I rebuilt my audiobook PWA as a native iPhone app","description":"iOS browser background limits pushed me from Hark PWA to Ollo, a free offline Swift 6 iPhone TTS reader with on-device Core ML voices and sub-8 ms UI.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#article","headline":"Why I rebuilt my audiobook PWA as a native iPhone app","description":"iOS browser background limits pushed me from Hark PWA to Ollo, a free offline Swift 6 iPhone TTS reader with on-device Core ML voices and sub-8 ms UI.","datePublished":"2026-12-21","dateModified":"2026-12-21","articleSection":"Books & Web Fiction","keywords":["Books & Web Fiction","Ollo","iPhone TTS","Swift 6","Core ML","offline audiobook reader","Hark","Tech & Building"],"wordCount":826,"inLanguage":"en","image":"https://michaelluochen.com/images/social/from-hark-to-ollo-iphone-tts.jpg?v=97e0f38b5b","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"Why I rebuilt my audiobook PWA as a native iPhone app","item":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#page","url":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/","name":"I just wanted to lock my phone","description":"My audiobook player only worked if I kept it open. This is what I tried, why I started over with an iPhone app called Ollo, and what I gave up.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#article","headline":"I just wanted to lock my phone","description":"My audiobook player only worked if I kept it open. This is what I tried, why I started over with an iPhone app called Ollo, and what I gave up.","datePublished":"2026-12-21","dateModified":"2026-12-24","articleSection":"Books & Web Fiction","keywords":["Books & Web Fiction","Ollo","Hark","iPhone text to speech","offline audiobook reader","native app","Tech & Building"],"wordCount":1194,"inLanguage":"en","image":"https://michaelluochen.com/images/social/from-hark-to-ollo-iphone-tts.jpg?v=5d6204028f","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"I just wanted to lock my phone","item":"https://michaelluochen.com/writing/from-hark-to-ollo-iphone-tts/"}]}]}
 </script>
-<style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -61,57 +60,57 @@
 <main id="top" tabindex="-1">
   <div class="page-head">
     <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing/">Writing</a></li><li><span aria-current="page">Why I rebuilt my audiobook PWA as a native iPhone app</span></li></ol></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing/">Writing</a></li><li><span aria-current="page">I just wanted to lock my phone</span></li></ol></nav>
       <p class="tag"><b>Books &amp; Web Fiction</b></p>
-      <h1 id="article-title">Why I rebuilt my audiobook PWA as a native iPhone app</h1>
+      <h1 id="article-title">I just wanted to lock my phone</h1>
     </div>
   </div>
   <div class="shell">
     <article class="article" aria-labelledby="article-title">
       <p class="meta"><span>By <a href="/about/">Michael Chen</a></span><span>Published <time datetime="2026-12-21">2026-12-21</time></span></p>
-      <p>I rebuilt my audiobook PWA as a native Swift 6 iPhone app—<a href="https://listenollo.com" rel="noopener">Ollo</a>—because iOS Safari suspends background tabs during on-device speech synthesis and caps how smoothly a web reader can stream long books offline. Ollo keeps everything free and local with on-device Core ML voices, zero uploads, and no account or listening limit.</p>
+      <p>In the instructions for Hark, the audiobook player I built for myself, there’s a line that says to keep Hark open until narration finishes. It’s good advice. It’s also a strange thing to ask, because what I like about audiobooks is that I can press play, put the phone away and go do the dishes.</p>
 
-      <p>Back in October, I wrote <a href="/writing/light-novels-audiobook-stack/">about how Bay Area–Riverside drives got me building my own audiobook stack</a>: <a href="/projects/epub-listener/">Epub Listener</a> to turn books into chaptered MP3s, <a href="/projects/kestrel-tts/">Kestrel</a> to speed up speech generation, and <a href="/projects/hark/">Hark</a> as an installable PWA player. That stack got me pretty far. I even wired Kestrel directly into Hark over WebGPU and WASM so my phone could narrate a PDF or EPUB without touching my laptop.</p>
-      <p>Then I actually lived with Hark on my iPhone every day, and the browser walls got annoying fast.</p>
+      <p>I wrote in October about <a href="/writing/light-novels-audiobook-stack/">how that setup started</a>, with long drives and light novels. What I didn’t really get into is that Hark can also make the audio. You give it a PDF or an EPUB, and it reads it aloud right there on the phone, without sending the book anywhere. That was the part that kept bumping into the iPhone.</p>
 
-      <h2>Where the PWA hit a ceiling on iPhone</h2>
-      <p>None of the problems were bugs in Hark’s idea; they were just what happens when you push an iOS Home Screen web app past what WebKit wants a tab to do.</p>
-      <p>The biggest one was backgrounding. On Hark’s own project page I had to write a warning: <i>keep Hark open until narration finishes</i>. Lock your phone or switch to Messages while Kestrel is synthesizing a chapter over WebGPU or WASM, and iOS suspends the tab. On top of that, downloading 41 MB of weights and a 24 MB runtime into browser cache works until iOS decides to evict web storage, and lock-screen media controls on a PWA never feel quite as dependable as a real <code>AVAudioSession</code>.</p>
-      <p>If I’m listening to a 600-chapter web novel while walking or doing dishes, I don’t want to babysit a browser tab. I want to hit play, lock my phone, and forget about it.</p>
+      <h2>What happens when I lock the phone</h2>
+      <p>Hark is a web app. You open it in the browser, add it to your home screen, and most of the time it acts like any other app. If you already have the finished MP3, that’s fine.</p>
+      <p>Making the audio is different, because it keeps the phone busy for a long time. Lock the phone or switch over to Messages, and iOS pauses the page. When the page stops, so does the book.</p>
+      <p>Take a 300-page book. When I worked it out in August, that was about nine and a half hours of audio, and around 100 minutes to make it. (It’s gotten faster since.) If I could walk away, that would be a great deal. But I couldn’t. I’d have to leave the phone on the counter with the screen on for an hour and forty minutes, and not touch it.</p>
 
-      <h2>Hark PWA vs. Ollo on iPhone</h2>
-      <table>
-        <thead>
-          <tr><th scope="col">Area</th><th scope="col">Hark (PWA)</th><th scope="col">Ollo (Native iOS)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Runtime</td><td>WebKit PWA + WebGPU/WASM</td><td>Swift 6, SwiftUI, Core ML</td></tr>
-          <tr><td>Backgrounding</td><td>Must stay open while narrating</td><td>Native iOS audio session and playback</td></tr>
-          <tr><td>Formats</td><td>MP3, EPUB, PDF, DOCX, Markdown, HTML</td><td>PDFs, books, articles, and scanned pages</td></tr>
-          <tr><td>Storage &amp; privacy</td><td>Audio on-device; metadata syncs</td><td>Zero uploads, no account, fully offline</td></tr>
-          <tr><td>Cost / limits</td><td>Self-hosted free</td><td>Free, no listening limit</td></tr>
-        </tbody>
-      </table>
+      <h2>I kept fixing the wait</h2>
+      <p>You don’t need the whole book to start listening. You only need the first bit. So in August I added a button that said <i>Listen while it narrates</i>, and once about 20 seconds of audio was ready, you could press it.</p>
+      <p>I took that button out the same day. The idea was right, but if I’ve added a book, it should be on my shelf, and tapping it should play it. It shouldn’t need a special button because it isn’t finished yet. So the book started showing up in the library right away, with its cover and a little progress bar, and you could tap it and listen while the rest was being made.</p>
+      <p>I still like how that looked. But all it fixed was the waiting. I could start after 20 seconds, and I still couldn’t lock my phone. It also meant Hark was making a book and playing it at the same time, which is a lot of extra parts for something that didn’t solve the problem. In September I took the whole thing out. Now a book is ready when it’s ready, and the instructions say to keep Hark open.</p>
+      <p>There were smaller things too. A web page on an iPhone doesn’t get much warning before it’s paused. In July I measured what that did to my place in a book, and every time I left the app I lost a little over four seconds. I got it down to about a tenth of a second. In November I fixed one where you’d press play from the lock screen and the book would start moving with no sound.</p>
+      <p>I can test for that one, but only up to a point. My tests can tell Hark that the phone was locked. They can’t lock a real phone and listen to whether anything comes out.</p>
+      <p>None of these were huge on their own. But put together, a lot of the work I was doing on Hark was trying to convince an iPhone that a web page was an app.</p>
 
-      <h2>Building Ollo in Swift 6 with Core ML</h2>
-      <p>So I started over in Swift 6 and SwiftUI and built <a href="/projects/ollo/">Ollo</a> (<a href="https://listenollo.com" rel="noopener">listenollo.com</a>). The core rule stayed the same as Hark: if I have a file on my phone—a PDF, an EPUB, a saved article, or a scanned page—read it aloud right on the device. No uploading a 300-hour book to a server, no subscription wall, no account creation, and no monthly word cap.</p>
-      <p>Moving to Core ML for on-device voices changed the feel immediately. Instead of fighting browser memory limits and WASM overhead, the speech pipeline runs natively on Apple Silicon. The other thing I cared a lot about was UI responsiveness. Long books mean huge chapter lists, seek bars, and read-along views, and SwiftUI will happily drop frames if you let main-thread work creep in. I set a strict sub-8 ms interaction budget on the reader controls so scrubbing, opening chapters, and toggling playback stay crisp even on massive books.</p>
+      <h2>So I made it an app</h2>
+      <p><a href="https://listenollo.com" rel="noopener">Ollo</a> is the same idea, started over for the iPhone. You give it a PDF, a book, an article or a photo of a page, and it reads it to you. The voices run on the phone, and your documents stay there or in your own iCloud.</p>
+      <p>The difference is that iOS has a real way for an app to say it’s playing audio, so the audio can keep playing in the background. I press play, lock the phone and put it in my pocket. That’s all I was asking for in the first place.</p>
+      <p>Since I was starting over anyway, I went after the other things that bothered me in the apps I’d used before. I listen fast, and I couldn’t speed them up as much as I wanted, so Ollo goes up to 4×. They’d lag every time I skipped, or stop when I lost signal, because the voice was coming from a server. Here the built-in voice is already on the phone, so there’s nothing to wait for.</p>
+      <p>And I kept one rule from Hark. If the file is on my phone, just read that file.</p>
 
-      <h2>Testing an iPhone app became its own tooling problem</h2>
-      <p>When you’re iterating on a web app, running Playwright tests takes a few seconds. When you’re iterating on a native iOS app with AI coding sessions running in parallel, Xcode and full iOS Simulators will eat a laptop alive.</p>
-      <p>A stock iOS Simulator is heavy enough that spinning up three or four at once turns a MacBook into a space heater. To keep testing fast without locking up my machines, I leaned on two pieces of tooling: <code>simslim</code> for smaller, stripped-down simulators during normal UI test runs (saving full stock simulators for strict timing benchmarks and App Store captures), and a small simulator pool manager (<code>ios-pool</code>) that routes parallel runs to my 24/7 Mac mini first and only spills over to my main MacBook when RAM and load have plenty of headroom.</p>
-      <p>That wasn’t a feature any Ollo user will ever see directly, but it’s the reason I can actually verify UI changes and playback flows across dozens of runs instead of guessing.</p>
+      <h2>What I gave up</h2>
+      <p>I don’t want to make it sound like the app is better at everything, because I had to give some things up.</p>
+      <p>Hark opens from a link. It works on a laptop or an Android phone, and there’s nothing to install. Ollo only runs on an iPhone, and it has to be on iOS 26 or later. For anyone else, going native made it worse, because now it doesn’t exist for them.</p>
+      <p>It’s also slower to work on. I can check a change to Hark in a browser in a few seconds. To check Ollo, I have to start up a simulated iPhone, and a few of those running at once will turn a MacBook into a space heater.</p>
+      <p>Hark’s code is public and Ollo’s isn’t. If you want to see how one of these works, or run your own copy, Hark is the one to look at.</p>
+      <p>Then there’s the account. Listening doesn’t need one, and it’s free with no limit on hours. But if you want to follow along with friends in a book club, Ollo has to know who you are, so that part uses Sign in with Apple. There’s also an optional paid version for themes, icons and charts. All the voices are free, because having to pay for the good ones was one of the things that annoyed me.</p>
 
-      <h2>Still the same rule: fix what annoys me</h2>
-      <p>Hark and Epub Listener still exist and stay open source—if you’re on desktop or Android, a browser PWA is still way easier to open than an iOS app. But for my own daily listening on iPhone, going native solved the exact friction that made me hesitate to hit play on a new book. If you want a free offline iPhone reader with no uploads or account wall, you can check out <a href="https://listenollo.com" rel="noopener">listenollo.com</a>.</p>
+      <h2>Hark is still here</h2>
+      <p>I didn’t shut Hark down. If you’re on a computer or Android, it’s still the one I’d send you to. It’s also still a good player for an audiobook you already have, which is what I built it for.</p>
+      <p>I don’t think starting with a web app was a mistake either. It’s how I found out what I wanted. I just stayed on the wrong part of the problem for a while. I kept making the wait shorter, and what I wanted was to stop holding the phone.</p>
+      <p>Ollo doesn’t need a line about keeping it open.</p>
 
       <section class="sources" aria-label="Sources">
         <h2 id="sources">Sources</h2>
         <ul>
-          <li><a href="https://listenollo.com" rel="noopener">Ollo — free offline iPhone text-to-speech reader</a></li>
-          <li><a href="/projects/ollo/">Ollo project page</a></li>
-          <li><a href="/projects/audiobook-stack/">My audiobook setup (Epub Listener, Kestrel, Hark, Ollo)</a></li>
-          <li><a href="/projects/hark/">Hark PWA project page</a></li>
+          <li><a href="https://listenollo.com" rel="noopener">Ollo</a> and its <a href="/projects/ollo/">project page</a></li>
+          <li><a href="/projects/hark/">Hark project page</a> and <a href="https://github.com/mchen04/hark-audiobook" rel="noopener">source</a></li>
+          <li><a href="https://github.com/mchen04/hark-audiobook/pull/24" rel="noopener">The day the button came and went</a>, <a href="https://github.com/mchen04/hark-audiobook/pull/14" rel="noopener">the lost four seconds</a> and <a href="https://github.com/mchen04/hark-audiobook/pull/31" rel="noopener">the silent lock screen</a></li>
+          <li><a href="https://github.com/mchen04/hark-audiobook/pull/26" rel="noopener">Taking out listening while it narrates</a></li>
+          <li><a href="/projects/audiobook-stack/">How the audiobook pieces fit together</a></li>
           <li><a href="/writing/light-novels-audiobook-stack/">Earlier post: I just wanted something to listen to on the drive</a></li>
         </ul>
       </section>

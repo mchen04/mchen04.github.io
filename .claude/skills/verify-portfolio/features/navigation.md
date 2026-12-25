@@ -1,6 +1,6 @@
 # Navigation and menu
 
-Every page has a header with the site name, the section links, and a menu button that appears at phone width. The menu opens and closes without leaving the page, and the current section is marked.
+Every page has a header with the site name, the section links, and a menu button that appears at phone width. The menu opens and closes without leaving the page, and a gold star marks the current section.
 
 ## Sub-features
 
@@ -33,5 +33,7 @@ Preconditions:
 ## Gotchas
 
 - The menu button and the mobile menu styles depend on the `js` class on `<html>`; with scripts blocked the links are always visible and the button is hidden.
+- At 360 px and narrower the button shows only its icon; its name is still `Menu`.
+- With scripts blocked at phone width the header scrolls away with the page instead of staying on top.
 - The menu only exists below 860 px; at 1440 px `#site-nav` is always visible and `#menu-toggle` is hidden.
 - Clicking a link inside the menu navigates and closes it; use the body for the outside-click check.

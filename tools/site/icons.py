@@ -1,4 +1,5 @@
 import os
+import re
 import struct
 import subprocess
 import tempfile
@@ -8,21 +9,23 @@ SVG = os.path.join(ROOT, 'favicon.svg')
 
 
 def render(size, rounded=True):
-    source = SVG
+    with open(SVG, encoding='utf-8') as handle:
+        markup = handle.read()
+    # rsvg-convert ignores the media query that hides the fine engraving from small tabs.
+    if size < 40:
+        markup = re.sub(r'<g class="fine">.*?</g>', '', markup)
     if not rounded:
-        with open(SVG, encoding='utf-8') as handle:
-            markup = handle.read().replace('rx="7"', 'rx="0"')
-        with tempfile.NamedTemporaryFile('w', suffix='.svg', delete=False, encoding='utf-8') as handle:
-            handle.write(markup)
-            source = handle.name
+        markup = markup.replace('rx="7"', 'rx="0"')
+    with tempfile.NamedTemporaryFile('w', suffix='.svg', delete=False, encoding='utf-8') as handle:
+        handle.write(markup)
+        source = handle.name
     with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as handle:
         path = handle.name
     subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), source, '-o', path], check=True)
     with open(path, 'rb') as handle:
         data = handle.read()
     os.unlink(path)
-    if source != SVG:
-        os.unlink(source)
+    os.unlink(source)
     return data
 
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6efe2">
-<title>What changed after my personal AI setup met real users · Michael Chen</title>
-<meta name="description" content="After my October agent post, I retired my always-on Hermes gateway, added code-enforced approval gates for Mikebot, and moved MichaelRouter to Cloudflare Workers.">
+<title>My AI setup was fine until other people used it · Michael Chen</title>
+<meta name="description" content="What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.">
 <meta name="author" content="Michael Chen">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://michaelluochen.com/writing/personal-ai-setup-real-users/">
@@ -17,18 +17,18 @@
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://michaelluochen.com/writing/personal-ai-setup-real-users/">
-<meta property="og:title" content="What changed after my personal AI setup met real users">
-<meta property="og:description" content="After my October agent post, I retired my always-on Hermes gateway, added code-enforced approval gates for Mikebot, and moved MichaelRouter to Cloudflare Workers.">
-<meta property="og:image" content="https://michaelluochen.com/images/social/personal-ai-setup-real-users.png?v=1b0bc46d70">
-<meta property="og:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled What changed after my personal AI setup met real users.">
+<meta property="og:title" content="My AI setup was fine until other people used it">
+<meta property="og:description" content="What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.">
+<meta property="og:image" content="https://michaelluochen.com/images/social/personal-ai-setup-real-users.jpg?v=e1c4f7bbfc">
+<meta property="og:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled My AI setup was fine until other people used it.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What changed after my personal AI setup met real users">
-<meta name="twitter:description" content="After my October agent post, I retired my always-on Hermes gateway, added code-enforced approval gates for Mikebot, and moved MichaelRouter to Cloudflare Workers.">
-<meta name="twitter:image" content="https://michaelluochen.com/images/social/personal-ai-setup-real-users.png?v=1b0bc46d70">
-<meta name="twitter:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled What changed after my personal AI setup met real users.">
+<meta name="twitter:title" content="My AI setup was fine until other people used it">
+<meta name="twitter:description" content="What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.">
+<meta name="twitter:image" content="https://michaelluochen.com/images/social/personal-ai-setup-real-users.jpg?v=e1c4f7bbfc">
+<meta name="twitter:image:alt" content="An illustrated domed hall with rooftops and a bridge from Michael Chen’s portfolio, titled My AI setup was fine until other people used it.">
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -40,7 +40,7 @@
 <script src="/portfolio.js"></script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page","url":"https://michaelluochen.com/writing/personal-ai-setup-real-users/","name":"What changed after my personal AI setup met real users","description":"After my October agent post, I retired my always-on Hermes gateway, added code-enforced approval gates for Mikebot, and moved MichaelRouter to Cloudflare Workers.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article","headline":"What changed after my personal AI setup met real users","description":"After my October agent post, I retired my always-on Hermes gateway, added code-enforced approval gates for Mikebot, and moved MichaelRouter to Cloudflare Workers.","datePublished":"2026-12-21","dateModified":"2026-12-21","articleSection":"Tech & Building","keywords":["Tech & Building","AI agents","Mikebot","Fly Sprites","MichaelRouter","Cloudflare Workers","approval gates"],"wordCount":770,"inLanguage":"en","image":"https://michaelluochen.com/images/social/personal-ai-setup-real-users.png?v=1b0bc46d70","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"What changed after my personal AI setup met real users","item":"https://michaelluochen.com/writing/personal-ai-setup-real-users/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page","url":"https://michaelluochen.com/writing/personal-ai-setup-real-users/","name":"My AI setup was fine until other people used it","description":"What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article","headline":"My AI setup was fine until other people used it","description":"What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.","datePublished":"2026-12-21","dateModified":"2026-12-24","articleSection":"Tech & Building","keywords":["Tech & Building","AI agents","Splitsies","Mikebot","MichaelRouter","approval gates"],"wordCount":1260,"inLanguage":"en","image":"https://michaelluochen.com/images/social/personal-ai-setup-real-users.jpg?v=e1c4f7bbfc","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"My AI setup was fine until other people used it","item":"https://michaelluochen.com/writing/personal-ai-setup-real-users/"}]}]}
 </script>
 </head>
 <body>
@@ -60,45 +60,59 @@
 <main id="top" tabindex="-1">
   <div class="page-head">
     <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing/">Writing</a></li><li><span aria-current="page">What changed after my personal AI setup met real users</span></li></ol></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/writing/">Writing</a></li><li><span aria-current="page">My AI setup was fine until other people used it</span></li></ol></nav>
       <p class="tag"><b>Tech &amp; Building</b></p>
-      <h1 id="article-title">What changed after my personal AI setup met real users</h1>
+      <h1 id="article-title">My AI setup was fine until other people used it</h1>
     </div>
   </div>
   <div class="shell">
     <article class="article" aria-labelledby="article-title">
       <p class="meta"><span>By <a href="/about/">Michael Chen</a></span><span>Published <time datetime="2026-12-21">2026-12-21</time></span></p>
-      <p>The biggest change to my personal AI setup since October is that other people started using parts of it, which broke every assumption that only worked when I was the sole user. I retired my always-on Hermes gateway, moved heavy coding runs into isolated worktrees and ephemeral Fly Sprites, put code-enforced owner approval gates in front of my friend-group bot, and rebuilt <a href="/projects/michael-router/">MichaelRouter</a> on Cloudflare Workers with automatic fallback routing.</p>
+      <p>For a while, the only person who could confuse my AI setup was me. If it misread what I wanted, I knew what I’d meant. If something went to the wrong place, I was there to notice. Then my friends started using parts of it, and it turned out that a lot of it had only been working because I was careful with it.</p>
 
-      <p>In <a href="/writing/three-types-agent-work/">Scripts, Orchestrators, and Worker Sessions</a>, I wrote about running a locally patched Hermes agent as the hub for everything. The three-category split—scripts, orchestrators, worker sessions—still holds up. What didn’t hold up was the plumbing underneath it once I had multiple real tasks running at once and friends poking at my apps and bot.</p>
+      <p>In October I wrote that <a href="/writing/three-types-agent-work/">agent work comes down to three things</a>: scripts, orchestrators and worker sessions. I still think that’s true. What I hadn’t really thought about was who would be on the other end.</p>
 
-      <h2>Retiring the always-on Hermes gateway</h2>
-      <p>An always-on local gateway sounds neat until you actually maintain it. Keeping one long-lived service patched, synced, and babysitting coding sessions on the same Mac I use for everything else meant random state drift and local resource contention. In mid-December I finally retired the old Hermes gateway service.</p>
-      <p>Now every coding task runs in its own isolated git worktree, and anything Linux-compatible—builds, test suites, browser checks, parallel fan-outs—gets offloaded to disposable Fly Sprites instead of chewing up my Macs. Only macOS and iOS work (Xcode, simulators, Apple-only tooling) stays on local hardware. Spinning up a clean Linux sandbox, running the suite, pulling the artifacts back, and destroying the sandbox is way calmer than debugging why a local daemon got wedged at 2 AM.</p>
+      <h2>Show it a receipt</h2>
+      <p>The best example I have is a receipt. <a href="/projects/splitwisest/">Splitsies</a> is the app I made for keeping track of who owes whom, and in December I added an AI chat to it, for one group first. You send it a photo of the bill, tell it who was there, and it writes up the expense for you.</p>
+      <p>Say four people go to dinner and it comes to $84. You send the photo, and the AI drafts an $84 expense split four ways. It can’t save that by itself. You look at the draft, change whatever it got wrong and press confirm, and the part that saves it is ordinary code.</p>
+      <p>That sounds safe. The AI suggests, a person decides. But there’s a gap in it, because the draft can change while you’re looking at it. Maybe you’ve sent one more message, and the AI has rewritten the split. The button on your screen is still sitting under the old draft. If you press it, what exactly did you agree to?</p>
+      <p>So now every draft has a revision number, and pressing confirm also says which one you were looking at. If the draft has moved on, the app won’t save it, and you have to look again. It’s a very boring fix, and I think it matters more than anything I could have written in the prompt.</p>
+      <p>Then I got it wrong in the other direction. I’d told the AI not to state an amount unless it came from the group’s saved records, because I didn’t want it making up who owes what. It followed that a little too well. If you showed it a new receipt, it wouldn’t read you the prices, because the receipt wasn’t a saved record yet.</p>
+      <p>I had to spell out the difference. A price printed on a receipt is something it can read to you. What someone owes is something it has to look up. That was obvious to me, so I never thought to say it.</p>
 
-      <h2>Putting Mikebot in front of friends</h2>
-      <p>When you’re the only person talking to your agent, you can get away with sloppy boundaries because you already know what you meant to allow. The second you put a bot—what my friends call Mikebot—into a group chat and connect it to a public <a href="/projects/feedback/">Feedback board</a> (<a href="https://mchen-feedback.vercel.app" rel="noopener">mchen-feedback.vercel.app</a>) for bug reports and feature requests, prompt instructions stop being a security boundary.</p>
-      <p>Friends will immediately test what the bot can do, accidentally or on purpose. Relying on a system prompt that says “only do sensitive things for Michael” is asking for trouble. So the rule became simple: anything that touches state, runs a privileged tool, or acts outside a tight read-only lane goes through code-enforced owner approval gates and plugin guards, not model judgment. The model can propose or draft; deterministic code checks who asked and blocks execution until an explicit owner approval clears.</p>
-      <p>That actually ties straight back to what I wrote in October about constraining AI calls to fixed choices and letting code act on the result. Putting real users in front of the system just forced me to stop cutting corners on it.</p>
+      <h2>Asking nicely isn’t a rule</h2>
+      <p>I also have a bot in our group chat. My friends call it Mikebot.</p>
+      <p>When I’m the only one talking to an agent, I can get away with putting the rules in the prompt. Something like, only do the sensitive stuff for Michael. In a group chat that’s asking for trouble. People are going to poke at it to see what it does, and even if nobody’s trying to, a joke can look a lot like an instruction.</p>
+      <p>So that decision isn’t the bot’s anymore. It can suggest something or draft it. If it would change anything, regular code checks who asked, and it stops there until I approve it. The AI doesn’t get to guess whether I’d be fine with it.</p>
+      <p>I’d already written the idea down in October. Let the AI pick from a fixed set of answers, then let code act on the pick. I’m apparently better at giving that advice than following it on my own stuff.</p>
+      <p>So now I’m the slow part. If I don’t answer, it waits.</p>
 
-      <h2>Moving MichaelRouter to Cloudflare Workers</h2>
-      <p>As more of my apps and tools started calling LLMs—receipt parsing in <a href="/projects/splitwisest/">Splitsies</a>, quick classification scripts, personal workflows—I got tired of provider hiccups breaking things mid-request. So I moved <a href="/projects/michael-router/">MichaelRouter</a> onto Cloudflare Workers with Neon PostgreSQL over HTTP for shared state.</p>
-      <p>The gateway speaks OpenAI-compatible <code>/v1/chat/completions</code>, plus <code>/v1/responses</code>, <code>/v1/decisions</code>, and <code>/v1/images/generations</code>, translating into Anthropic’s Messages API (streaming, tool calls, and images included) and enforcing a zero-price guard on free OpenRouter models. The feature I lean on most now is requesting <code>automatic</code>: on availability, rate-limit, or quota errors, it falls back across Claude, GPT, and included models before any bytes are committed to the client. Provider keys stay encrypted, optional secondary keys retry exhausted-credit errors once, and a small owner-only <code>mrouter</code> CLI handles health checks, cost tracking, and recent error logs.</p>
+      <h2>A backup that didn’t know when to step in</h2>
+      <p>My apps don’t call the AI companies directly. They go through <a href="/projects/michael-router/">MichaelRouter</a>, so there’s one place for the keys and the limits. If an app asks for <code>automatic</code>, it tries Claude first and moves to another company’s model when that one’s down or I’ve hit a limit.</p>
+      <p>In December I found a case it missed, and it was a pretty important one. When an Anthropic account runs low on credit, the error that comes back is a 400. That normally means the request itself was bad, and the router stops on those on purpose. If I’ve sent something broken, sending it to two more companies just gets me two more errors.</p>
+      <p>So the backup was refusing to step in at one of the times I’d actually want it.</p>
+      <p>I could have let it move on after any 400, but then it would quietly cover up my own mistakes. I went with something narrower. It looks for that one message about the credit balance, word for word, and every other 400 still stops. It’s not pretty. If they ever reword the message, it’ll break again. I’d still rather have that than not know when my own code is wrong.</p>
+      <p>That same week I moved the router to a different host. If I were the only one using it, I’d have changed the address and fixed whatever broke. Instead the old address still works, and it passes everything along to the new one. The people I’ve given access to have a password that lets them use the models and nothing else. The settings are behind mine.</p>
 
-      <h2>Cleaning up the public skills repo</h2>
-      <p>In October I linked my skills repo as a rough public copy of my Hermes skills. Since then I went through and manually generalized and cleaned 21 engineering skills in <a href="/projects/my-public-ai-skills/">my-public-ai-skills</a>—covering debugging, independent code review, test pruning, Git conflict resolution, safe pushes, and browser verification—with all personal context and machine-specific wiring stripped out, plus offline helper tests and routing eval scripts.</p>
+      <h2>Turning off the thing in the middle</h2>
+      <p>In October, everything ran through Hermes, an agent I kept on all day, on the same Mac I use for everything else. I’d patched it a lot. In the middle of December I turned that off.</p>
+      <p>I like the idea of one program that’s always there. Keeping it there was another job. It had to be patched and synced, it held on to old state, and it was competing for the same computer as the work it was managing. When it got stuck, I’d be debugging my assistant instead of doing the thing I’d asked it to do.</p>
+      <p>Now each coding task gets its own copy of the project. Anything that can run on Linux gets a temporary machine that’s deleted at the end, and my Macs are left for the things that have to be on a Mac, like iPhone apps.</p>
+      <p>It’s not free. A new machine starts out knowing nothing, so every task has to set itself up first. But when something goes wrong, I can throw the whole thing away and start again, and I know nothing else was leaning on it.</p>
 
-      <h2>What still holds from October</h2>
-      <p>The core idea from <a href="/writing/three-types-agent-work/">my October post</a> and <a href="/writing/how-much-orchestration/">my orchestration notes</a> hasn’t changed: use the least AI possible, push repeatable work into deterministic scripts, and keep inspection easy. What changed in November and December was treating my personal setup like real software with real users—isolated sandboxes instead of one pet daemon, code guards instead of prompt wishes, and fallback routing when an upstream API has a bad afternoon.</p>
+      <h2>What I’d keep from October</h2>
+      <p>I still think the first question is whether you need AI for something at all. In October, most of my reason was cost, because a script doesn’t use any tokens. I’d add another reason now. A script does the same thing no matter who’s asking.</p>
+      <p>I also still want what I described in <a href="/writing/how-much-orchestration/">the orchestration post</a>, one place to talk and a way to see what actually happened. That goes for my friends too. If something of mine breaks for them, there’s <a href="/projects/feedback/">a public board</a> for it now, so it doesn’t get lost in the group chat.</p>
+      <p>I’m still the one most likely to confuse it. I’m just not the only one anymore, so being careful has to be the code’s job too.</p>
 
       <section class="sources" aria-label="Sources">
         <h2 id="sources">Sources</h2>
         <ul>
+          <li>Splitsies: <a href="https://github.com/mchen04/splitwisest/pull/39" rel="noopener">confirming the draft you saw</a> and <a href="https://github.com/mchen04/splitwisest/pull/61" rel="noopener">letting it read a receipt</a></li>
+          <li>MichaelRouter: <a href="/projects/michael-router/">project page</a>, <a href="https://github.com/mchen04/michael-router" rel="noopener">source</a> and <a href="https://github.com/mchen04/michael-router/commit/6b67d815d6" rel="noopener">the low-credit fix</a></li>
+          <li><a href="https://mchen-feedback.vercel.app" rel="noopener">The feedback board</a> and its <a href="/projects/feedback/">project page</a></li>
           <li><a href="/writing/three-types-agent-work/">Earlier post: Scripts, Orchestrators, and Worker Sessions</a></li>
           <li><a href="/writing/how-much-orchestration/">Earlier post: How much orchestration do I actually need?</a></li>
-          <li><a href="/projects/michael-router/">MichaelRouter project page</a> and <a href="https://github.com/mchen04/michael-router" rel="noopener">GitHub repository</a></li>
-          <li><a href="/projects/my-public-ai-skills/">Public AI Skills project page</a> and <a href="https://github.com/mchen04/my-public-ai-skills" rel="noopener">GitHub repository</a></li>
-          <li><a href="/projects/feedback/">Feedback board project page</a> (<a href="https://mchen-feedback.vercel.app" rel="noopener">mchen-feedback.vercel.app</a>)</li>
         </ul>
       </section>
     </article>
