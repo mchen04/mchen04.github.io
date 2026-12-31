@@ -359,26 +359,6 @@ footer a:hover{color:#ffd28f}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px}
 
 .page-head.illustrated::before{content:none;--plate:none}
-.page-ml .page-head.illustrated::after{content:none}
-/* The last stair sits on the existing rail; only the harbor behind it has parallax. */
-.hero>.story{position:absolute;inset:auto 0 0;height:50%;pointer-events:none}
-.hero>.story>[role=img]{top:auto;bottom:20%;margin-inline:auto;height:80%;width:min(100%,133.3333cqh);background-color:transparent;background-size:100% auto}
-.hero>.story button{pointer-events:auto}
-.is-blueprint>.story{display:none}
-:is(.page-work,.page-ml,.page-projects,.page-about,.page-lost) .story button{top:5px;bottom:auto}
-/* Keep the light, not the full-sky repaints, behind the clock and the mapmaker. */
-.hero .world .rays,.hero .world .glow,.hero .world .sky::after{animation:none}
-html:not(.js) .world :is([class],.airship svg),.hero:not(.is-blueprint):has(>.story>button:not([aria-label^="Pause"])) .world :is([class],.airship svg){animation-play-state:paused!important}
-@media(min-width:701px) and (max-width:1100px) and (aspect-ratio>1),(aspect-ratio>1) and (max-aspect-ratio:6/5){.hero>.story{left:28%}}
-@media(min-width:1101px) and (max-height:700px){
-  .hero>.story{height:40%}
-  .hero>.story>[role=img]{height:75%;width:125cqh;bottom:25%}
-}
-@media(max-width:700px),(max-aspect-ratio:1/1){
-  .hero>.story{height:min(40vw,calc(var(--scene) * .46),calc(60vw - var(--scene) * .144 - 10px));bottom:calc(var(--scene) * .075);overflow:visible}
-  .hero>.story>[role=img]{margin-inline:0;width:166.6667cqh;left:max(0px,calc(50% - var(--scene) * .56));height:100%;bottom:0;overflow:hidden}
-  .hero>.story button{bottom:calc(3px - var(--scene) * .075)}
-}
 footer.illustrated,.night footer.illustrated{background-image:none}
 footer.illustrated::after{height:clamp(18px,2vw,32px)}
 footer>.story{position:absolute;inset:0 0 auto;height:calc(max(100vw,1100px) / 4)}

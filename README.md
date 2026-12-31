@@ -57,14 +57,14 @@ sitemap's `lastmod`. `python3 tools/site/posts.py check` changes nothing and fai
 ## The illustrated world
 
 The illustration generator lives in [tools/world/](tools/world/). Run `node tools/world/build.mjs` after
-changing the shared SVG illustrations. To rebuild one pair of posters, use `node tools/world/build.mjs --story writing`
-with the browser from Checks installed. Substitute `home`, `work`, `ml`, `projects`, `about` or `lost` for the other entrances. The generator opens and closes its own blank session. Use the same browser version
+changing the shared SVG illustrations. To rebuild the Writing posters, use `node tools/world/build.mjs --story writing`
+with the browser from Checks installed. It opens and closes its own blank session. Use the same browser version
 when comparing the seeded WebP output.
 
-- `posters.mjs`: renders the same scene function as the live player, at the opening and still poses.
+- `posters.mjs`: renders the same standalone scene function as the live player, at the opening and still poses.
 - `kit.mjs`: palettes and building blocks (buildings, skylines, clouds, the clock tower, ornaments).
 - `hero.mjs`: the home scene, written into the `<!-- world:hero -->` block of `index.html`.
-- `plates.mjs`: the shared district illustrations, written to [world/](world/).
+- `plates.mjs`: one animated banner per section, written to [world/](world/).
 - `cupola.mjs`, `observatory.mjs`: the hilltop observatory and its night, drawn apart because both are intricate.
 - `motion.mjs`: how things move. `turn`, `show` and `move` take a list of `[second, pose]` on one clock.
 - `night.mjs`: the night palette. The build writes night banners and the hero's night colours.
@@ -73,19 +73,12 @@ The build also writes a `-still.svg` copy of every SVG banner and swaps them in 
 (`/* world:still */`), because browsers do not pass that setting into background images. Motion follows
 one wind (left to right) and one light source per scene. Hero animations pause off screen.
 
-The six city entrances use [the same player](world/player.js) as Writing. Each loads only its own pair
-and [the shared drawing tools](world/stories/atlas.js). A mapmaker draws the crossing on Home, two
-paint crews leave room for a gangway on Work, and a folded chart hides a star on ML. A one-seat boat
-becomes a lunch outing on Projects, a student makes room in a full lecture hall on About, and a stray
-brings the sign painter a way home on the missing page. The foreground on Home is transparent over the
-existing clockwork, and steps out of the way in Blueprint.
-
 Motion tells a short story, a different one in each place:
 
 - One clock per place. Every gesture in a chain is timed on it, so a cause always comes just before its answer.
 - Home: the bells strike, rings cross the water, boats rock and birds lift, a lamp flashes back, the
   telescope catches it and passes a spark along. In Blueprint a drafting line sweeps once and the gear train shows.
-- The shared district plates remain available for detail pages and share art. Works: the passing train drives the signal and the smithy. Observatory: the telescope follows a comet.
+- Works: the passing train drives the signal and the smithy. Observatory: the telescope follows a comet.
   Market: one gust crosses the stalls in order. Library: a page drifts from the shelf down to a boat.
   About: bells, water rings and a lamp answered from a boat. 404: a crane tries the clock in its socket.
   Dusk, at the foot of pages without their own ending: a traveller trims the terrace lamps, the last one rings the tower bell, and
@@ -127,7 +120,6 @@ Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROW
 - `node tools/check/theme.mjs [--root <dir>]`: theme and browser color through first paint, changes, reload and Back.
 - `node tools/check/frames.mjs <out-dir> [base] [--theme day|night] [--reduced] [--width 1440] [--paths /a,/b]`: screenshots of every page's top and bottom, waiting for fonts and finite animations to settle.
 - `node tools/check/motion.mjs <out-dir> [base] [--paths …] [--width 1440] [--theme day|night] [--frames 8] [--gap 400]`: numbered banner and footer frames per page.
-- `node tools/check/entrances.mjs`: verify the six pairs of stills, action crops, stair contacts and the painter’s crossing behind the post.
 - `node tools/check/writing.mjs`: check the writer's six planted steps and the column and bridge masks at both widths by day and night.
 - `node tools/check/worlddiff.mjs <baseline-rev>`: fails when a still plate loses or changes a shape except the reviewed allowances in the script.
 
