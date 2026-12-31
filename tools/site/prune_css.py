@@ -3,8 +3,6 @@ import re
 import subprocess
 import sys
 
-CSS = 'portfolio.css'
-css = open(CSS).read()
 html = ' '.join(open(f).read() for f in subprocess.check_output(['git', 'ls-files', '*.html']).decode().split())
 code = open('portfolio.js').read() + ''.join(open(f'tools/world/{f}').read() for f in ('hero.mjs', 'kit.mjs', 'plates.mjs', 'night.mjs'))
 code += ''.join(open(f).read() for f in glob.glob('world/*.js'))
@@ -35,16 +33,21 @@ def prune(block):
     return re.sub(r'([^{}@/][^{}]*?)\{([^{}]*)\}', rule, block)
 
 
-out = prune(css)
-animations = set()
-for decl in re.findall(r'animation(?:-name)?\s*:\s*([^;}]*)', out):
-    animations.update(re.findall(r'[A-Za-z][\w-]*', decl))
-for name in re.findall(r'@keyframes\s+([\w-]+)', out):
-    if name not in animations and not re.search(r'\b' + re.escape(name) + r'\b', html + code + helpers):
-        out = re.sub(r'@keyframes\s+' + re.escape(name) + r'\s*\{(?:[^{}]|\{[^{}]*\})*\}', '', out)
-removed = len(css) - len(out)
+removed = 0
+for path in ('portfolio.css', 'tools/world/harbor.css'):
+    css = open(path).read()
+    out = prune(css)
+    animations = set()
+    for decl in re.findall(r'animation(?:-name)?\s*:\s*([^;}]*)', out):
+        animations.update(re.findall(r'[A-Za-z][\w-]*', decl))
+    for name in re.findall(r'@keyframes\s+([\w-]+)', out):
+        if name not in animations and not re.search(r'\b' + re.escape(name) + r'\b', html + code + helpers):
+            out = re.sub(r'@keyframes\s+' + re.escape(name) + r'\s*\{(?:[^{}]|\{[^{}]*\})*\}', '', out)
+    removed += len(css) - len(out)
+    if '--check' not in sys.argv and out != css:
+        with open(path, 'w') as handle:
+            handle.write(out)
 if '--check' in sys.argv:
     print('unused CSS bytes:', removed)
     sys.exit(1 if removed else 0)
-open(CSS, 'w').write(out)
 print('removed', removed, 'bytes of unused CSS')

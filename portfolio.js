@@ -131,11 +131,16 @@ ready(function(){
   new ResizeObserver(measureHeader).observe(header);
   measureHeader();
 
-  import('/world/play.js').catch(function(error){console.warn('Using the original illustrations',error);});
+  var reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  function play(){
+    import('/world/play.js').catch(function(error){console.warn('Using the original illustrations',error);});
+  }
+  // Once loaded, the player handles further preference changes itself.
+  if(reduced.matches) reduced.addEventListener('change',play,{once:true});
+  else play();
 
   var world=document.querySelector('.world');
   if(world){
-    var reduced=matchMedia('(prefers-reduced-motion:reduce)');
     var fine=matchMedia('(hover:hover) and (pointer:fine)');
     var layers=Array.from(world.querySelectorAll('.layer[data-depth]')).map(function(layer){
       return {el:layer,depth:Number(layer.dataset.depth)};
@@ -344,12 +349,14 @@ ready(function(){
   });
 });
 
-// The footer's picture is the largest on every page and usually the last one seen, and a browser reads a
-// whole picture before it paints anything, so it is asked for once the first view is up, unless it fills
-// a good part of that view itself.
-document.documentElement.classList.add('opening');
-(function(){
-  var opened=function(){document.documentElement.classList.remove('opening');};
-  ready(function(){if(document.querySelector('footer').getBoundingClientRect().top<innerHeight*.8) opened();});
-  requestAnimationFrame(function(){setTimeout(opened);});
-})();
+// Give the CSS picture a head start on the moving terrace, even if the player fails to load.
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('opening');
+  ready(function(){
+    new IntersectionObserver(function(entries,observer){
+      if(!entries.some(function(entry){return entry.isIntersecting;})) return;
+      observer.disconnect();
+      document.documentElement.classList.remove('opening');
+    },{rootMargin:'800px 0px'}).observe(document.querySelector('footer'));
+  });
+}

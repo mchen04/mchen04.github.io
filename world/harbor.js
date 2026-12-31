@@ -188,12 +188,13 @@ function bay(root, water) {
   ].map(([x, y, w, h], i) => {
     const n = line(water, '', i === 4 ? white : honey, 1.8);
     return (t, center = x, strength = 0.46) => {
+      const gust = breeze(t, 16, center, y);
       let marks = '';
       for (let j = 0; j < 11; j++) {
         const q = j / 11,
           u = (t / 4 - q) * tau + i + j * 0.18,
           length = w * (0.35 + 0.56 * q) * (0.68 + 0.3 * sin(2 * u));
-        const dx = q * (sin(u) * w * 0.38 + breeze(t, 16, center, y) * 10);
+        const dx = q * (sin(u) * w * 0.38 + gust * 10);
         marks += `M${center + dx - length / 2} ${y + q * h + sin(u + 2) * 1.4}h${length}`;
       }
       stroke(n, marks);

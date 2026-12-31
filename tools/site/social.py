@@ -119,6 +119,7 @@ def render_home():
         src = handle.read()
     with open(os.path.join(ROOT, 'portfolio.css'), encoding='utf-8') as handle:
         css = handle.read().replace("url('/fonts/", "url('" + Path(ROOT, 'fonts').as_uri() + '/')
+    css += Path(ROOT, 'tools', 'world', 'harbor.css').read_text(encoding='utf-8')
     hero = re.search(r'<section class="hero".*?</section>', src, re.S).group()
     picture, _ = capture(f'''<!doctype html><meta charset="utf-8"><style>{css}
         *,*::before,*::after{{animation:none!important;transition:none!important}}

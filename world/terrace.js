@@ -251,16 +251,17 @@ function skyline(stage) {
     flag.style.transform = 'var(--wind)';
   }
   // Let neighbouring rooms wake together, using the first window of each building.
-  const rooms = all(district, '.pl-rooms').map((node) => {
-    const { x, y } = node.getPointAtLength(0);
-    const start = (x * 0.71 + y * 0.11) % 36;
-    const light = glow(district, x + 2, y + 2, 12, 13);
-    return (t) => {
-      const u = (t - start + 36) % 36;
-      alpha(node, 0.09 + 0.91 * pulse(u, 0, 0.34, 21, 22));
-      alpha(light, 0.32 * pulse(u, 0, 0.34, 0.5, 4));
-    };
-  });
+  const rooms = all(district, '.pl-rooms')
+    .map((node) => ({ node, point: node.getPointAtLength(0) }))
+    .map(({ node, point: { x, y } }) => {
+      const start = (x * 0.71 + y * 0.11) % 36;
+      const light = glow(district, x + 2, y + 2, 12, 13);
+      return (t) => {
+        const u = (t - start + 36) % 36;
+        alpha(node, 0.09 + 0.91 * pulse(u, 0, 0.34, 21, 22));
+        alpha(light, 0.32 * pulse(u, 0, 0.34, 0.5, 4));
+      };
+    });
   const smoke = group(district);
   alpha(smoke, 0.52);
   const plumes = all(district, '.pl-stack')

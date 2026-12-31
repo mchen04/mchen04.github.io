@@ -19,8 +19,13 @@ export function keys(t, poses) {
   return poses.at(-1)[1];
 }
 
+// A resting pose can last hundreds of frames. Rewriting even an identical path asks SVG to parse it again.
+function set(node, key, value) {
+  const text = String(value);
+  if (node.getAttribute(key) !== text) node.setAttribute(key, text);
+}
 export function attr(node, values) {
-  for (const key in values) node.setAttribute(key, values[key]);
+  for (const key in values) set(node, key, values[key]);
   return node;
 }
 export function svg(parent, tag, values, before = null) {
@@ -41,9 +46,9 @@ export const path = (p, d, fill, stroke = 'none', w = 1) =>
 export const line = (p, d, ink, w) => path(p, d, 'none', ink, w);
 export const circle = (p, cx, cy, r, fill) => svg(p, 'circle', { cx, cy, r, fill });
 export const ellipse = (p, cx, cy, rx, ry, fill) => svg(p, 'ellipse', { cx, cy, rx, ry, fill });
-export const stroke = (p, d) => p.setAttribute('d', d);
-export const alpha = (n, a) => n.setAttribute('opacity', clamp(a));
-export const transform = (n, value) => n.setAttribute('transform', value);
+export const stroke = (p, d) => set(p, 'd', d);
+export const alpha = (n, a) => set(n, 'opacity', clamp(a));
+export const transform = (n, value) => set(n, 'transform', value);
 export function tx(n, x = 0, y = 0, r = 0, sx = 1, sy = sx) {
   transform(n, `translate(${x} ${y}) rotate(${r}) scale(${sx} ${sy})`);
 }
