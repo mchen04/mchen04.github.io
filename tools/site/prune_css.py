@@ -33,15 +33,18 @@ def prune(block):
     return re.sub(r'([^{}@/][^{}]*?)\{([^{}]*)\}', rule, block)
 
 
+# A keyframe's generated copy on home is not a reference to it.
+references = re.sub(r'<!-- world:style -->.*?<!-- /world:style -->', '', html, flags=re.S) + code + helpers
+styles = {path: open(path).read() for path in ('portfolio.css', 'tools/world/harbor.css')}
+pruned = {path: prune(css) for path, css in styles.items()}
+animations = set()
+for decl in re.findall(r'animation(?:-name)?\s*:\s*([^;}]*)', '\n'.join(pruned.values())):
+    animations.update(re.findall(r'[A-Za-z][\w-]*', decl))
 removed = 0
-for path in ('portfolio.css', 'tools/world/harbor.css'):
-    css = open(path).read()
-    out = prune(css)
-    animations = set()
-    for decl in re.findall(r'animation(?:-name)?\s*:\s*([^;}]*)', out):
-        animations.update(re.findall(r'[A-Za-z][\w-]*', decl))
+for path, out in pruned.items():
+    css = styles[path]
     for name in re.findall(r'@keyframes\s+([\w-]+)', out):
-        if name not in animations and not re.search(r'\b' + re.escape(name) + r'\b', html + code + helpers):
+        if name not in animations and not re.search(r'\b' + re.escape(name) + r'\b', references):
             out = re.sub(r'@keyframes\s+' + re.escape(name) + r'\s*\{(?:[^{}]|\{[^{}]*\})*\}', '', out)
     removed += len(css) - len(out)
     if '--check' not in sys.argv and out != css:

@@ -33,7 +33,15 @@ function ready(run){
   else run();
 }
 
+// The introduction can be interactive while the city is still arriving. Replay a press
+// only after the full scene and its controls are ready.
+function holdBlueprint(event){
+  var button=event.target.closest('.blueprint-toggle');
+  if(button) document.addEventListener('DOMContentLoaded',function(){button.click();},{once:true});
+}
+document.addEventListener('click',holdBlueprint);
 ready(function(){
+  document.removeEventListener('click',holdBlueprint);
   var header=document.querySelector('.masthead');
   var root=document.documentElement;
   var timeToggle=document.createElement('button');

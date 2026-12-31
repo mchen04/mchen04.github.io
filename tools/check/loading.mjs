@@ -18,18 +18,31 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   assert.deepEqual(resources().filter(p => p.startsWith('/world/dusk')), []);
   scrollToFooter();
   ab('wait', 'footer>.illustration');
-  assert.ok(read(`document.querySelector('footer>.illustration').shadowRoot.querySelector('svg')
-    .getAnimations({subtree:true}).some(a => a.playState === 'running')`));
 
   ab('set', 'media', 'dark', 'reduced-motion');
   try {
     ab('open', base + '/?time=night');
     scrollToFooter();
-    ab('wait', '--fn', `performance.getEntriesByType('resource').some(e => e.name.endsWith('/world/dusk-night-still.svg'))`);
+    ab('wait', '--fn', `getComputedStyle(document.querySelector('footer')).backgroundImage !== 'none'`);
+    const still = read(`(async () => {
+      const image = new Image();
+      image.src = '/world/dusk-night-still.svg';
+      await image.decode();
+      return getComputedStyle(document.querySelector('footer')).backgroundImage.includes(image.src);
+    })()`);
+    assert.ok(still, 'footer did not use the still night scene');
     assert.deepEqual(resources().filter(p => p.startsWith('/world/') && p.endsWith('.js')), []);
   } finally {
     ab('set', 'media', 'light');
   }
   ab('wait', 'footer>.illustration');
+  assert.ok(read(`(async () => {
+    const clock = document.querySelector('footer>.illustration').shadowRoot.querySelector('svg')
+      .getAnimations({subtree:true}).find(a => a.effect.getTiming().iterations === Infinity);
+    await clock.ready;
+    const start = clock.currentTime;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return clock.currentTime > start;
+  })()`), 'footer did not resume');
   console.log(`${width}px: deferred footer, moving and still scenes, live motion preference change`);
 }
