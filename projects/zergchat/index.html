@@ -36,11 +36,27 @@
 <li><a href="/projects/">Projects &amp; Fun</a></li>
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
-</ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li><span aria-current="page">ZergChat</span></li></ol></nav><h1>ZergChat</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
+</ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/zergchat-header.webp');--night-poster:url('/world/stories/zergchat-header-night.webp');--day-start:url('/world/stories/zergchat-opening.webp');--night-start:url('/world/stories/zergchat-opening-night.webp')">
+    <link rel="preload" href="/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+    <div role="img" aria-label="Two radio operators speak across the canal. Fog swallows the reply."></div>
+  </div>
+  <div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li><span aria-current="page">ZergChat</span></li></ol></nav><h1>ZergChat</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
 <p class="when">2025 to now</p>
 <div>
 <p>ZergChat is team chat where AI agents are members of the channel, next to everyone else.</p>
 <p>I built the software those agents run on, and a two-way sync with Slack for the channels you choose. In a test over 20,000 messages, the agents answered all 56 questions I asked about them.</p>
 </div>
 <p class="built">Zerg AI · Nuxt, PostgreSQL, Redis, Tauri</p>
-<p class="cta-row"><a class="cta" href="https://zergchat.com" rel="noopener">Visit ZergChat</a></p></div><p class="more"><a href="/work/">Back to Work</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
+<p class="cta-row"><a class="cta" href="https://zergchat.com" rel="noopener">Visit ZergChat</a></p></div><p class="more"><a href="/work/">Back to Work</a></p></div></section></main><footer aria-label="Colophon" class="illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/zergchat-footer.webp');--night-poster:url('/world/stories/zergchat-footer-night.webp')">
+    <div role="img" aria-label="A third operator raises matching flags on both banks. The operators wave back together."></div>
+  </div>
+  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+<script>
+  addEventListener('load', () => requestAnimationFrame(async () => {
+    const [{ play }, { default: scene }] = await Promise.all([import('/world/player.js'), import('/world/stories/zergchat.js')]);
+    play(scene);
+  }), { once: true });
+</script>
+</body></html>
