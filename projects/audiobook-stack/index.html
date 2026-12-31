@@ -58,7 +58,10 @@
 <li><a href="/about/">About</a></li>
 </ul></nav></div></header>
 
-<main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects &amp; Fun</a></li><li><span aria-current="page">My audiobook setup</span></li></ol></nav><h1>My audiobook setup</h1></div></div><section class="shelf"><div class="shell"><div class="essay-wrap"><div class="case-copy"><div class="essay">
+<main id="top" tabindex="-1" class="page-case"><div class="page-head illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/personal/audiobook-stack-header.webp');--night-poster:url('/world/stories/personal/audiobook-stack-header-night.webp');--day-start:url('/world/stories/personal/audiobook-stack-opening.webp');--night-start:url('/world/stories/personal/audiobook-stack-opening-night.webp')"><div role="img" aria-label="A driver tries to pack a whole shelf. The boot will not close."></div></div>
+  <script>addEventListener('load', () => requestAnimationFrame(() => import('/world/stories/personal.js').then(m => m.playProject('audiobook-stack'))), { once: true });</script>
+  <div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects &amp; Fun</a></li><li><span aria-current="page">My audiobook setup</span></li></ol></nav><h1>My audiobook setup</h1></div></div><section class="shelf"><div class="shell"><div class="essay-wrap"><div class="case-copy"><div class="essay">
 <p>I read web novels and light novels, and many run to hundreds of chapters. I wanted to listen to them while driving or walking, so I built what I needed, one piece at a time.</p>
 <p>First was <a href="/projects/epub-listener/">Epub Listener</a>, which turns a book into one audio file with chapters. Those files were too big to keep moving around, so I built <a href="/projects/hark/">Hark</a> to hold them and highlight the words as they’re read. The audio stays on the device. My server only gets titles, chapters, my place and what I’ve played.</p>
 <p>A 600-chapter book still took hours to make. So I trained <a href="/projects/kestrel-tts/">Kestrel</a>, a much faster voice, and put it inside Hark. Now the browser can read a book aloud without my laptop. It does sound slightly worse than the model it learned from.</p>
@@ -66,7 +69,9 @@
 <p class="cta-row"><a class="cta" href="/writing/light-novels-audiobook-stack/">How I built it</a><a class="cta-quiet" href="/writing/from-hark-to-ollo-iphone-tts/">Why I moved to an app</a></p>
 </div><p class="more"><a href="/projects/">Back to Projects &amp; Fun</a></p></div><figure class="case-shot case-shot-phone"><span class="phone-frame"><picture><source type="image/avif" srcset="/images/hark-player.avif"><img src="/images/hark-player.webp" width="477" height="800" loading="lazy" decoding="async" alt="Hark's player running as an installed iPhone app: cover art, the book title, a position slider at four seconds, a large pause button, and controls for speed, sleep timer, chapters and history."></picture></span></figure></div></div></section></main>
 
-<footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+<footer aria-label="Colophon" class="illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/personal/audiobook-stack-footer.webp');--night-poster:url('/world/stories/personal/audiobook-stack-footer-night.webp')"><div role="img" aria-label="A mechanic threads a reel through a dashboard reader. The shelf stays home."></div></div>
+  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 
 </body>
 </html>

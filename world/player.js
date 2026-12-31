@@ -110,8 +110,11 @@ export function play(illustrate) {
       update();
     }
     button.onclick = () => {
-      if (elapsed === duration) elapsed = 0;
-      else paused = !paused;
+      if (elapsed === duration) {
+        // Time spent reading after the last frame must not consume the replay.
+        elapsed = 0;
+        last = undefined;
+      } else paused = !paused;
       control();
       update();
     };
