@@ -59,7 +59,10 @@
 
 <main id="top" tabindex="-1" class="page-about">
 
-  <div class="page-head">
+  <div class="page-head illustrated">
+    <div class="story" style="--day-poster:url('/world/stories/about-header.webp');--night-poster:url('/world/stories/about-header-night.webp');--day-start:url('/world/stories/about-opening.webp');--night-start:url('/world/stories/about-opening-night.webp')">
+      <div role="img" aria-label="A student unlocks an empty lecture hall, sets out one chair and hears a knock."></div>
+    </div>
     <div class="shell">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">About</span></li></ol></nav>
       <h1>About</h1>
@@ -94,7 +97,17 @@
 
 </main>
 
-<footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+<footer aria-label="Colophon" class="illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/about-footer.webp');--night-poster:url('/world/stories/about-footer-night.webp')">
+    <div role="img" aria-label="A latecomer finds every seat taken. The host moves over to share a bench."></div>
+  </div>
+  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 
+<script>
+  addEventListener('load', () => requestAnimationFrame(async () => {
+    const [{ play }, { default: story }] = await Promise.all([import('/world/player.js'), import('/world/stories/about.js')]);
+    play(story);
+  }), { once: true });
+</script>
 </body>
 </html>

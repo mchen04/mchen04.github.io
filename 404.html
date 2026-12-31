@@ -41,7 +41,10 @@
 
 <main id="top" tabindex="-1" class="page-lost">
 
-  <div class="page-head lost">
+  <div class="page-head lost illustrated">
+    <div class="story" style="--day-poster:url('/world/stories/lost-header.webp');--night-poster:url('/world/stories/lost-header-night.webp');--day-start:url('/world/stories/lost-opening.webp');--night-start:url('/world/stories/lost-opening-night.webp')">
+      <div role="img" aria-label="A sign painter follows a crooked arrow back to the same wall and spots the mistake."></div>
+    </div>
     <div class="shell">
       <h1>Page not found</h1>
       <p class="said">There’s nothing at this address. Either the page moved, or I haven’t built this corner of the city yet.</p>
@@ -58,7 +61,17 @@
 
 </main>
 
-<footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+<footer aria-label="Colophon" class="illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/lost-footer.webp');--night-poster:url('/world/stories/lost-footer-night.webp')">
+    <div role="img" aria-label="A stray dog brings the missing sign. The painter points it home and follows the dog."></div>
+  </div>
+  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 
+<script>
+  addEventListener('load', () => requestAnimationFrame(async () => {
+    const [{ play }, { default: story }] = await Promise.all([import('/world/player.js'), import('/world/stories/lost.js')]);
+    play(story);
+  }), { once: true });
+</script>
 </body>
 </html>
