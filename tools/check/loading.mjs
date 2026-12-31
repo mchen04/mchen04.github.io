@@ -15,9 +15,16 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   ab('open', base + '/writing/?time=day');
   ab('wait', '.page-head>.illustration');
   assert.equal(read("getComputedStyle(document.querySelector('footer')).backgroundImage"), 'none', 'offscreen footer painted');
-  assert.deepEqual(resources().filter(p => p.startsWith('/world/dusk')), []);
+  assert.deepEqual(resources().filter(p => p.includes('/world/dusk')), []);
   scrollToFooter();
   ab('wait', 'footer>.illustration');
+
+  // A cached banner helper from a different release used to stop the Writing scene.
+  // Include the late footer import, not just the files linked in the head.
+  const assets = resources().filter(p => p.endsWith('.css') || p.endsWith('.js') || p.includes('/world/'));
+  assert.deepEqual(assets.filter(p => !p.startsWith('/assets/')), [], 'mutable asset requests');
+  const modules = assets.filter(p => p.includes('/world/') && p.endsWith('.js'));
+  assert.equal(new Set(modules.map(p => p.slice(0, p.lastIndexOf('/')))).size, 1, 'mixed scene versions');
 
   ab('set', 'media', 'dark', 'reduced-motion');
   try {
@@ -26,12 +33,13 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     ab('wait', '--fn', `getComputedStyle(document.querySelector('footer')).backgroundImage !== 'none'`);
     const still = read(`(async () => {
       const image = new Image();
-      image.src = '/world/dusk-night-still.svg';
+      const background = getComputedStyle(document.querySelector('footer')).backgroundImage;
+      image.src = background.match(/url\\("([^"]+)"\\)/)[1];
       await image.decode();
-      return getComputedStyle(document.querySelector('footer')).backgroundImage.includes(image.src);
+      return image.src.endsWith('/world/dusk-night-still.svg');
     })()`);
     assert.ok(still, 'footer did not use the still night scene');
-    assert.deepEqual(resources().filter(p => p.startsWith('/world/') && p.endsWith('.js')), []);
+    assert.deepEqual(resources().filter(p => p.includes('/world/') && p.endsWith('.js')), []);
   } finally {
     ab('set', 'media', 'light');
   }

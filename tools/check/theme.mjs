@@ -36,7 +36,7 @@ const server = createServer((request, response) => {
     response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': stream ? 'no-store' : 'max-age=600' });
     if (stream) {
       const text = data.toString();
-      const cut = text.indexOf('<main');
+      const cut = text.indexOf(url.searchParams.has('blueprint') ? '<!-- world:hero -->' : '<main');
       response.write(text.slice(0, cut));
       // The checker ends the page once it has read it: a timer can run out before a busy machine paints.
       finishStream = () => response.end(text.slice(cut));
@@ -182,6 +182,36 @@ try {
   for (const width of [390, 1440]) {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
+
+    // During streaming the introduction accepts presses before the city exists. Two must cancel,
+    // even in browsers that defer the first view transition's DOM update.
+    for (const count of [1, 2]) {
+      await navigate(`${origin}/?time=day&stream=${width}&blueprint=${count}`, false);
+      if (!await waitFor(`document.readyState === 'loading' && !document.querySelector('.world') && document.querySelector('.blueprint-toggle')?.offsetWidth`)) {
+        throw new Error('Blueprint unavailable during the introduction');
+      }
+      await evaluate(`document.fonts.ready.then(() => {
+        window.earlyPresses = 0;
+        document.querySelector('.blueprint-toggle').addEventListener('click', event => {
+          if (event.isTrusted && document.readyState === 'loading') window.earlyPresses++;
+        });
+      })`);
+      for (let i = 0; i < count; i++) await click('.blueprint-toggle');
+      const loaded = cdp.once('Page.loadEventFired');
+      finishStream();
+      await loaded;
+      const settled = await waitFor('!document.documentElement.dataset.turn');
+      const state = await evaluate(`({
+        early: window.earlyPresses,
+        pressed: document.querySelector('.blueprint-toggle').getAttribute('aria-pressed'),
+        drawing: document.querySelector('.world').classList.contains('blueprint'),
+        intro: document.querySelector('.hero').classList.contains('is-blueprint'),
+      })`);
+      const on = count === 1;
+      check(`stream-blueprint-${count}-${width}`, settled && state.early === count &&
+        state.pressed === String(on) && state.drawing === on && state.intro === on, state);
+    }
+    if (process.argv.includes('--blueprint')) continue;
 
     await navigate(`${origin}/`);
     navigate(`${origin}/?time=night&stream=${width}`, false);
