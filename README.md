@@ -14,7 +14,7 @@ Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`)
 
 ## Shared files
 
-- [portfolio.css](portfolio.css): all styles. Colours are tokens on `:root`; `.night` on `<html>` swaps them for the dark theme. Each page's `<main>` class (`home`, `page-work`, `page-case`, …) picks its section banner; project and article pages without a story pick theirs from the breadcrumb.
+- [portfolio.css](portfolio.css): all styles. Colours are tokens on `:root`; `.night` on `<html>` swaps them for the dark theme. Each page's `<main>` class (`home`, `page-work`, `page-case`, …) picks its section banner; project and article pages pick theirs from the breadcrumb.
 - [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, the activity chart, and holding the footer's picture back until the first view has painted.
 - [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Newsreader has no arrows or Greek letters, so those always come from a device font. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. Until Newsreader arrives, `portfolio.css` shows Georgia scaled to the same widths, so lines keep their breaks when the face changes; measure the scale again if either font is replaced. [images/](images/) holds photos and app captures.
 
@@ -61,7 +61,7 @@ changing the shared SVG illustrations. To rebuild one pair of posters, use `node
 with the browser from Checks installed. Substitute `home`, `work`, `ml`, `projects`, `about` or `lost` for the other entrances. The generator opens and closes its own blank session. Use the same browser version
 when comparing the seeded WebP output.
 
-- `posters.mjs`: renders the live scene at its opening and still poses. A story that imports drawing helpers re-exports those functions for the poster browser.
+- `posters.mjs`: renders the same scene function as the live player, at the opening and still poses.
 - `kit.mjs`: palettes and building blocks (buildings, skylines, clouds, the clock tower, ornaments).
 - `hero.mjs`: the home scene, written into the `<!-- world:hero -->` block of `index.html`.
 - `plates.mjs`: the shared district illustrations, written to [world/](world/).
@@ -95,11 +95,6 @@ Motion tells a short story, a different one in each place:
   its own 12-second visible clock, pause and replay. The static city and foreground frame a smaller moving
   canvas. Keep the action inside its bounds and the central 700 units of the 420-unit stage. The header
   opens on a painted frame; reduced motion and script-free visits use the flight and reunion posters.
-- The eight Work cases and eight ML & Research cases each load their own pair by project slug. They share the
-  [city and drawing tools](world/stories/atelier.js), not the action. Rebuild each affected pair with
-  `node tools/world/build.mjs --story <slug>`. The case banner is 170px tall on phones. Leave room for the
-  controls at bottom right. The opening frame gives the page’s existing reading font a head start where the
-  page hasn't already preloaded it, so rewrapping text doesn't move the footer as the picture appears.
 - Put the main gesture where a 390px screen looks, not at the far edges, and keep headings and text still.
 - The undrawn state is the picture: a part that exists only while moving starts at `opacity="0"`, and
   everything else rests in a pose that looks finished, since the still copy drops the timing.
@@ -134,7 +129,6 @@ Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROW
 - `node tools/check/motion.mjs <out-dir> [base] [--paths …] [--width 1440] [--theme day|night] [--frames 8] [--gap 400]`: numbered banner and footer frames per page.
 - `node tools/check/entrances.mjs`: verify the six pairs of stills, action crops, stair contacts and the painter’s crossing behind the post.
 - `node tools/check/writing.mjs`: check the writer's six planted steps and the column and bridge masks at both widths by day and night.
-- `node tools/check/cases.mjs`: check the 16 Work and ML case routes, parents, names, reduced-motion posters and distinct actor silhouettes.
 - `node tools/check/worlddiff.mjs <baseline-rev>`: fails when a still plate loses or changes a shape except the reviewed allowances in the script.
 
 See the [verification guide](.claude/skills/verify-portfolio/SKILL.md) for individual checks and browser steps.
