@@ -233,7 +233,21 @@ try {
       await evaluate('localStorage.clear()');
       await navigate(`${origin}/?hour=12&attempt=${attempt}`);
       await evaluate('document.fonts.ready');
-      if (width < 860) await click('#menu-toggle');
+      if (width < 860) {
+        await click('#menu-toggle');
+        // Waiting for .nav-open alone races the 0.45s clip-path unfurl, which still clips clicks on Writing.
+        const menuOpen = `(() => {
+          const header = document.querySelector('.masthead');
+          const toggle = document.querySelector('#menu-toggle');
+          const nav = document.querySelector('#site-nav');
+          const link = document.querySelector('#site-nav a[href="/writing/"]');
+          if (!header?.classList.contains('nav-open') || toggle?.getAttribute('aria-expanded') !== 'true' || !nav || !link) return false;
+          if (nav.getAnimations().some((animation) => animation.playState === 'running')) return false;
+          const rect = link.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        })()`;
+        if (!(await waitFor(menuOpen, 15000))) throw new Error(`mobile menu did not open at ${width}`);
+      }
       const writingLoaded = cdp.once('Page.loadEventFired', 15000).catch(() => {});
       await click('#site-nav a[href="/writing/"]');
       await writingLoaded;
@@ -269,7 +283,7 @@ try {
       if (restored) break;
       if (reasons.some((reason) => reason.type !== 'Circumstantial')) break;
     }
-    check(`bfcache-back-follows-saved-${width}`, saved.stored === 'night' && back.bfcache && back.night && back.meta === back.paper && back.pressed === 'true', { saved, back, attempts: attemptLog.length, reasons, attemptLog });
+    check(`bfcache-back-follows-saved-${width}`, saved.url === '/writing/' && saved.stored === 'night' && back.bfcache && back.night && back.meta === back.paper && back.pressed === 'true', { saved, back, attempts: attemptLog.length, reasons, attemptLog });
     const reloadLoaded = cdp.once('Page.loadEventFired', 15000).catch(() => {});
     await cdp.send('Page.reload');
     await reloadLoaded;
