@@ -108,6 +108,7 @@ Only drawing new share pictures needs Pillow (`python3 -m pip install --user Pil
 Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROWSER_SESSION=portfolio-verify` before the first check so this run has its own browser session; the scripts inherit it. Close only that session with `agent-browser close`, never `agent-browser close --all`. Then:
 
 - `node tools/check/pages.mjs`: every page at desktop and phone width, metadata, links, old bookmarks, writing lists and sitemap.
+- `node tools/check/phone.mjs`: at 320 px, checks the script-free menu and LFM2.5-Audio link for clipping and the audiobook links for movement as the player image loads.
 - `node tools/check/a11y.mjs`: axe-core (WCAG 2.1 AA) on the main pages, day and night, at both widths.
 - `node tools/check/theme.mjs [--root <dir>]`: theme and browser color through first paint, changes, reload and Back.
 - `node tools/check/frames.mjs <out-dir> [base] [--theme day|night] [--reduced] [--width 1440] [--paths /a,/b]`: screenshots of every page's top and bottom, waiting for fonts and finite animations to settle.
