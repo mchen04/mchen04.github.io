@@ -4,7 +4,7 @@
 
 ## About Michael
 
-- [About](https://michaelluochen.com/about/): B.S. in Computer Science, University of California, Riverside, 2026. Minor in Entrepreneurship and Strategy.
+- [About](https://michaelluochen.com/about/): Studied computer science at UC Riverside and graduated in June 2026.
 - [Work](https://michaelluochen.com/work/): At Zerg AI since October 2025. Previously a part-time software engineer at MOBIVOLT and founder of AI at UCR.
 - Profiles: [GitHub](https://github.com/mchen04), [Hugging Face](https://huggingface.co/mchen04), [LinkedIn](https://www.linkedin.com/in/michael-luo-chen/).
 
@@ -31,15 +31,15 @@ Email michaelluochen1@gmail.com or use the [contact links](https://michaelluoche
 - [Qwen4-35B-A3B for MLX](https://michaelluochen.com/projects/qwen4-mlx/): Nine builds for Apple Silicon. The REAP-192 4-bit build decoded 38.7 tokens per second on Michael’s 24 GB M4 Mac mini, with a loss in visual accuracy.
 - [LFM2.5-Audio Delegate](https://michaelluochen.com/projects/lfm25-delegate/): Learned delegation on Liquid AI's LFM2.5-Audio-1.5B on an M4 Mac mini (24 GB), letting a local speech model ask a stronger model for help and speak its reply as text streams. Weights: https://huggingface.co/mchen04/lfm2.5-audio-1.5b-mlx-delegate
 - [Kestrel](https://michaelluochen.com/projects/kestrel-tts/): Distilled Kokoro-82M into a single-voice 10M-active-parameter MLX audiobook TTS engine (Apache-2.0) on an M2 MacBook (16 GB). Repo: https://github.com/mchen04/kestrel-tts · Weights: https://huggingface.co/mchen04/kestrel-tts
-- [mlx-audio decoder fix](https://michaelluochen.com/projects/mlx-audio/): Merged upstream PR (https://github.com/Blaizzy/mlx-audio/pull/859) fixing five PyTorch-to-MLX iSTFTNet decoder mismatches across Kokoro and KittenTTS verified against 55 fp32 reference utterances.
+- [mlx-audio decoder fix](https://michaelluochen.com/projects/mlx-audio/): Merged upstream PR (https://github.com/Neywa-Labs/mlx-audio/pull/859) fixing five PyTorch-to-MLX iSTFTNet decoder mismatches across Kokoro and KittenTTS verified against 55 fp32 reference utterances.
 - [Nemotron 3.5 Transcribe, REAP-64, mixed 4-bit](https://michaelluochen.com/ml/#nemotron): Compressed NVIDIA Nemotron 3.5 Transcribe 30B-A4B (67.5 GB) with REAP-64 and mixed 4-bit quantization for a 24 GB M4 Mac mini. Weights: https://huggingface.co/mchen04/Nemotron-3.5-Transcribe-30B-A4B-REAP64-mixed4bit-MLX
 - [Vireo TTS 3B for Apple Silicon](https://michaelluochen.com/projects/vireo-tts/): Unofficial MLX builds (mixed 4-bit and BF16) of BreezeBlue's Breeze-TTS-2 on an M2 MacBook Pro (16 GB). Weights: https://huggingface.co/mchen04/Vireo-TTS-3B-MLX-mixed4bit
 - [LFM3 1.7B Heretic for MLX](https://michaelluochen.com/ml/#lfm3): MLX port (BF16) of Vortecks's LFM3-1.7B Heretic Abliterated convolution-and-attention model. Weights: https://huggingface.co/mchen04/LFM3-1.7B-Heretic-Abliterated-MLX-bf16
 - [LFM3 1.7B Uncensored for MLX](https://michaelluochen.com/ml/#lfm3-uncensored): MLX port of AtomicChat's LFM3-1.7B Uncensored. Weights: https://huggingface.co/mchen04/LFM3-1.7B-Uncensored-MLX
 - [Ornith-1.5-35B-A3B, REAP-192, mxfp4](https://michaelluochen.com/projects/ornith-reap/): Compressed Ornith-1.5-35B-A3B from 69 GB to 14 GB with REAP-192 pruning and mxfp4 quantization for 24 GB Apple Silicon. Weights: https://huggingface.co/mchen04/Ornith-1.5-35B-A3B-REAP192-mxfp4-MLX
 - [Ripple-65B Preview, 4-bit, streamed from disk](https://michaelluochen.com/ml/#ripple): Experimental 4-bit MLX build of Ricursive Intelligence's Ripple-65B Preview streamed from disk on a 24 GB M4 Mac mini. Weights: https://huggingface.co/mchen04/Ripple-65B-Preview-4bit-MLX
-- [Decision heads on a small local model](https://michaelluochen.com/projects/decision-heads/): Negative-result experiment training small decision heads on frozen 4-bit Qwen2.5 Instruct. Weights: https://huggingface.co/mchen04/jev-local-lab-decision-heads
-- [PHiLIP](https://michaelluochen.com/projects/philip/): Interactive human-in-the-loop image generation tool with PixArt-alpha on AMD ROCm; won the $2,500 AMD University Program Award and demoed at AMD Advancing AI 2024.
+- [Decision heads on a small local model](https://michaelluochen.com/projects/decision-heads/): Negative-result experiment training small decision heads on frozen 4-bit Qwen2.5 Instruct. On six unseen task families the heads scored 3.25 points below the base model.
+- [PHiLIP](https://michaelluochen.com/projects/philip/): A team image-generation prototype using PixArt-alpha and AMD ROCm that won the AMD University Program Award.
 
 ## Projects & Work
 
@@ -86,5 +86,5 @@ Email michaelluochen1@gmail.com or use the [contact links](https://michaelluoche
 - [Projects & Fun](https://michaelluochen.com/projects/): Apps, games and tools outside work, grouped by what they do
 - [Writing](https://michaelluochen.com/writing/): All 18 essays and posts across Tech & Building, Books & Web Fiction, and Fantasy Sports
 - [About](https://michaelluochen.com/about/): Background, education, and links
-- [RSS Feed](https://michaelluochen.com/feed.xml): Full RSS 2.0 feed of all published writing
+- [RSS Feed](https://michaelluochen.com/feed.xml): RSS summaries and links for all published writing.
 - [Sitemap](https://michaelluochen.com/sitemap.xml): XML sitemap with real last-modified dates

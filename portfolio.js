@@ -252,36 +252,6 @@ ready(function(){
     }
   }
 
-  var article=document.querySelector('main:not([class]) .article');
-  var here=location.pathname.match(/^\/writing\/([^/]+)\/$/);
-  if(article&&here&&window.fetch&&window.DOMParser){
-    fetch('/writing/').then(function(response){return response.ok?response.text():'';}).then(function(text){
-      if(!text) return;
-      var list=Array.from(new DOMParser().parseFromString(text,'text/html').querySelectorAll('li[data-slug]')).map(function(item){
-        var link=item.querySelector('h3 a');
-        return {slug:item.dataset.slug,order:Number(item.dataset.publicationOrder||0),title:link.textContent,href:link.getAttribute('href')};
-      }).sort(function(a,b){return b.order-a.order;});
-      var index=list.findIndex(function(item){return item.slug===here[1];});
-      if(index<0) return;
-      var nav=document.createElement('nav');
-      nav.className='read-on';
-      nav.setAttribute('aria-label','More writing');
-      [[list[index+1],'Earlier','prev'],[list[index-1],'Newer','next']].forEach(function(pair){
-        if(!pair[0]) return;
-        var link=document.createElement('a');
-        link.className=pair[2];
-        link.href=pair[0].href;
-        var label=document.createElement('small');
-        label.textContent=pair[1];
-        var title=document.createElement('b');
-        title.textContent=pair[0].title;
-        link.append(label,title);
-        nav.appendChild(link);
-      });
-      if(nav.children.length) article.after(nav);
-    }).catch(function(){});
-  }
-
   var filter=document.getElementById('topic-filter');
   var config=document.getElementById('writing-topics');
   if(filter&&config){

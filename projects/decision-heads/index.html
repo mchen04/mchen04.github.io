@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://michaelluochen.com/projects/decision-heads/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"ML & Research","item":"https://michaelluochen.com/ml/"},{"@type":"ListItem","position":3,"name":"Decision heads on a small local model","item":"https://michaelluochen.com/projects/decision-heads/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/decision-heads/#work","name":"Decision heads on a small local model","description":"I tried to get a small local model to read decisions out of documents. It improved on tasks it trained on and got worse on new ones.","url":"https://michaelluochen.com/projects/decision-heads/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"codeRepository":"https://huggingface.co/mchen04/jev-local-lab-decision-heads","runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://michaelluochen.com/projects/decision-heads/#work","name":"Decision heads on a small local model","description":"I tried to get a small local model to read decisions out of documents. It improved on tasks it trained on and got worse on new ones.","url":"https://michaelluochen.com/projects/decision-heads/","author":{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","url":"https://michaelluochen.com/about/"},"runtimePlatform":"Apple Silicon (MLX)","programmingLanguage":"Python"}
 </script>
 <style>@font-face{font-family:NewsreaderVar;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:300 600;font-display:swap}body{--serif:NewsreaderVar,Georgia,serif}</style></head>
 <body><a class="skip" href="#top">Skip to content</a><header class="masthead" aria-label="Site header"><div class="shell">
@@ -47,7 +47,6 @@
 <div><dt>time saved by stopping at layer 20 of 28</dt><dd>28<span class="u">%</span></dd></div>
 </dl>
 <p class="limits"><b>Limits.</b> Don’t use these for real decisions. I never tested them for safety, robustness or calibration. When I left out the two task families with the most labels, 150 and 100, accuracy on them fell to 0.0063. With two small families left out, it was 0.594. I compared against a commercial system using its published numbers, which I couldn’t run on my own machine, and these don’t match it.</p>
-<p class="src"><a href="https://huggingface.co/mchen04/jev-local-lab-decision-heads" rel="noopener">phase 3 card</a> · <a href="https://huggingface.co/mchen04/jevlite-decision-heads" rel="noopener">phases 1 and 2 card</a></p>
 </div>
 <dl class="entry-meta">
 <div><dt>status</dt><dd>negative result, side project</dd></div>
