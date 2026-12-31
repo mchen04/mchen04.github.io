@@ -358,34 +358,6 @@ footer a{--pen:#ffd28f;--under:#ffffff55;padding-bottom:3px;color:#fff}
 footer a:hover{color:#ffd28f}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px}
 
-/* The publisher clones a recent essay. A new address must keep the ordinary
-   library and dusk plates until it has a story of its own. */
-body .story.margin{display:none}
-:root:has(link[rel=canonical]:is(
-  [href$="/writing/december-speed-sweep-friend-apps/"],
-  [href$="/writing/dynasty-draft-trades-2026/"],
-  [href$="/writing/from-hark-to-ollo-iphone-tts/"],
-  [href$="/writing/how-much-orchestration/"],
-  [href$="/writing/light-novels-audiobook-stack/"],
-  [href$="/writing/local-speech-model-delegation/"],
-  [href$="/writing/nfl-draft-2026-ppr/"],
-  [href$="/writing/nfl-trades-2026/"],
-  [href$="/writing/nfl-week-5-2026/"],
-  [href$="/writing/nfl-week-6-2026/"],
-  [href$="/writing/nfl-week-7-2026/"],
-  [href$="/writing/nfl-weeks-1-4-2026/"],
-  [href$="/writing/nfl-weeks-8-9-2026/"],
-  [href$="/writing/personal-ai-setup-real-users/"],
-  [href$="/writing/qwen4-35b-mlx-24gb-mac/"],
-  [href$="/writing/sleeper-nba-draft-2026/"],
-  [href$="/writing/three-types-agent-work/"],
-  [href$="/writing/why-i-traded-for-ladd-mcconkey/"]
-)){
-  & .story.margin{display:block}
-  & .page-head::before{content:none;--plate:none}
-  & footer{background-image:none}
-  & footer::after{height:clamp(18px,2vw,32px)}
-}
 .page-head.illustrated::before{content:none;--plate:none}
 .page-ml .page-head.illustrated::after{content:none}
 .page-case .page-head.illustrated::after{display:none}
@@ -671,7 +643,7 @@ time{white-space:nowrap}
   .page-head::before,.page-head>.story{height:190px;margin-bottom:12px}
   .page-ml .page-head::after{height:190px}
   .page-case:has(.crumbs a[href="/ml/"]) .page-head::after{height:170px}
-  .page-case .page-head::before,.page-case .page-head>.story,main:not([class]) .page-head::before,main:not([class]) .page-head>.story{height:170px}
+  .page-case .page-head::before,.page-case .page-head>.story,main:not([class]) .page-head::before{height:170px}
   .page-case .crumbs li:last-child,main:not([class]) .crumbs li:last-child{display:none}
   .crumbs{margin-bottom:18px;font-size:13px}
   .group{grid-template-columns:minmax(0,1fr);gap:18px;padding:34px 0}.group-head h2{font-size:30px}.group-head p{max-width:none;margin-top:8px}.items h3{font-size:25px}.items li+li{margin-top:28px}.items.pair{grid-template-columns:minmax(0,1fr);gap:28px}.items p,.routes p{font-size:17px}.items .by,.fold .src{font-size:14.5px}
