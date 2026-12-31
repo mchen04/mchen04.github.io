@@ -36,7 +36,12 @@
 <li><a href="/projects/">Projects &amp; Fun</a></li>
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
-</ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">Vireo TTS 3B for Apple Silicon</span></li></ol></nav><h1>Vireo TTS 3B for Apple Silicon</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
+</ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/vireo-tts-header.webp');--night-poster:url('/world/stories/vireo-tts-header-night.webp');--day-start:url('/world/stories/vireo-tts-opening.webp');--night-start:url('/world/stories/vireo-tts-opening-night.webp')">
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+    <div role="img" aria-label="A singer sends a phrase through a long pipe. Its last syllable gets stuck at the bend."></div>
+  </div>
+  <div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">Vireo TTS 3B for Apple Silicon</span></li></ol></nav><h1>Vireo TTS 3B for Apple Silicon</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
 <div class="entry-body">
 
 <p>Breeze TTS 2 is a 3B speech model by BreezeBlue. I wanted it to run on my laptop, so I made this unofficial build. BreezeBlue hasn’t reviewed or endorsed it.</p>
@@ -55,4 +60,15 @@
 <div><dt>machine</dt><dd>M2 MacBook Pro, 16 GB</dd></div>
 <div><dt>licence</dt><dd>research and non-commercial only (weights), not open source</dd></div>
 <div><dt>base</dt><dd>Breeze TTS 2 by BreezeBlue</dd></div>
-</dl></div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer></body></html>
+</dl></div><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main><footer aria-label="Colophon" class="illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/vireo-tts-footer.webp');--night-poster:url('/world/stories/vireo-tts-footer-night.webp')">
+    <div role="img" aria-label="A rooftop vireo pecks the joint loose. The listener catches the final note in a cup."></div>
+  </div>
+  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+<script>
+  addEventListener('load', () => requestAnimationFrame(async () => {
+    const [{ play }, { default: scene }] = await Promise.all([import('/world/player.js'), import('/world/stories/vireo-tts.js')]);
+    play(scene);
+  }), { once: true });
+</script>
+</body></html>

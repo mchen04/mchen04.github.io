@@ -57,7 +57,12 @@
 <li><a href="/about/">About</a></li>
 </ul></nav></div></header>
 
-<main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">Kestrel</span></li></ol></nav><h1>Kestrel</h1></div></div><section class="shelf"><div class="shell"><article class="case">
+<main id="top" tabindex="-1" class="page-case"><div class="page-head illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/kestrel-tts-header.webp');--night-poster:url('/world/stories/kestrel-tts-header-night.webp');--day-start:url('/world/stories/kestrel-tts-opening.webp');--night-start:url('/world/stories/kestrel-tts-opening-night.webp')">
+    <link rel="preload" href="/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin media="(max-width: 840px)">
+    <div role="img" aria-label="A bookbinder loads a heavy speaking machine. Its cart sinks into the cobbles."></div>
+  </div>
+  <div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">Kestrel</span></li></ol></nav><h1>Kestrel</h1></div></div><section class="shelf"><div class="shell"><article class="case">
 <div>
 <p class="case-what">Making the audio for a 600-chapter novel took my computer hours. Kestrel is a smaller, faster voice I trained from Kokoro, an open speech model, to run on Apple Silicon. It has one voice, and uses about 10 million parameters where Kokoro has 82 million.</p>
 <p class="case-what">On my M2 MacBook, it turns a 163-second chapter into audio in 0.271 seconds, 53 times faster than Kokoro. Speech recognition understands the two about equally well.</p>
@@ -98,7 +103,18 @@
 </figure>
 </article><p class="more"><a href="/ml/">Back to ML &amp; Research</a></p></div></section></main>
 
-<footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+<footer aria-label="Colophon" class="illustrated">
+  <div class="story" style="--day-poster:url('/world/stories/kestrel-tts-footer.webp');--night-poster:url('/world/stories/kestrel-tts-footer-night.webp')">
+    <div role="img" aria-label="A small kestrel carries a single reed to the listener and sings the chapter."></div>
+  </div>
+  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 
+
+<script>
+  addEventListener('load', () => requestAnimationFrame(async () => {
+    const [{ play }, { default: scene }] = await Promise.all([import('/world/player.js'), import('/world/stories/kestrel-tts.js')]);
+    play(scene);
+  }), { once: true });
+</script>
 </body>
 </html>
