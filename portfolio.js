@@ -131,6 +131,8 @@ ready(function(){
   new ResizeObserver(measureHeader).observe(header);
   measureHeader();
 
+  import('/world/play.js').catch(function(error){console.warn('Using the original illustrations',error);});
+
   var world=document.querySelector('.world');
   if(world){
     var reduced=matchMedia('(prefers-reduced-motion:reduce)');

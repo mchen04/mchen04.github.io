@@ -357,7 +357,7 @@ function festoon(x, y, length, sag, count) {
 
 function visitor(x, y, scale, coat = ink) {
   return at(x, y, circle(0, -36, 6, fill(ink)) + cut('M-4-30H4L9-9H-10Z', coat)
-    + stroke('M-4-12L-5 0M3-12L6 0', ink, 4) + stroke('M-5-30H4', brass, 2), ` scale(${scale})`);
+    + stroke('M-4-12L-5 0M3-12L6 0', ink, 4, ' class="pl-boots"') + stroke('M-5-30H4', brass, 2), ` scale(${scale})`);
 }
 
 function wares(kind) {
@@ -428,7 +428,7 @@ function market() {
     shop(753, 431, 1, '#a14c3f', 'pottery'), shop(995, 454, .82, '#b87a39', 'bread'),
     shop(1410, 450, .86, '#357175', 'fruit'), flowerCart(),
     visitor(1150, 518, .86, '#614b66'), visitor(1129, 518, .7), visitor(1294, 541, .92),
-    cut('M1111 582Q1190 575 1270 583Q1196 587 1111 582Z', '#a3828c'),
+    cut('M1111 582Q1190 575 1270 583Q1196 587 1111 582Z', '#a3828c', ' class="pl-ground"'),
     act('tug', visitor(1188, 581, 1.5) + stroke('M1187 541L1207 536 1214 524M1181 541L1166 553', ink, 6)
       + act('scarf', cut('M1194 535Q1167 546 1146 533Q1151 547 1162 546L1153 552Q1176 549 1194 541Z', '#b74839'), { hub: [1194, 537] }), { hub: [1188, 581], delay: front(1262) }),
     act('cattail', stroke('M1238 579q-17 2-14-11t-4-9', ink, 4), { hub: [1238, 579] }),
@@ -711,7 +711,7 @@ function relay() {
 
 function strollers() {
   const wheel = (x) => ring(x, -9, 9, ink, 2.4) + at(x, -9, act('axle', stroke('M-8 0H8M0-8V8', ink, 1.4)));
-  const cyclist = wheel(-15) + wheel(15) + stroke('M-15-9L-5-24H9L15-9M-5-24L2-9H15', ink, 2.6) + circle(3, -50, 5.5, fill(ink)) + cut('M-8-25L-4-44H6L4-25Z', '#a8574a') + stroke('M3-40L12-27M-4-25L3-12', ink, 3.4);
+  const cyclist = wheel(-15) + wheel(15) + stroke('M-15-9L-5-24H9L15-9M-5-24L2-9H15', ink, 2.6) + circle(3, -50, 5.5, fill(ink)) + cut('M-8-25L-4-44H6L4-25Z', '#a8574a') + stroke('M3-40L12-27M-4-25L3-12', ink, 3.4, ' class="pl-pedal"');
   const parasol = visitor(0, 0, 1, '#614b66') + stroke('M8-26V-50', brass, 2) + cut('M-14-48Q-7-64 8-64T30-48Q8-55-14-48Z', '#b74839');
   return act('stroll', repeat(4, i => at(1440 * i - 2300, 388, act('jog', visitor(0, 0, 1.05)) + at(34, 0, act('jog', visitor(0, 0, .8, '#a8574a'), { delay: -.3 }))
     + at(420, 0, cyclist) + at(860, 0, act('jog', parasol, { delay: -.2 })))));
@@ -959,8 +959,9 @@ function terrace() {
     + PASSED.map(([x, t]) => at(x, GLASS, act('pass', glow(112), { delay: t - EVENING, hidden: true }))).join('')
     + rect(0, COPING, W, 60, fill('url(#rail)')) + cut(`M0 ${COPING}H${W}V${COPING + 10}H0ZM0 574H${W}V590H0Z`, stone)
     + stroke(`M0 ${COPING}H${W}`, top, 2) + stroke(`M0 575H${W}`, top, 1.2, ' opacity=".5"')
+    + `<g class="fixtures" data-round='${JSON.stringify(stops)}' data-lamps='${JSON.stringify(PASSED)}'>`
     + at(LAMPS[0], 0, cut(row(LAMPS.length, 160, 'm-21 520h42v7h-4v61h-34v-61h-4z'), stone) + stroke(row(LAMPS.length, 160, 'm-21 520h42'), top, 2) + stroke(row(LAMPS.length, 160, 'm-10 536h20v34h-20z'), top, 1.2, ' opacity=".55"'))
-    + cut(`M0 366H800V${COPING}H0ZM1600 366H${W}V${COPING}H1600Z`, 'url(#turns)') + rect(800, 366, 800, 160, fill('url(#row)'))
+    + cut(`M0 366H800V${COPING}H0ZM1600 366H${W}V${COPING}H1600Z`, 'url(#turns)') + rect(800, 366, 800, 160, fill('url(#row)')) + '</g>'
     + act('spark', cut('M0-34L4-4 34 0 4 4 0 34-4 4-34 0-4-4Z', '#fff6da'), { hidden: true });
 }
 
@@ -976,7 +977,7 @@ function dusk() {
   out.push(ridge(r, { x0: 0, x1: W, base: 470, top: 410, rough: 14, step: 24, color: '#5d4b6d' }));
   out.push(skyline(r, { x0: 0, x1: W, base: 472, hMin: 14, hMax: 60, wMin: 14, wMax: 30, s: { ...L.layers.far, body: '#4f4064', shade: '#47395b' }, sunX: 1200, detail: 2.2 }));
   out.push(at(0, 316, act('voyage', cut('M66 0Q54-20 0-21Q-44-20-64-5L-80-17V15L-64 4Q-44 20 0 20Q52 19 66 0Z', '#3f3557') + stroke('M62-6Q48-20 0-21Q-40-20-60-7M-60 0H60', '#9a6f7c', 1.4) + cut('M-18 24H20L15 33H-13Z', '#2c2540') + cut('M-11 26h5v4h-5zM-2 26h5v4h-5zM7 26h5v4h-5z', '#ffcf7e'), { delay: -62, rest: 'translate(640 0)' })));
-  out.push(skyline(r, { x0: 0, x1: W, base: 540, hMin: 50, hMax: 170, wMin: 30, wMax: 70, s: L.layers.mid, sunX: 1200, detail: 3.2 }));
+  out.push('<g class="district">', skyline(r, { x0: 0, x1: W, base: 540, hMin: 50, hMax: 170, wMin: 30, wMax: 70, s: { ...L.layers.mid, terrace: true }, sunX: 1200, detail: 3.2 }), '</g>');
   out.push(arch());
   const cx = 1500;
   out.push(clockTowerShape({ cx, base: 560, k: 0.66, body: L.layers.mid.body, face: '#ffd78f', gilt: '#b8935a', rim: '#7d5d73', windows: '#ffcf7e' }));

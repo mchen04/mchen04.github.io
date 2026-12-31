@@ -111,7 +111,7 @@ function windows(r, x, y, w, h, s, size, dark) {
       else (on ? lit : unlit).push(d);
     }
   }
-  return (unlit.length ? `<path d="${unlit.join('')}" fill="${s.shade}"/>` : '') + (lit.length ? `<path d="${lit.join('')}" fill="${s.win}"/>` : '')
+  return (unlit.length ? `<path d="${unlit.join('')}" fill="${s.shade}"/>` : '') + (lit.length ? `<path d="${lit.join('')}" fill="${s.win}"${s.terrace ? ' class="pl-rooms"' : ''}/>` : '')
     + (flick.length ? `<g fill="${s.win}">${flick.join('')}</g>` : '')
     + (late.length ? `<g fill="${s.win}">${late.join('')}</g>` : '');
 }
@@ -179,7 +179,7 @@ export function building(r, { x, w, h, base, s, sunX, detail = 1, dark = false, 
   if ((roof === 'gable' || roof === 'mansard' || roof === 'flat') && r.chance(0.45)) {
     const cw = Math.max(3, w * 0.09);
     const chx = x + w * r.range(0.15, 0.75);
-    parts.push(rect(chx, crown + (top - crown) * 0.4 - cw * 1.6, cw, cw * 2.2 + (top - crown) * 0.6, fill(s.body)));
+    parts.push(rect(chx, crown + (top - crown) * 0.4 - cw * 1.6, cw, cw * 2.2 + (top - crown) * 0.6, fill(s.body, s.terrace ? ' class="pl-stack"' : '')));
   }
   if (detail > 0 && r.chance(0.8)) parts.push(windows(r, x, top, w, h - detail * 2.5, s, detail, dark));
   const edgeX = lit === 'right' ? x + w - 1 : x;

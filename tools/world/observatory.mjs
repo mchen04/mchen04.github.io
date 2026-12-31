@@ -149,8 +149,8 @@ function comet() {
 
 function climber() {
   return act('climb', circle(9, -15, 19, ' fill="#ffcf7e" opacity=".2"') + circle(9, -15, 9, ' fill="#ffcf7e" opacity=".45"')
-    + cut('M-4-21H4L7-3H-7Z', '#0f0d18') + circle(0, -25, 4.5, fill('#0f0d18')) + stroke('M-3-4V2M3-4V1M2-18L9-20V-16', '#0f0d18', 2.6)
-    + cut('M5-17H13L12-9H6Z', '#ffe4a5'), { rest: 'translate(1107 471)' });
+    + cut('M-4-21H4L7-3H-7Z', '#0f0d18') + circle(0, -25, 4.5, fill('#0f0d18')) + stroke('M-3-4V2M3-4V1M2-18L9-20V-16', '#0f0d18', 2.6, ' class="pl-boots"')
+    + cut('M5-17H13L12-9H6Z', '#ffe4a5', ' class="pl-glass"'), { rest: 'translate(1107 471)' });
 }
 
 function conifer(x, base, h, color) {
@@ -174,7 +174,7 @@ function summit(r) {
     cut('M1310 332L1335 366 1312 361 1438 488 1386 412 1545 507 1412 365ZM1030 362L981 463 1090 337Z', '#a594c6', ' opacity=".26"'));
   out.push(stroke('M1010 428L965 501 994 480M977 447L943 497M1358 403L1419 487 1406 454M1429 434L1481 483M1019 471L1050 410M1322 368L1364 404', '#9f8ab6', 2, ' opacity=".42"'));
   const road = 'M933 608C1002 571 1330 545 1240 506S1020 461 1180 426S1280 386 1200 340';
-  out.push(stroke(road, '#16131f', 12), stroke(road, '#675779', 8), stroke(road, '#bc98a4', 2, ' transform="translate(0 -3)"'));
+  out.push(stroke(road, '#16131f', 12, ' class="pl-road"'), stroke(road, '#675779', 8), stroke(road, '#bc98a4', 2, ' transform="translate(0 -3)"'));
   const lamps = [[1255, 522], [1107, 452], [1271, 396], [1200, 348]];
   for (const [x, y] of lamps) out.push(`<g transform="translate(${x} ${y})">`,
     stroke('M0 0V-21', '#19162a', 3), circle(0, -18, 8, ' fill="#ffcf7e" opacity=".22"'),
