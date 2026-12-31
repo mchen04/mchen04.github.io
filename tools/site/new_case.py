@@ -71,9 +71,6 @@ def build(slug, title, description, body_html, action=None, role='author'):
             f'<h1>{t}</h1></div></div><section class="shelf"><div class="shell"><div class="essay">{body_html}{cta}</div>'
             f'<p class="more"><a href="/projects/">Back to Projects &amp; Fun</a></p></div></section></main>')
     rest = re.sub(r'<main.*?</main>', lambda m: main, rest, flags=re.S)
-    # The portrait belongs to Selfie a Day. New cases keep the shared dusk scene.
-    rest = re.sub(r'<footer aria-label="Colophon" class="illustrated">.*?(?=<div class="shell">)',
-                  '<footer aria-label="Colophon">', rest, flags=re.S)
     out = head + '</head>' + rest
     if 'Selfie a Day' in out or 'selfie-a-day' in out:
         raise SystemExit(f'{slug}: template text leaked')

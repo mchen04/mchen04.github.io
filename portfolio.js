@@ -253,14 +253,6 @@ ready(function(){
   }
 
   var article=document.querySelector('main:not([class]) .article');
-  if(article) addEventListener('load', () => requestAnimationFrame(async () => {
-    if(!document.querySelector('.page-head .margin')?.offsetHeight) return;
-    const essay=new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/')[2];
-    const [{play},{default:margins},{default:scene}]=await Promise.all([
-      import('/world/player.js'),import('/world/stories/margins.js'),import(`/world/stories/essays/${essay}.js`)
-    ]);
-    play(margins(scene));
-  }),{once:true});
   var here=location.pathname.match(/^\/writing\/([^/]+)\/$/);
   if(article&&here&&window.fetch&&window.DOMParser){
     fetch('/writing/').then(function(response){return response.ok?response.text():'';}).then(function(text){

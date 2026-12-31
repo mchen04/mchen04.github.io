@@ -49,10 +49,7 @@
 <li><a href="/about/">About</a></li>
 </ul></nav></div></header>
 <main class="page-ml" id="top" tabindex="-1">
-<div class="page-head illustrated">
-  <div class="story" style="--day-poster:url('/world/stories/ml-header.webp');--night-poster:url('/world/stories/ml-header-night.webp');--day-start:url('/world/stories/ml-opening.webp');--night-start:url('/world/stories/ml-opening-night.webp')">
-    <div role="img" aria-label="An astronomer folds a chart to fit a pocket telescope. A blue star disappears in the crease."></div>
-  </div>
+<div class="page-head">
 <div class="shell">
 <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href="/">Home</a></li><li><span aria-current="page">ML &amp; Research</span></li></ol></nav>
 <h1>ML &amp; Research</h1>
@@ -184,16 +181,6 @@
 </div>
 </div>
 </main>
-<footer aria-label="Colophon" class="illustrated">
-  <div class="story" style="--day-poster:url('/world/stories/ml-footer.webp');--night-poster:url('/world/stories/ml-footer-night.webp')">
-    <div role="img" aria-label="A child unfolds the chart, finds the star and draws it beside the lens."></div>
-  </div>
-  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
-<script>
-  addEventListener('load', () => requestAnimationFrame(async () => {
-    const [{ play }, { default: story }] = await Promise.all([import('/world/player.js'), import('/world/stories/ml.js')]);
-    play(story);
-  }), { once: true });
-</script>
+<footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 </body>
 </html>

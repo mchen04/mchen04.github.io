@@ -23,11 +23,7 @@ function splice(file, name, content) {
 }
 
 const preview = process.argv.indexOf('--preview');
-const story = process.argv.indexOf('--story');
-if (story > 0) {
-  const { posters } = await import('./posters.mjs');
-  await posters(process.argv[story + 1]);
-} else if (preview > 0) {
+if (preview > 0) {
   const out = process.argv[preview + 1];
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'hero.html'), heroMarkup());
