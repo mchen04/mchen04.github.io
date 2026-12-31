@@ -69,7 +69,10 @@ changing it; output is seeded, so a rebuild is byte-identical.
 
 The build also writes a `-still.svg` copy of every banner and swaps them in under reduced motion
 (`/* world:still */`), because browsers do not pass that setting into background images. Motion follows
-one wind (left to right) and one light source per scene. Hero animations pause off screen.
+one wind (left to right) and one light source per scene. The moving SVGs pause off screen. When scripts are available,
+[world/play.js](world/play.js) follows each scene’s CSS clock. The hand-written drawing, harbor, terrace
+and banner modules in that folder add light and keep hands, feet and props in contact. The generated
+backgrounds remain the fallback without scripts; Blueprint keeps the original line work.
 
 Motion tells a short story, a different one in each place:
 
@@ -109,6 +112,7 @@ Only drawing new share pictures needs Pillow (`python3 -m pip install --user Pil
 Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROWSER_SESSION=portfolio-verify` before the first check so this run has its own browser session; the scripts inherit it. Close only that session with `agent-browser close`, never `agent-browser close --all`. Then:
 
 - `node tools/check/pages.mjs`: every page at desktop and phone width, metadata, preview images, links and fragments, old bookmarks, writing lists and the sitemap. It also checks a new entry and a second sync.
+- `node tools/check/stories.mjs`: at both widths, checks the light reaching the lantern and orrery, a planted boot, the two passes at a lamp and the passenger catching the page.
 - `node tools/check/phone.mjs`: at 320 px, checks the script-free menu and LFM2.5-Audio link for clipping and the audiobook links for movement as the player image loads.
 - `node tools/check/a11y.mjs`: axe-core (WCAG 2.1 AA) on the main pages, day and night, at both widths.
 - `node tools/check/theme.mjs [--root <dir>]`: theme and browser color through first paint, changes, reload and Back.

@@ -308,7 +308,7 @@ function mid(r) {
   out.push(skyline(r, { x0: 880, x1: 1540, base: SCENE.shore, hMin: 34, hMax: 104, wMin: 26, wMax: 58, s, sunX: SUN.x, detail: 3.2, roofs: ['gable', 'gable', 'mansard', 'flat', 'cone', 'dome'] }));
   out.push(`<defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[3]}" stop-opacity="0"/><stop offset="1" stop-color="${L.sky[3]}" stop-opacity=".55"/></linearGradient></defs>`);
   out.push(rect(0, 650, 1540, 112, ' class="wash" fill="url(#mist)"'));
-  out.push(causeway(s));
+  out.push(causeway(s), '<g class="crossing"></g>');
   out.push(foundry(r, s));
   const eastQuay = skyline(r, { x0: 2272, x1: 2300, base: SCENE.shore, hMin: 50, hMax: 80, wMin: 26, wMax: 30, s, sunX: SUN.x, detail: 3.2 });
   out.push(skyObservatory(r, LANDMARK));
@@ -317,6 +317,7 @@ function mid(r) {
   out.push(eastQuay);
   out.push(skyline(r, { x0: 2640, x1: 3210, base: SCENE.shore, hMin: 50, hMax: 210, wMin: 24, wMax: 60, s, sunX: SUN.x, detail: 3.2 }));
   out.push(rect(2290, 650, 910, 112, ' class="wash" fill="url(#mist)"'));
+  out.push(cityLight());
   out.push(`<g class="code-notes" text-anchor="middle">
     <text class="code-note clock-label" x="1660" y="143">clockTower(s)</text>
     <text class="code-note" x="1984" y="89">skyObservatory(r, s)</text>
@@ -330,6 +331,24 @@ function mid(r) {
     <text class="code-note" x="1722" y="400" transform="rotate(-90 1722 400)">h = 690</text></g>
   </g>`);
   return svg('flat mid', '0 0 3200 1000', `<g class="shift">${out.join('')}</g>`);
+}
+
+function cityLight() {
+  const glow = (x, y, w, h, opacity) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" opacity="${opacity}" fill="url(#amber)"/>`;
+  const lit = (name, delay, body) => act(name, body, { delay, hidden: true });
+  const lamps = [lit('chord', .08, glow(1800, 329, 81, 81, .33))];
+  for (const [i, x] of [1788, 1812].entries()) lamps.push(lit('chord', i * .12, glow(x, 273, 25, 30, .42)));
+  for (const [i, y] of [396, 486, 597].entries()) lamps.push(lit('chord', .18 + i * .12,
+    glow(1800, y, 18, 48, .33) + rect(1798, y - 10, 4, 18, ' fill="#fff4ce" opacity=".52"')));
+  for (let i = 0; i < 7; i++) {
+    const x = 1557 + i * 21;
+    lamps.push(lit('station', 1.98 + i * .135, glow(x, 730, 22, 27, .32) + rect(x - 5, 723, 3, 10, ' fill="#fff4ce" opacity=".6"')));
+  }
+  for (let i = 0; i < 4; i++) {
+    const x = 2132 + i * 26;
+    lamps.push(lit('library', 4.1 + i * .18, glow(x, 635, 20, 24, .47) + glow(x, 651, 24, 5, .27)));
+  }
+  return `<g class="illumination">${lamps.join('')}</g>`;
 }
 
 function lampPost(x, top) {
@@ -362,7 +381,7 @@ function boat(x, y, s, scale = 1) {
     + cut('M-3-3Q31 2 75-6L63 7H9ZM32-86H35V0H32Z', s.body)
     + cut('M37-79Q80-42 68-12L37-7ZM29-67Q6-42 4-11L29-8Z', s.shade)
     + stroke('M37-79Q80-42 68-12M4-11Q8-45 29-67M1-3Q34 2 73-5M8 11H71M28 16H57', s.rim, 1.8)
-    + cut('M35-85q9 6 20 3l-20 7z', '#a8574a') + '</g>';
+    + cut('M35-85q9 6 20 3l-20 7z', '#a8574a', ' class="mast-flag"') + '</g>';
 }
 
 function wake() {
@@ -399,12 +418,12 @@ function near(r) {
   out.push(rect(1580, 860, 560, 140, ' class="wash" fill="url(#harbor)"'));
   out.push(`<g class="wash" fill="${L.glint}" opacity=".5">${[0, 1, 2, 3, 4, 5].map((i) => rect(1700 + r.range(-40, 120), 872 + i * 10, r.range(40, 120), 1.6)).join('')}</g>`);
   out.push(skyline(r, { x0: -20, x1: 1540, base: 1000, hMin: 110, hMax: 190, wMin: 60, wMax: 120, s, sunX: SUN.x, detail: 6, dark: true, roofs: ['gable', 'gable', 'mansard', 'flat', 'gable'], gap: [-8, 0] }));
-  out.push(wake());
+  out.push(wake(), '<g class="surface-light"></g>');
   for (const x of [1538, 2040]) out.push(`<g transform="translate(${x} 872)">`,
     cut('M0 0H133V9H0Z' + row(5, 30, 'v-11h6v57h-6Z'), s.body), stroke('M0 0H133', s.rim, 2), '</g>');
   out.push(`<g class="pl-swell">${boat(1740, 858, s, 0.83)}</g>`);
   out.push(`<g class="pl-swell" style="animation-delay:.5s">${boat(1950, 839, s, 0.57)}</g>`);
-  out.push(lookout(s), angler(s));
+  out.push('<g class="quay-light"></g>', lookout(s), angler(s));
   out.push(skyline(r, { x0: 2120, x1: 3220, base: 1000, hMin: 110, hMax: 200, wMin: 60, wMax: 120, s, sunX: SUN.x, detail: 6, dark: true, roofs: ['gable', 'gable', 'mansard', 'flat', 'gable', 'spire'], gap: [-8, 0], cap: (mx) => (mx < 2330 ? 70 : 200) }));
   out.push(cut('M1313 924V870L1388 813H1478L1530 868V924ZM2156 941V872L2230 818H2290V941Z', s.shade),
     stroke('M1309 870L1388 813H1478L1532 869M2151 872L2230 818H2290M1388 814L1430 868H1530', s.rim),
@@ -585,6 +604,9 @@ const fade = (name, opacity, from, to, end) => cue(name, BEAT, [[0, `opacity:${o
 const steps = (at, deg, count) => Array.from({ length: count }, (_, i) => [[at + .6 * i, at + .6 * i + .4].map((t, j) => t - (j ? 0 : .18)), deg * i]);
 
 export const HERO_CUES = turn('peal', BEAT, [[[0, 1.6], 0], [1.85, 32], [2.35, -30], [2.85, 27], [3.35, -24], [3.85, 18], [4.35, -12], [4.85, 6], [[5.4, BEAT], 0]])
+  + show('chord', BEAT, [[[0, 1.4, 4.31, BEAT], 0], [1.86, 1], [2.32, 0], [2.87, .84], [3.3, 0], [3.86, .58]])
+  + show('station', BEAT, [[[0, 5, BEAT], 0], [[.4, 2], 1]])
+  + show('library', BEAT, [[[0, 6, BEAT], 0], [[.6, 3], 1]])
   + fade('toll', .9, .1, 1, 4.4) + fade('echo', .95, .12, 1, 4.6) + fade('splash', .9, .15, 1, 1.5)
   + cue('swell', BEAT, [[[0, BEAT], 'transform:rotate(-1.4deg)'], [1.6, 'transform:rotate(1deg) translateY(1px)'], [3, 'transform:rotate(-5deg) translateY(2px)'], [3.9, 'transform:rotate(5.4deg) translateY(-2px)'], [4.9, 'transform:rotate(-4.2deg) translateY(2px)'], [6, 'transform:rotate(3deg)'], [7.6, 'transform:rotate(-2deg) translateY(1px)'], [10, 'transform:rotate(1.6deg)'], [13, 'transform:rotate(-1.2deg) translateY(1px)'], [14.6, 'transform:rotate(1deg)']])
   + '.pl-swell{transform-box:fill-box;transform-origin:50% 100%}'

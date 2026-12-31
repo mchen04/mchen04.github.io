@@ -7,6 +7,7 @@ CSS = 'portfolio.css'
 css = open(CSS).read()
 html = ' '.join(open(f).read() for f in subprocess.check_output(['git', 'ls-files', '*.html']).decode().split())
 code = open('portfolio.js').read() + ''.join(open(f'tools/world/{f}').read() for f in ('hero.mjs', 'kit.mjs', 'plates.mjs', 'night.mjs'))
+code += ''.join(open(f).read() for f in glob.glob('world/*.js'))
 helpers = ''.join(open(f).read() for f in glob.glob('tools/site/*.py'))
 known = set()
 for attr in re.findall(r'class=\\?"([^"\\]*)', html + code + helpers):
