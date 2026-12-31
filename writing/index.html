@@ -58,10 +58,7 @@
 
 <main id="top" tabindex="-1" class="page-writing">
 
-  <div class="page-head illustrated">
-    <div class="story" style="--day-poster:url('/world/stories/writing-header.webp');--night-poster:url('/world/stories/writing-header-night.webp');--day-start:url('/world/stories/writing-opening.webp');--night-start:url('/world/stories/writing-opening-night.webp')">
-      <div role="img" aria-label="A writer crosses a bridge and lifts a book to help a little ink whale fly. A spark floats back to the pages."></div>
-    </div>
+  <div class="page-head">
     <div class="shell">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Writing</span></li></ol></nav>
       <h1>Writing</h1>
@@ -105,17 +102,7 @@
 
 </main>
 
-<footer aria-label="Colophon" class="illustrated">
-  <div class="story" style="--day-poster:url('/world/stories/writing-footer.webp');--night-poster:url('/world/stories/writing-footer-night.webp')">
-    <div role="img" aria-label="Above a sailboat, the calf calls. A whale carrying a lighthouse dips to touch noses, and stars join over the harbor."></div>
-  </div>
-  <div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
+<footer aria-label="Colophon"><div class="shell"><span>© 2026 Michael Chen</span><span class="foot-links"><a href="mailto:michaelluochen1@gmail.com">Email</a><a href="https://github.com/mchen04" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/michael-luo-chen/" rel="me noopener">LinkedIn</a><a href="https://huggingface.co/mchen04" rel="me noopener">Hugging Face</a></span></div></footer>
 
-<script>
-  addEventListener('load', () => requestAnimationFrame(async () => {
-    const [{ play }, { default: writing }] = await Promise.all([import('/world/player.js'), import('/world/stories/writing.js')]);
-    play(writing);
-  }), { once: true });
-</script>
 </body>
 </html>
