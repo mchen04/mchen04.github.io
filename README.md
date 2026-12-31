@@ -105,6 +105,12 @@ Motion tells a short story, a different one in each place:
   provides drawing tools, scenery and planted steps. Each page loads its own pair, not the rest of the collection.
   The opening and two stills in each theme use the same drawing functions as playback. Keep the walking plane
   at y = 337 and motion between the piers, clear of the control at the lower right.
+- The [essay illustrations](world/stories/essays/) use the same player. Each page loads just its own pair and
+  the [shared harbor and cast](world/stories/margins.js). The canonical address selects the story, so cloning
+  a page for a new post keeps the library and dusk scenes until the new post gets its own illustrations.
+  Rebuild an essay’s opening and stills with `node tools/world/build.mjs --story essays/nfl-week-7-2026`,
+  substituting the essay slug. Rebuild all pairs after changing the shared cast. The quay ends at y = 344;
+  moving figures leave through the columns at the sides of the central 700 units.
 - Put the main gesture where a 390px screen looks, not at the far edges, and keep headings and text still.
 - The undrawn state is the picture: a part that exists only while moving starts at `opacity="0"`, and
   everything else rests in a pose that looks finished, since the still copy drops the timing.
@@ -142,6 +148,7 @@ Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROW
 - `node tools/check/cases.mjs`: check the 16 Work and ML case routes, parents, names, reduced-motion posters and distinct actor silhouettes.
 - `node tools/check/personal.mjs [base]`: check the 27 project pairs, stills, movement bounds, front masks, credits, captures and return links.
 - `node tools/check/project-replay.mjs [base]`: let both scenes finish, replay the header, then check that the footer still starts from the beginning.
+- `node tools/check/essays.mjs`: compare the action in all 36 essay illustrations, the runner’s planted steps behind the column and the backwards step after the handoff.
 - `node tools/check/worlddiff.mjs <baseline-rev>`: fails when a still plate loses or changes a shape except the reviewed allowances in the script.
 
 See the [verification guide](.claude/skills/verify-portfolio/SKILL.md) for individual checks and browser steps.
