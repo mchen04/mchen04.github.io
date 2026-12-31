@@ -86,7 +86,7 @@ function plate(parent) {
         if (!response.ok) throw new Error(`Illustration ${response.status}`);
         return response.text();
       }),
-      footer ? import('./terrace.js') : import('./banners.js'),
+      footer ? import('./terrace.js') : import(`./${match[1]}.js`),
     ]);
     if (request !== current) return;
     const host = document.createElement('div');
@@ -102,7 +102,7 @@ function plate(parent) {
     root.append(svg);
     parent.prepend(host);
     try {
-      const draw = animate(root, match[1], !!match[2]);
+      const draw = animate(root, !!match[2]);
       const animations = svg.getAnimations({ subtree: true });
       const clock = animations.find((a) => a.effect.getTiming().iterations === Infinity);
       const cancel = follow(host, clock, draw);

@@ -31,8 +31,9 @@ if (preview > 0) {
 } else {
   const hero = heroMarkup();
   console.log(splice('index.html', 'hero', hero) ? 'index.html updated' : 'index.html unchanged');
-  // Only home draws the hero, so the other pages do not carry its timing or night palette.
-  splice('index.html', 'style', `<style>${HERO_CUES}\n${nightCss(hero)}</style>`);
+  // Keep the harbor off other pages without another render-blocking request on home.
+  const harbor = readFileSync(new URL('./harbor.css', import.meta.url), 'utf8');
+  splice('index.html', 'style', `<style>${harbor}${HERO_CUES}\n${nightCss(hero)}</style>`);
   mkdirSync(join(root, 'world'), { recursive: true });
   for (const [name, draw] of Object.entries(PLATES)) writeFileSync(join(root, 'world', `${name}.svg`), draw());
   for (const name of ['works', 'market', 'library']) writeFileSync(join(root, 'world', `${name}-night.svg`), nightPlate(PLATES[name]()));
