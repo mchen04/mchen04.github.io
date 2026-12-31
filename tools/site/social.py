@@ -21,8 +21,8 @@ DISTRICTS = {
     'tower': ('tower-still.svg', 'About', 'clock tower scene', 760, 1.05, 395, 0),
     'unwritten': ('unwritten-still.svg', '404', 'unwritten corner with a signpost and a half-built house', 760, 1.05, 395, 0),
 }
-SECTIONS = {'work': 'works', 'ml': 'observatory', 'projects': 'market', 'writing': 'library', 'about': 'tower', 'resume': 'tower'}
-LABELS = {'work': 'Work', 'ml': 'ML & Research', 'projects': 'Projects & Fun', 'writing': 'Writing', 'about': 'About', 'resume': 'Resume', '404': '404'}
+SECTIONS = {'work': 'works', 'ml': 'observatory', 'projects': 'market', 'writing': 'library', 'about': 'tower'}
+LABELS = {'work': 'Work', 'ml': 'ML & Research', 'projects': 'Projects & Fun', 'writing': 'Writing', 'about': 'About', '404': '404'}
 
 
 def shell():

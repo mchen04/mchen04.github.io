@@ -4,7 +4,7 @@ Every page has a header with the site name, the section links, and a menu button
 
 ## Sub-features
 
-- `nav-links` reaches Home, Work, ML & Research, Projects, Writing, About and Resume from every page.
+- `nav-links` reaches Home, Work, ML & Research, Projects & Fun, Writing and About from every page.
 - `nav-current` marks the current section with `aria-current="page"`.
 - `nav-menu` opens and closes the phone-width menu from the header button.
 - `nav-escape` closes the open menu with Escape and returns focus to the button.
@@ -23,7 +23,7 @@ Preconditions:
 - The run exported `AGENT_BROWSER_SESSION=portfolio-verify` before any command.
 - The viewport is `390 844` for the menu checks and `1440 900` for the link checks.
 
-- **Links.** Open the home page and count the header links. Run `agent-browser open http://127.0.0.1:4173/`, `agent-browser eval 'document.querySelectorAll("#site-nav a").length'`. The result is `7`.
+- **Links.** Open the home page and count the header links. Run `agent-browser open http://127.0.0.1:4173/`, `agent-browser eval 'document.querySelectorAll("#site-nav a").length'`. The result is `6`.
 - **Current section.** Open a section page. Run `agent-browser open http://127.0.0.1:4173/writing/`, `agent-browser eval 'document.querySelector("#site-nav a[aria-current=page]").textContent'`. The result is `Writing`.
 - **Open menu.** At phone width, click the button. Run `agent-browser set viewport 390 844`, `agent-browser open http://127.0.0.1:4173/`, `agent-browser click #menu-toggle`, `agent-browser eval 'JSON.stringify({expanded:document.querySelector("#menu-toggle").getAttribute("aria-expanded"),open:document.querySelector(".masthead").classList.contains("nav-open"),visible:getComputedStyle(document.querySelector("#site-nav")).display})'`. `expanded` is `"true"`, `open` is `true`, and `visible` is `block`.
 - **Escape.** Press Escape. Run `agent-browser press Escape`, then the same eval. `expanded` is `"false"` and `open` is `false`.

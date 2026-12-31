@@ -36,7 +36,7 @@
 <li><a href="/projects/">Projects &amp; Fun</a></li>
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
-<li><a href="/resume/">Resume</a></li></ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">mlx-audio decoder fix</span></li></ol></nav><h1>mlx-audio decoder fix</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
+</ul></nav></div></header><main id="top" tabindex="-1" class="page-case"><div class="page-head"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ml/">ML &amp; Research</a></li><li><span aria-current="page">mlx-audio decoder fix</span></li></ol></nav><h1>mlx-audio decoder fix</h1></div></div><section class="shelf"><div class="shell"><div class="essay">
 <div class="entry-body">
 
 <p>While I was building <a href="/projects/kestrel-tts/">Kestrel</a>, I noticed that the Kokoro voice came out too quiet in mlx-audio. I gave the MLX decoder and the PyTorch original the same input, compared them layer by layer, and found five differences. KittenTTS uses the same decoder, so it had them too.</p>

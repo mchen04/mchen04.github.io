@@ -86,6 +86,5 @@ Email michaelluochen1@gmail.com or use the [contact links](https://michaelluoche
 - [Projects & Fun](https://michaelluochen.com/projects/): Apps, games and tools outside work, grouped by what they do
 - [Writing](https://michaelluochen.com/writing/): All 18 essays and posts across Tech & Building, Books & Web Fiction, and Fantasy Sports
 - [About](https://michaelluochen.com/about/): Background, education, and links
-- [Resume](https://michaelluochen.com/resume/): One-page resume in HTML and PDF
 - [RSS Feed](https://michaelluochen.com/feed.xml): Full RSS 2.0 feed of all published writing
 - [Sitemap](https://michaelluochen.com/sitemap.xml): XML sitemap with real last-modified dates

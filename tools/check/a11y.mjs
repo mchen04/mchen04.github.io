@@ -15,7 +15,7 @@ const run = (args, input) => JSON.parse(execFileSync('agent-browser', ['--json',
 const ab = (...args) => run(args);
 // Scripts go through standard input: axe-core is over 500 KB, and Linux refuses a single argument over 128 KB.
 const evaluate = (script) => run(['eval', '--stdin'], script);
-const pages = ['/', '/work/', '/ml/', '/projects/', '/writing/', '/writing/three-types-agent-work/', '/about/', '/resume/', '/projects/kestrel-tts/', '/404.html'];
+const pages = ['/', '/work/', '/ml/', '/projects/', '/writing/', '/writing/three-types-agent-work/', '/about/', '/projects/kestrel-tts/', '/404.html'];
 const list = paths.length ? paths : pages.flatMap((page) => [`${page}?time=day`, `${page}?time=night`]);
 
 let total = 0;

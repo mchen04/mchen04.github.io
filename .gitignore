@@ -26,5 +26,3 @@ __pycache__/
 .claude/*
 !.claude/skills/
 *.pdf
-
-!resume/michael-chen-resume.pdf
