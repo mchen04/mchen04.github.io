@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 // Use the same Canvas paths, gradients and clipping for the still as for the live scene.
-function poster(illustrate, night, foot, opening, width) {
+export function poster(illustrate, night, foot, opening, width) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = foot ? 630 : 420;

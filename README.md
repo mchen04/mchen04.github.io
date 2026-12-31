@@ -59,7 +59,8 @@ sitemap's `lastmod`. `python3 tools/site/posts.py check` changes nothing and fai
 The illustration generator lives in [tools/world/](tools/world/). Run `node tools/world/build.mjs` after
 changing the shared SVG illustrations. To rebuild one pair of posters, use `node tools/world/build.mjs --story writing`
 with the browser from Checks installed. Substitute `home`, `work`, `ml`, `projects`, `about` or `lost` for the other entrances. The generator opens and closes its own blank session. Use the same browser version
-when comparing the seeded WebP output.
+when comparing the seeded WebP output. Run `node tools/world/personal.mjs` for the individual Projects & Fun
+stories, or pass one or more slugs, for example `node tools/world/personal.mjs ollo pancake`.
 
 - `posters.mjs`: renders the live scene at its opening and still poses. A story that imports drawing helpers re-exports those functions for the poster browser.
 - `kit.mjs`: palettes and building blocks (buildings, skylines, clouds, the clock tower, ornaments).
@@ -100,6 +101,10 @@ Motion tells a short story, a different one in each place:
   `node tools/world/build.mjs --story <slug>`. The case banner is 170px tall on phones. Leave room for the
   controls at bottom right. The opening frame gives the page’s existing reading font a head start where the
   page hasn't already preloaded it, so rewrapping text doesn't move the footer as the picture appears.
+- The 27 [individual Projects & Fun stories](world/stories/personal/) use the same player. The [market arcade](world/stories/market.js)
+  provides drawing tools, scenery and planted steps. Each page loads its own pair, not the rest of the collection.
+  The opening and two stills in each theme use the same drawing functions as playback. Keep the walking plane
+  at y = 337 and motion between the piers, clear of the control at the lower right.
 - Put the main gesture where a 390px screen looks, not at the far edges, and keep headings and text still.
 - The undrawn state is the picture: a part that exists only while moving starts at `opacity="0"`, and
   everything else rests in a pose that looks finished, since the still copy drops the timing.
@@ -135,6 +140,8 @@ Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROW
 - `node tools/check/entrances.mjs`: verify the six pairs of stills, action crops, stair contacts and the painter’s crossing behind the post.
 - `node tools/check/writing.mjs`: check the writer's six planted steps and the column and bridge masks at both widths by day and night.
 - `node tools/check/cases.mjs`: check the 16 Work and ML case routes, parents, names, reduced-motion posters and distinct actor silhouettes.
+- `node tools/check/personal.mjs [base]`: check the 27 project pairs, stills, movement bounds, front masks, credits, captures and return links.
+- `node tools/check/project-replay.mjs [base]`: let both scenes finish, replay the header, then check that the footer still starts from the beginning.
 - `node tools/check/worlddiff.mjs <baseline-rev>`: fails when a still plate loses or changes a shape except the reviewed allowances in the script.
 
 See the [verification guide](.claude/skills/verify-portfolio/SKILL.md) for individual checks and browser steps.
