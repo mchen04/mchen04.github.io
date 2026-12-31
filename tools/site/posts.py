@@ -63,7 +63,7 @@ def swap_ld(src, change):
 
 
 def meta(key):
-    return rf'<meta (?:name|property)="{re.escape(key)}" content="([^"]*)">'
+    return rf'<meta\b(?=[^>]*\b(?:name|property)="{re.escape(key)}")[^>]*\bcontent="([^"]*)"[^>]*>'
 
 
 def page(rel, src):
@@ -93,8 +93,15 @@ def fix_page(post, today):
                            (meta('og:title'), post['title']), (meta('twitter:title'), post['title']),
                            (meta('og:description'), post['description']), (meta('twitter:description'), post['description'])):
         src = swap(src, pattern, value, f'{pattern} in {post["rel"]}')
-    src = swap(src, meta('article:section'), post['topic'])
-    src = swap(src, meta('article:published_time'), post['date'])
+    # A new draft inherits its template's head, including any modification date.
+    fields = {'author': SITE + '/about/', 'published_time': post['date'], 'section': post['topic']}
+    if post['modified'] > post['date']:
+        fields['modified_time'] = post['modified']
+    for key in ('author', 'published_time', 'section', 'modified_time'):
+        src = re.sub(meta('article:' + key) + r'\n?', '', src)
+    tags = ''.join(f'\n<meta property="article:{key}" content="{html.escape(value)}">' for key, value in fields.items())
+    at = find(meta('og:type'), src, 'og:type').end()
+    src = src[:at] + tags + src[at:]
 
     def change(ld):
         blog = ld['BlogPosting']
@@ -132,14 +139,23 @@ def in_order(old, new, dates):
     return order
 
 
+def read_on(src, posts, sequence, index):
+    links = []
+    for at, label, direction in ((index + 1, 'Earlier', 'prev'), (index - 1, 'Newer', 'next')):
+        if 0 <= at < len(sequence):
+            slug = sequence[at]
+            title = html.escape(posts[slug]['title'])
+            links.append(f'<a class="{direction}" href="/writing/{slug}/"><small>{label}</small><b>{title}</b></a>')
+    nav = '\n    <nav class="read-on" aria-label="More writing">' + ''.join(links) + '</nav>' if links else ''
+    # Keep the links out of article word counts, reading times and modification dates.
+    return re.sub(r'</article>(?:\s*<nav class="read-on".*?</nav>)*', lambda _: '</article>' + nav, src, count=1, flags=re.S)
+
+
 def plan(today, teasers=None):
     """Return {file: text} for every file that is out of step, plus notes about hand-written lines that were kept."""
     teasers, notes, files = teasers or {}, [], {}
     slugs = sorted(d for d in os.listdir(os.path.join(ROOT, 'writing')) if os.path.isfile(os.path.join(ROOT, 'writing', d, 'index.html')))
     posts = {slug: page(f'writing/{slug}/index.html', read(f'writing/{slug}/index.html')) for slug in slugs}
-    for post in posts.values():
-        files[post['rel']] = fix_page(post, today)
-
     index = read(INDEX)
     block = find(ARCHIVE.pattern, index, 'pwe:archive block')[0]
     lines = {m[1]: m[0] for m in ENTRY.finditer(block)}
@@ -167,11 +183,19 @@ def plan(today, teasers=None):
     dates = {slug: post['date'] for slug, post in posts.items()}
     order = in_order([slug for slug in lines if slug not in fresh], fresh, dates)
 
+    # The archive can be curated. Preserve its order only for equal publication numbers.
+    def rank(slug):
+        return int(find(r'data-publication-order="(\d+)"', lines[slug], f'publication order for {slug}')[1])
+    sequence = sorted(order, key=rank, reverse=True)
+    for i, slug in enumerate(sequence):
+        post = posts[slug]
+        files[post['rel']] = read_on(fix_page(post, today), posts, sequence, i)
+
     def relist(text, chosen):
         spans = list(ENTRY.finditer(text))
         return text[:spans[0].start()] + ''.join(lines[slug] for slug in chosen) + text[spans[-1].end():]
     index = ARCHIVE.sub(lambda m: relist(m[0], order), index, count=1)
-    files[INDEX] = swap_ld(index, lambda ld: ld['ItemList'].update(itemListElement=[
+    files[INDEX] = swap_ld(index, lambda ld: ld['ItemList'].update(numberOfItems=len(order), itemListElement=[
         {'@type': 'ListItem', 'name': posts[slug]['title'], 'url': f'{SITE}/writing/{slug}/', 'position': at}
         for at, slug in enumerate(order, 1)]))
     home = read(HOME)

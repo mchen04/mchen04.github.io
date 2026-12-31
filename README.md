@@ -15,7 +15,7 @@ Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`)
 ## Shared files
 
 - [portfolio.css](portfolio.css): all styles. Colours are tokens on `:root`; `.night` on `<html>` swaps them for the dark theme. Each page's `<main>` class (`home`, `page-work`, `page-case`, …) picks its section banner; project and article pages pick theirs from the breadcrumb.
-- [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and read-on links, the activity chart, and holding the footer's picture back until the first view has painted.
+- [portfolio.js](portfolio.js): day and night (the header switch, remembered across pages; otherwise the device's dark mode, then the clock; `?time=day|night` forces either), the home scene's clock, parallax and Blueprint view, the writing topic filter, readable dates, essay drop caps and reading times, the activity chart, and holding the footer's picture back until the first view has painted.
 - [fonts/](fonts/): Cormorant for headings, Newsreader for reading text. The fonts hold only the characters the site uses; `cormorant-extra` files supply other accented letters on demand. Newsreader has no arrows or Greek letters, so those always come from a device font. Most pages load only the 400-weight Newsreader; a page with bold or medium reading text loads the variable face through the `NewsreaderVar` style at the end of its head. Until Newsreader arrives, `portfolio.css` shows Georgia scaled to the same widths, so lines keep their breaks when the face changes; measure the scale again if either font is replaced. [images/](images/) holds photos and app captures.
 
 ## Writing
@@ -50,7 +50,8 @@ If the title would reuse a project or section's share picture, set a different `
 
 To change a post, edit its page: the `<title>`, the description, or anything in the article. Then run
 `python3 tools/site/posts.py sync`, which copies the change everywhere it is repeated and sets the
-modified date. A teaser or `llms.txt` line that was written by hand stays as it is, and `sync` says so.
+modified date. It writes Earlier and Newer links after each article in publication order, keeping
+the archive’s order for ties. A teaser or `llms.txt` line written by hand stays as it is, and `sync` says so.
 Run `sync` after the publishing helper too; it fills in what the helper leaves out, such as the
 sitemap's `lastmod`. `python3 tools/site/posts.py check` changes nothing and fails if a list is out of step.
 
@@ -107,7 +108,7 @@ Only drawing new share pictures needs Pillow (`python3 -m pip install --user Pil
 
 Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROWSER_SESSION=portfolio-verify` before the first check so this run has its own browser session; the scripts inherit it. Close only that session with `agent-browser close`, never `agent-browser close --all`. Then:
 
-- `node tools/check/pages.mjs`: every page at desktop and phone width, metadata, links, old bookmarks, writing lists and sitemap.
+- `node tools/check/pages.mjs`: every page at desktop and phone width, metadata, preview images, links and fragments, old bookmarks, writing lists and the sitemap. It also checks a new entry and a second sync.
 - `node tools/check/phone.mjs`: at 320 px, checks the script-free menu and LFM2.5-Audio link for clipping and the audiobook links for movement as the player image loads.
 - `node tools/check/a11y.mjs`: axe-core (WCAG 2.1 AA) on the main pages, day and night, at both widths.
 - `node tools/check/theme.mjs [--root <dir>]`: theme and browser color through first paint, changes, reload and Back.

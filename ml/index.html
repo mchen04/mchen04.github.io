@@ -29,6 +29,7 @@
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/favicon.ico" rel="icon" sizes="32x32"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link rel="alternate" type="application/rss+xml" title="Michael Chen · Writing" href="/feed.xml">
 <link as="font" crossorigin="" href="/fonts/cormorant.woff2" rel="preload" type="font/woff2"/>
 <link href="/portfolio.css" rel="stylesheet"/>
 <script src="/portfolio.js"></script>
@@ -158,7 +159,7 @@
 <dl class="readout">
 <div><dt>decode, 128-token prompt</dt><dd>14.5<span class="u"> tok/s</span></dd></div>
 <div><dt>weights, GGUF is 1.59 GB</dt><dd>6.92<span class="u"> GB</span></dd></div>
-<div><dt>downloads</dt><dd>560+</dd></div>
+<div><dt>all-time downloads</dt><dd>560+</dd></div>
 </dl>
 <p class="limits"><b>Limits.</b> Dequantizing adds no precision: these are the quantized values stored as float32. The port is 4.4 times the size of the GGUF and decodes 4 to 5 times slower than llama.cpp, so use it only when you need MLX. AtomicChat removed the model’s safety refusals and adds no filtering, so it is not for all audiences.</p>
 <p class="src"><a href="https://huggingface.co/mchen04/LFM3-1.7B-Uncensored-MLX" rel="noopener">model card <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a> · <a href="https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF" rel="noopener">upstream GGUF <span aria-hidden="true" class="go"><svg aria-hidden="true" class="ext" focusable="false" height="10" viewbox="0 0 10 10" width="10"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></span></a></p></div></details></li>

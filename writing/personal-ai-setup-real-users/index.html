@@ -7,13 +7,14 @@
 <title>My AI setup was fine until other people used it · Michael Chen</title>
 <meta name="description" content="What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.">
 <meta name="author" content="Michael Chen">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://michaelluochen.com/writing/personal-ai-setup-real-users/">
 
 <meta property="og:type" content="article">
 <meta property="article:author" content="https://michaelluochen.com/about/">
 <meta property="article:published_time" content="2026-12-21">
 <meta property="article:section" content="Tech &amp; Building">
+<meta property="article:modified_time" content="2026-12-30">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://michaelluochen.com/writing/personal-ai-setup-real-users/">
@@ -40,7 +41,7 @@
 <script src="/portfolio.js"></script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page","url":"https://michaelluochen.com/writing/personal-ai-setup-real-users/","name":"My AI setup was fine until other people used it","description":"What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article","headline":"My AI setup was fine until other people used it","description":"What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.","datePublished":"2026-12-21","dateModified":"2026-12-24","articleSection":"Tech & Building","keywords":["Tech & Building","AI agents","Splitsies","Mikebot","MichaelRouter","approval gates"],"wordCount":1260,"inLanguage":"en","image":"https://michaelluochen.com/images/social/personal-ai-setup-real-users.jpg?v=e1c4f7bbfc","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"My AI setup was fine until other people used it","item":"https://michaelluochen.com/writing/personal-ai-setup-real-users/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page","url":"https://michaelluochen.com/writing/personal-ai-setup-real-users/","name":"My AI setup was fine until other people used it","description":"What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#article","headline":"My AI setup was fine until other people used it","description":"What I had to fix once my friends were using parts of it: a receipt draft, a group chat bot and a backup that didn’t know when to step in.","datePublished":"2026-12-21","dateModified":"2026-12-30","articleSection":"Tech & Building","keywords":["Tech & Building","AI agents","Splitsies","Mikebot","MichaelRouter","approval gates"],"wordCount":1260,"inLanguage":"en","image":"https://michaelluochen.com/images/social/personal-ai-setup-real-users.jpg?v=e1c4f7bbfc","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/personal-ai-setup-real-users/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"My AI setup was fine until other people used it","item":"https://michaelluochen.com/writing/personal-ai-setup-real-users/"}]}]}
 </script>
 </head>
 <body>
@@ -87,7 +88,7 @@
       <p>I’d already written the idea down in October. Let the AI pick from a fixed set of answers, then let code act on the pick. I’m apparently better at giving that advice than following it on my own stuff.</p>
       <p>So now I’m the slow part. If I don’t answer, it waits.</p>
 
-      <h2>A backup that didn’t know when to step in</h2>
+      <h2 id="router-fallback">A backup that didn’t know when to step in</h2>
       <p>My apps don’t call the AI companies directly. They go through <a href="/projects/michael-router/">MichaelRouter</a>, so there’s one place for the keys and the limits. If an app asks for <code>automatic</code>, it tries Claude first and moves to another company’s model when that one’s down or I’ve hit a limit.</p>
       <p>In December I found a case it missed, and it was a pretty important one. When an Anthropic account runs low on credit, the error that comes back is a 400. That normally means the request itself was bad, and the router stops on those on purpose. If I’ve sent something broken, sending it to two more companies just gets me two more errors.</p>
       <p>So the backup was refusing to step in at one of the times I’d actually want it.</p>
@@ -116,6 +117,7 @@
         </ul>
       </section>
     </article>
+    <nav class="read-on" aria-label="More writing"><a class="prev" href="/writing/december-speed-sweep-friend-apps/"><small>Earlier</small><b>Some of the slowness was my idea</b></a><a class="next" href="/writing/from-hark-to-ollo-iphone-tts/"><small>Newer</small><b>I just wanted to lock my phone</b></a></nav>
   </div>
 </main>
 

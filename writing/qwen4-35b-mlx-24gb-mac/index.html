@@ -7,13 +7,14 @@
 <title>Getting Qwen4-35B-A3B to fit on my 24 GB Mac mini · Michael Chen</title>
 <meta name="description" content="A 105.84 GiB model, a 24 GB Mac mini, and what I had to take away to make it fit. Also, why ten out of ten on my test didn’t mean much.">
 <meta name="author" content="Michael Chen">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/">
 
 <meta property="og:type" content="article">
 <meta property="article:author" content="https://michaelluochen.com/about/">
 <meta property="article:published_time" content="2026-12-21">
 <meta property="article:section" content="Tech &amp; Building">
+<meta property="article:modified_time" content="2026-12-30">
 <meta property="og:site_name" content="Michael Chen">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/">
@@ -40,7 +41,7 @@
 <script src="/portfolio.js"></script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#page","url":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/","name":"Getting Qwen4-35B-A3B to fit on my 24 GB Mac mini","description":"A 105.84 GiB model, a 24 GB Mac mini, and what I had to take away to make it fit. Also, why ten out of ten on my test didn’t mean much.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#article","headline":"Getting Qwen4-35B-A3B to fit on my 24 GB Mac mini","description":"A 105.84 GiB model, a 24 GB Mac mini, and what I had to take away to make it fit. Also, why ten out of ten on my test didn’t mean much.","datePublished":"2026-12-21","dateModified":"2026-12-24","articleSection":"Tech & Building","keywords":["Tech & Building","Qwen4-35B-A3B","MLX","Apple Silicon","REAP","expert pruning","Mac mini"],"wordCount":1361,"inLanguage":"en","image":"https://michaelluochen.com/images/social/qwen4-35b-mlx-24gb-mac.jpg?v=ea3adb80cc","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"Getting Qwen4-35B-A3B to fit on my 24 GB Mac mini","item":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://michaelluochen.com/#website","url":"https://michaelluochen.com/","name":"Michael Chen","author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"},"inLanguage":"en"},{"@type":"Person","@id":"https://michaelluochen.com/#person","name":"Michael Chen","alternateName":["Michael Luo Chen","mchen04"],"jobTitle":"AI engineer","url":"https://michaelluochen.com/about/"},{"@type":"WebPage","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#page","url":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/","name":"Getting Qwen4-35B-A3B to fit on my 24 GB Mac mini","description":"A 105.84 GiB model, a 24 GB Mac mini, and what I had to take away to make it fit. Also, why ten out of ten on my test didn’t mean much.","isPartOf":{"@id":"https://michaelluochen.com/#website"},"author":{"@id":"https://michaelluochen.com/#person"},"mainEntity":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#article"},"breadcrumb":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#breadcrumb"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#article","headline":"Getting Qwen4-35B-A3B to fit on my 24 GB Mac mini","description":"A 105.84 GiB model, a 24 GB Mac mini, and what I had to take away to make it fit. Also, why ten out of ten on my test didn’t mean much.","datePublished":"2026-12-21","dateModified":"2026-12-30","articleSection":"Tech & Building","keywords":["Tech & Building","Qwen4-35B-A3B","MLX","Apple Silicon","REAP","expert pruning","Mac mini"],"wordCount":1361,"inLanguage":"en","image":"https://michaelluochen.com/images/social/qwen4-35b-mlx-24gb-mac.jpg?v=ea3adb80cc","mainEntityOfPage":{"@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#page"},"author":{"@id":"https://michaelluochen.com/#person"},"publisher":{"@id":"https://michaelluochen.com/#person"}},{"@type":"BreadcrumbList","@id":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelluochen.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://michaelluochen.com/writing/"},{"@type":"ListItem","position":3,"name":"Getting Qwen4-35B-A3B to fit on my 24 GB Mac mini","item":"https://michaelluochen.com/writing/qwen4-35b-mlx-24gb-mac/"}]}]}
 </script>
 </head>
 <body>
@@ -114,7 +115,7 @@
         <p>I measured the speeds on my Mac mini, with short prompts.</p>
         <ul>
           <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen4-35B-A3B, the original model by Qwen</a></li>
-          <li><a href="https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx-6b16ecd034f32c704f590b79" rel="noopener">All nine MLX versions on Hugging Face</a></li>
+          <li><a href="https://huggingface.co/collections/mchen04/qwen4-35b-a3b-mlx" rel="noopener">All nine MLX versions on Hugging Face</a></li>
           <li><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP192-4bit-MLX" rel="noopener">REAP-192 4-bit model card</a>, with the tests and the 96 examples</li>
           <li><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-REAP128-4bit-MLX" rel="noopener">REAP-128 4-bit model card</a>, the one that got ten out of ten</li>
           <li><a href="https://huggingface.co/mchen04/Qwen4-35B-A3B-BF16-MLX" rel="noopener">The unchanged BF16 version</a></li>
@@ -122,6 +123,7 @@
         </ul>
       </section>
     </article>
+    <nav class="read-on" aria-label="More writing"><a class="prev" href="/writing/from-hark-to-ollo-iphone-tts/"><small>Earlier</small><b>I just wanted to lock my phone</b></a></nav>
   </div>
 </main>
 
