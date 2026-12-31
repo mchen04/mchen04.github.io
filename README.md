@@ -6,8 +6,8 @@ Every page is plain HTML that works without JavaScript and shares one stylesheet
 ## Pages
 
 - [index.html](index.html): home. An illustrated city at golden hour, a short introduction, four routes into the rest of the site (work, ML, projects, about), recent writing and contact (`#contact`).
-- [work/](work/index.html), [ml/](ml/index.html), [projects/](projects/index.html), [writing/](writing/index.html), [about/](about/index.html), [resume/](resume/index.html): the sections. Each project has its own page under `projects/`; Kestrel and PHiLIP sit under ML & Research by breadcrumb.
-- [lm.txt](lm.txt) lists the seven sections. [llms.txt](llms.txt) adds answers, projects and the writing archive.
+- [work/](work/index.html), [ml/](ml/index.html), [projects/](projects/index.html), [writing/](writing/index.html), [about/](about/index.html): the sections. Each project has its own page under `projects/`; Kestrel and PHiLIP sit under ML & Research by breadcrumb.
+- [lm.txt](lm.txt) lists the main pages. [llms.txt](llms.txt) adds answers, projects and the writing archive.
 - [404.html](404.html): served for missing addresses.
 
 Old anchors (`#upstream`, `#measured`, `#books`, `#friends`, `#tools`, `#moved`) still resolve.
@@ -77,7 +77,7 @@ Motion tells a short story, a different one in each place:
   telescope catches it and passes a spark along. In Blueprint a drafting line sweeps once and the gear train shows.
 - Works: the passing train drives the signal and the smithy. Observatory: the telescope follows a comet.
   Market: one gust crosses the stalls in order. Library: a page drifts from the shelf down to a boat.
-  About and Resume: bells, water rings and a lamp answered from a boat. 404: a crane tries the clock in its socket.
+  About: bells, water rings and a lamp answered from a boat. 404: a crane tries the clock in its socket.
   Dusk, at the foot of every page: a traveller trims the terrace lamps, the last one rings the tower bell, and
   the telescope finds the evening star.
 - Put the main gesture where a 390px screen looks, not at the far edges, and keep headings and text still.
@@ -92,7 +92,6 @@ Motion tells a short story, a different one in each place:
 ## Helpers
 
 - `python3 tools/site/new_case.py <spec.json>` writes short project pages from `{slug, title, description, body_html, action?}` and their share picture; add each to `projects/index.html` and `sitemap.xml` with a `lastmod`.
-- `python3 tools/site/posts.py new|sync|check` adds a post or brings every list of posts back in step (see Writing).
 - `python3 tools/site/social.py` redraws the home share picture from its introduction and every other page’s picture from its banner and title. Run `python3 tools/site/posts.py sync` afterward to refresh article image addresses in structured data. Drawing needs Pillow and Chrome's headless shell (set `CHROME` to choose the file).
 - `python3 tools/site/icons.py` redraws `favicon.ico` and `apple-touch-icon.png` from `favicon.svg`, leaving out its `fine` engraving below 40px. It needs `rsvg-convert`.
 - `python3 tools/site/refresh_activity.py` refreshes the Projects activity chart from public GitHub events (needs `gh`).
@@ -108,14 +107,11 @@ Only drawing new share pictures needs Pillow (`python3 -m pip install --user Pil
 
 Serve with `python3 tools/check/serve.py 4173` (caching off). Export `AGENT_BROWSER_SESSION=portfolio-verify` before the first check so this run has its own browser session; the scripts inherit it. Close only that session with `agent-browser close`, never `agent-browser close --all`. Then:
 
-- `node tools/check/pages.mjs`: every page at desktop and phone width; fails on script errors, failed loads, sideways overflow, images without alt text or dimensions, a page without exactly one `h1`, a headline over 65 characters, a description outside 50–170 characters, a canonical or `og:url` that does not match the page, a missing share image or its dimensions and alt, unparseable JSON-LD, an article `BlogPosting` without its required fields, a post its lists disagree with, a broken static reference, or a sitemap that misses a page, repeats one, lacks a `lastmod`, or lists a URL with no page.
+- `node tools/check/pages.mjs`: every page at desktop and phone width, metadata, links, old bookmarks, writing lists and sitemap.
 - `node tools/check/a11y.mjs`: axe-core (WCAG 2.1 AA) on the main pages, day and night, at both widths.
-- `node tools/check/theme.mjs [--root <dir>]`: launches its own cacheable server and Chrome for Testing (set `CHROME` to override), then proves at 390 and 1440 px that `theme-color` equals the computed `--paper` in day and night, during a streamed first paint, for OS dark with nothing stored, for the 21:00 and 12:00 clock, on a live OS change, after a reload, and after Back restores a bfcache page with the saved choice.
+- `node tools/check/theme.mjs [--root <dir>]`: theme and browser color through first paint, changes, reload and Back.
 - `node tools/check/frames.mjs <out-dir> [base] [--theme day|night] [--reduced] [--width 1440] [--paths /a,/b]`: screenshots of every page's top and bottom, waiting for fonts and finite animations to settle.
 - `node tools/check/motion.mjs <out-dir> [base] [--paths …] [--width 1440] [--theme day|night] [--frames 8] [--gap 400]`: numbered banner and footer frames per page.
 - `node tools/check/worlddiff.mjs <baseline-rev>`: fails when a still plate loses or changes a shape except the reviewed allowances in the script.
 
-## Resume
-
-The PDF comes from Michael's LaTeX source with the phone number removed, not from the page's print
-layout. When it changes, update the page text, the PDF and both preview images together.
+See the [verification guide](.claude/skills/verify-portfolio/SKILL.md) for individual checks and browser steps.

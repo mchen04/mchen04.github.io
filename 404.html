@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6efe2">
 <title>Page not found · Michael Chen</title>
-<meta name="description" content="There’s no page at this address on Michael Chen’s site. Go to Home, Work, ML &amp; Research, Projects, Writing, About or Resume instead.">
+<meta name="description" content="There’s no page at this address on Michael Chen’s site. Go to Home, Work, ML &amp; Research, Projects, Writing or About instead.">
 <meta name="author" content="Michael Chen">
 <meta name="robots" content="noindex,follow">
-
-
+<script>
+  // GitHub Pages serves this document at the original address for missing files.
+  const path = location.pathname.toLowerCase();
+  if (path === '/resume' || path.startsWith('/resume/') || path === '/resume.html' ||
+      path === '/resume.pdf' || path.endsWith('/michael_chen_resume.pdf')) {
+    location.replace('/work/');
+  }
+</script>
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -31,7 +37,7 @@
 <li><a href="/projects/">Projects &amp; Fun</a></li>
 <li><a href="/writing/">Writing</a></li>
 <li><a href="/about/">About</a></li>
-<li><a href="/resume/">Resume</a></li></ul></nav></div></header>
+</ul></nav></div></header>
 
 <main id="top" tabindex="-1" class="page-lost">
 
@@ -46,7 +52,6 @@
         <li><a href="/projects/">Projects &amp; Fun</a></li>
         <li><a href="/writing/">Writing</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="/resume/">Resume</a></li>
       </ul>
     </div>
   </div>

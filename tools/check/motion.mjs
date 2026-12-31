@@ -20,7 +20,7 @@ if (!out) throw new Error('usage: node tools/check/motion.mjs <out-dir> [base] [
 if (base) opts.base = base;
 if (!['day', 'night'].includes(opts.theme)) throw new Error('--theme must be day or night');
 mkdirSync(out, { recursive: true });
-const paths = opts.paths || ['/', '/work/', '/ml/', '/projects/', '/writing/', '/about/', '/resume/', '/404.html'];
+const paths = opts.paths || ['/', '/work/', '/ml/', '/projects/', '/writing/', '/about/', '/404.html'];
 const height = opts.width > 900 ? 900 : 844;
 const late = [];
 

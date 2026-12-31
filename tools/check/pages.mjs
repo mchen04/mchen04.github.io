@@ -105,6 +105,13 @@ const probe = `JSON.stringify({
   h1: document.querySelectorAll('h1').length,
 })`;
 
+// Retiring the resume must not strand readers with page or download bookmarks.
+for (const path of ['/resume/', '/resume/michael-chen-resume.pdf']) {
+  ab('open', base + path);
+  const destination = ab('get', 'url').data.url;
+  if (destination !== base + '/work/') throw new Error(`${path} led to ${destination} instead of Work`);
+}
+
 const failures = [];
 const list = pages(root).sort();
 const checked = list.filter((path) => path !== '/404.html');

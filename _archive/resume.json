@@ -1,0 +1,132 @@
+{
+  "title": "Resume · Michael Chen",
+  "canonical": "https://michaelluochen.com/resume/",
+  "lastmod": "2026-12-24",
+  "alternate": {
+    "type": "application/rss+xml",
+    "title": "Michael Chen · Writing",
+    "href": "/feed.xml"
+  },
+  "meta": {
+    "charset": "utf-8",
+    "viewport": "width=device-width,initial-scale=1",
+    "description": "Michael Chen’s one-page resume: AI engineer at Zerg AI in the Bay Area, before that MOBIVOLT and AI at UCR. Read it as text or download the PDF.",
+    "theme-color": "#f6efe2",
+    "author": "Michael Chen",
+    "robots": "index,follow",
+    "og:type": "website",
+    "og:site_name": "Michael Chen",
+    "og:locale": "en_US",
+    "og:url": "https://michaelluochen.com/resume/",
+    "og:title": "Resume · Michael Chen",
+    "og:description": "Michael Chen’s one-page resume: AI engineer at Zerg AI in the Bay Area, before that MOBIVOLT and AI at UCR. Read it as text or download the PDF.",
+    "og:image": "https://michaelluochen.com/images/social/resume.jpg?v=51695cea32",
+    "og:image:alt": "An illustrated clock tower scene from Michael Chen’s portfolio, titled Resume.",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:type": "image/jpeg",
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Resume · Michael Chen",
+    "twitter:description": "Michael Chen’s one-page resume: AI engineer at Zerg AI in the Bay Area, before that MOBIVOLT and AI at UCR. Read it as text or download the PDF.",
+    "twitter:image": "https://michaelluochen.com/images/social/resume.jpg?v=51695cea32",
+    "twitter:image:alt": "An illustrated clock tower scene from Michael Chen’s portfolio, titled Resume."
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://michaelluochen.com/#website",
+        "url": "https://michaelluochen.com/",
+        "name": "Michael Chen",
+        "author": {
+          "@id": "https://michaelluochen.com/#person"
+        },
+        "publisher": {
+          "@id": "https://michaelluochen.com/#person"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://michaelluochen.com/#person",
+        "name": "Michael Chen",
+        "alternateName": [
+          "Michael Luo Chen",
+          "mchen04"
+        ],
+        "jobTitle": "AI engineer",
+        "description": "Bay Area AI engineer at Zerg AI and UC Riverside Computer Science graduate building agent runtimes, Apple Silicon MLX models, and native iOS and web apps.",
+        "url": "https://michaelluochen.com/about/",
+        "email": "mailto:michaelluochen1@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "CA",
+          "addressCountry": "US",
+          "addressLocality": "Bay Area"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of California, Riverside"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Zerg AI"
+        },
+        "knowsAbout": [
+          "AI agent runtimes",
+          "Apple Silicon MLX",
+          "Model quantization and REAP pruning",
+          "Text-to-speech distillation",
+          "iOS and Swift 6",
+          "Core ML",
+          "Forward-deployed engineering",
+          "Full-stack web development"
+        ],
+        "sameAs": [
+          "https://github.com/mchen04",
+          "https://www.linkedin.com/in/michael-luo-chen/",
+          "https://huggingface.co/mchen04"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://michaelluochen.com/resume/#page",
+        "url": "https://michaelluochen.com/resume/",
+        "name": "Resume · Michael Chen",
+        "description": "Michael Chen’s one-page resume: AI engineer at Zerg AI in the Bay Area, before that MOBIVOLT and AI at UCR. Read it as text or download the PDF.",
+        "isPartOf": {
+          "@id": "https://michaelluochen.com/#website"
+        },
+        "about": {
+          "@id": "https://michaelluochen.com/#person"
+        },
+        "author": {
+          "@id": "https://michaelluochen.com/#person"
+        },
+        "inLanguage": "en",
+        "breadcrumb": {
+          "@id": "https://michaelluochen.com/resume/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://michaelluochen.com/resume/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://michaelluochen.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Resume",
+            "item": "https://michaelluochen.com/resume/"
+          }
+        ]
+      }
+    ]
+  }
+}
