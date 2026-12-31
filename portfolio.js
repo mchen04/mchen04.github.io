@@ -33,11 +33,11 @@ function ready(run){
   else run();
 }
 
-// The introduction can be interactive while the city is still arriving. Replay a press
-// only after the full scene and its controls are ready.
+// The introduction arrives before the city. Count presses synchronously because
+// a view transition can defer the aria-pressed update past the next press.
+var drafting=false;
 function holdBlueprint(event){
-  var button=event.target.closest('.blueprint-toggle');
-  if(button) document.addEventListener('DOMContentLoaded',function(){button.click();},{once:true});
+  if(event.target.closest('.blueprint-toggle')) drafting=!drafting;
 }
 document.addEventListener('click',holdBlueprint);
 ready(function(){
@@ -214,13 +214,17 @@ ready(function(){
     addEventListener('scroll',schedule,{passive:true});
     var blueprint=document.querySelector('.blueprint-toggle');
     if(blueprint){
-      blueprint.addEventListener('click',function(){
-        var on=blueprint.getAttribute('aria-pressed')!=='true';
-        repaint(on?'draft':'paint',function(){
-          world.classList.toggle('blueprint',on);
-          world.parentNode.classList.toggle('is-blueprint',on);
-          blueprint.setAttribute('aria-pressed',String(on));
+      function drawBlueprint(){
+        repaint(drafting?'draft':'paint',function(){
+          world.classList.toggle('blueprint',drafting);
+          world.parentNode.classList.toggle('is-blueprint',drafting);
+          blueprint.setAttribute('aria-pressed',String(drafting));
         });
+      }
+      if(drafting) drawBlueprint();
+      blueprint.addEventListener('click',function(){
+        drafting=!drafting;
+        drawBlueprint();
       });
     }
     reduced.addEventListener('change',enable);

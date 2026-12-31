@@ -74,7 +74,7 @@ function plate(parent) {
     // The stylesheet owns the mapping from breadcrumbs and theme to shared art.
     const match = getComputedStyle(parent)
       .getPropertyValue('--plate')
-      .match(/\/world\/([a-z]+)(-night)?\.svg/);
+      .match(/\/(?:assets\/[a-f0-9]+\/)?world\/([a-z]+)(-night)?\.svg/);
     const src = !reduced.matches && match?.[0];
     if (src === loading) return;
     loading = src;

@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const base = process.argv[2] || 'http://127.0.0.1:4173';
 const root = fileURLToPath(new URL('../..', import.meta.url));
+// A valid link can still point to the last release after a shared asset changes.
+execFileSync('uv', ['run', join(root, 'tools/site/assets.py'), '--check'], { stdio: 'inherit' });
+
 function ab(...args) {
   return JSON.parse(execFileSync('agent-browser', ['--json', ...args], { encoding: 'utf8', maxBuffer: 4 << 20 }));
 }
