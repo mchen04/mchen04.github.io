@@ -2,9 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 // Use the same Canvas paths, gradients and clipping for the still as for the live scene.
-function poster(illustrate, night, foot, opening) {
+function poster(illustrate, night, foot, opening, width) {
   const canvas = document.createElement('canvas');
-  canvas.width = 2520;
+  canvas.width = width;
   canvas.height = foot ? 630 : 420;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.translate(canvas.width / 2, canvas.height / 2 - 210);
@@ -19,13 +19,15 @@ function poster(illustrate, night, foot, opening) {
 export async function posters(name) {
   if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error('Expected a story name');
   const dir = new URL('../../world/stories/', import.meta.url);
-  const { default: illustrate } = await import(new URL(`${name}.js`, dir));
+  const { default: illustrate, atlas } = await import(new URL(`${name}.js`, dir));
   const run = (args, input) => execFileSync('agent-browser', ['--session', `posters-${process.pid}`, '--json', ...args], { input });
   try {
     run(['open', 'about:blank']);
     for (const night of [false, true]) {
       for (const pose of ['opening', 'header', 'footer']) {
-        const script = `(${poster})(${illustrate}, ${night}, ${pose === 'footer'}, ${pose === 'opening'})`;
+        // Home already has its own skyline. Decode just the transparent foreground.
+        const width = name === 'home' && pose !== 'footer' ? 700 : 2520;
+        const script = `((atlas) => (${poster})(${illustrate}, ${night}, ${pose === 'footer'}, ${pose === 'opening'}, ${width}))(${atlas})`;
         const image = JSON.parse(run(['eval', '--stdin'], script)).data.result;
         const file = `${name}-${pose}${night ? '-night' : ''}.webp`;
         writeFileSync(new URL(file, dir), Buffer.from(image, 'base64'));
